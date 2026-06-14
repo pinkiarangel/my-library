@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domo 完全マニュアル ── Magic ETL・Beast Mode・カード作成のすべて</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* 藍・シアン・ライム ── データ分析プラットフォーム */
+    --ink:#16202e;
+    --paper:#eaeef3;
+    --paper2:#ffffff;
+    --accent:#1c6e8c;     /* シアンブルー */
+    --accent2:#5a9e2f;    /* ライム */
+    --indigo:#274b8c;     /* 藍 */
+    --amber:#c8821a;
+    --line:#d2dae3;
+    --code-bg:#0e1826;
+    --code-ink:#e3ecf5;
+    --code-key:#6fc3df;
+    --code-str:#a6d96a;
+    --code-fn:#e8a04f;
+    --code-com:#6b7d8f;
+    --muted:#5c6878;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 8% 0%, rgba(28,110,140,.08), transparent 42%),
+      radial-gradient(circle at 94% 100%, rgba(90,158,47,.07), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New",sans-serif;
+    line-height:1.9;font-size:16px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 28px 120px;}
+
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:60px 0;}
+  .cover .badge{width:108px;height:108px;margin:0 auto 26px;border-radius:24px;background:linear-gradient(135deg,var(--indigo),var(--accent) 60%,var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Shippori Mincho",serif;font-weight:800;font-size:40px;box-shadow:0 16px 42px -16px rgba(28,110,140,.6);}
+  .cover h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(26px,4.6vw,46px);line-height:1.4;margin:0 0 14px;letter-spacing:.02em;}
+  .cover .sub{font-size:17px;color:var(--accent);font-weight:700;letter-spacing:.04em;}
+  .cover .lead{color:var(--muted);max-width:640px;margin:24px auto 0;font-size:15px;}
+  .cover .rule{width:60px;height:4px;background:var(--accent2);margin:30px auto;border-radius:4px;}
+  .cover .tag{display:inline-block;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;color:var(--accent2);border:1px solid var(--accent2);padding:6px 16px;border-radius:30px;}
+
+  .toc{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:40px 44px;margin:40px 0;box-shadow:0 18px 50px -30px rgba(20,35,55,.45);}
+  .toc h2{font-family:"Shippori Mincho",serif;font-size:26px;margin:0 0 6px;display:flex;align-items:center;gap:12px;}
+  .toc h2::before{content:"目";color:#fff;background:var(--accent);width:34px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;}
+  .toc .part{margin-top:24px;font-family:"Shippori Mincho",serif;font-weight:700;color:var(--accent);font-size:15px;letter-spacing:.05em;border-left:4px solid var(--accent2);padding-left:12px;}
+  .toc ol{list-style:none;margin:8px 0 0;padding:0;}
+  .toc li{display:block;}
+  .toc a{display:flex;align-items:baseline;gap:14px;text-decoration:none;color:var(--ink);padding:8px 10px;border-radius:10px;transition:.18s;}
+  .toc a:hover{background:rgba(28,110,140,.08);color:var(--accent);transform:translateX(4px);}
+  .toc a .num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--amber);min-width:30px;font-weight:600;}
+  .toc a .ttl{flex:1;}
+  .toc a .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);min-width:20px;}
+
+  .part-banner{margin:0 0 10px;background:linear-gradient(100deg,var(--indigo),#1a3563);color:#fff;border-radius:16px;padding:26px 30px;}
+  .part-banner.cyan{background:linear-gradient(100deg,var(--accent),#13556d);}
+  .part-banner.lime{background:linear-gradient(100deg,var(--accent2),#3f7720);}
+  .part-banner .pl{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;opacity:.85;}
+  .part-banner h2{font-family:"Shippori Mincho",serif;font-size:24px;margin:6px 0 0;}
+
+  .chapter{padding-top:28px;margin-top:18px;}
+  .chapter-head{margin:0 0 22px;padding-bottom:14px;border-bottom:3px solid var(--ink);}
+  .chapter-head .kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.25em;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;}
+  .chapter-head h2{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(22px,3.4vw,32px);margin:0;line-height:1.4;}
+
+  h3{font-family:"Shippori Mincho",serif;font-size:20px;margin:30px 0 10px;color:var(--accent);border-left:5px solid var(--accent2);padding-left:12px;}
+  h4{font-size:16.5px;margin:20px 0 6px;color:var(--indigo);}
+  p{margin:11px 0;}
+  strong{color:var(--accent);font-weight:700;}
+  ul,ol.body{margin:11px 0;padding-left:24px;}
+  li{margin:6px 0;}
+
+  blockquote{margin:18px 0;padding:13px 20px;background:rgba(200,130,26,.1);border-left:5px solid var(--amber);border-radius:0 10px 10px 0;color:#7a5616;font-size:14.5px;}
+  .note{background:rgba(28,110,140,.07);border-left:5px solid var(--accent);border-radius:0 10px 10px 0;padding:13px 20px;margin:18px 0;font-size:14.5px;color:#194458;}
+  .analogy{background:rgba(90,158,47,.09);border:1px dashed var(--accent2);border-radius:12px;padding:14px 20px;margin:18px 0;font-size:14.5px;}
+  .analogy b{color:#3f7720;}
+  .caution{background:rgba(192,70,31,.08);border:1px solid rgba(192,70,31,.35);border-radius:12px;padding:14px 20px;margin:18px 0;font-size:14px;color:#8a3417;}
+  .caution b{color:#c0461f;}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;background:var(--paper2);border-radius:10px;overflow:hidden;box-shadow:0 10px 30px -22px rgba(20,35,55,.5);}
+  th{background:var(--ink);color:#fff;padding:10px 12px;text-align:left;}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tr:nth-child(even) td{background:rgba(0,0,0,.02);}
+  td code, th code{font-size:12px;}
+
+  pre{background:var(--code-bg);color:var(--code-ink);padding:16px 18px;border-radius:10px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.7;margin:14px 0;border:1px solid #000;box-shadow:0 12px 30px -20px #000;}
+  code{font-family:"JetBrains Mono",monospace;background:rgba(28,110,140,.1);padding:2px 6px;border-radius:5px;font-size:.86em;color:var(--accent);}
+  pre code{background:none;padding:0;color:inherit;font-size:inherit;}
+  .k{color:var(--code-key);} .s{color:var(--code-str);} .f{color:var(--code-fn);} .c{color:var(--code-com);}
+
+  figure{margin:26px 0;text-align:center;}
+  figure svg{max-width:100%;height:auto;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 14px 40px -28px rgba(20,35,55,.55);}
+  figcaption{font-size:13px;color:var(--muted);margin-top:10px;font-family:"JetBrains Mono",monospace;letter-spacing:.05em;}
+
+  .backtop{display:inline-block;margin-top:30px;font-size:12px;font-family:"JetBrains Mono",monospace;color:var(--accent);text-decoration:none;letter-spacing:.1em;border:1px solid var(--accent);padding:6px 14px;border-radius:20px;transition:.2s;}
+  .backtop:hover{background:var(--accent);color:#fff;}
+
+  .step-chip{display:inline-block;background:var(--accent2);color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;padding:3px 12px;border-radius:20px;letter-spacing:.1em;margin-bottom:6px;}
+
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:none;}
+    .page-break{break-before:page;page-break-before:always;}
+    .toc a:hover{background:none;transform:none;}
+    .backtop{display:none;}
+    figure svg,table,pre{box-shadow:none;}
+  }
+  @media screen{ .page-break{margin-top:64px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- COVER -->
+<header class="cover" id="top">
+  <div class="badge">Do</div>
+  <h1>Domo 完全マニュアル</h1>
+  <div class="sub">Magic ETL・Beast Mode・カード作成のすべて</div>
+  <div class="rule"></div>
+  <p class="lead">
+    Domo を初めて触る方が、データの取り込みから加工（Magic ETL）、計算式（Beast Mode）、
+    そして高度なカードとダッシュボードの作成までを、一冊で習得できる実践マニュアルです。
+    あらゆる関数をリファレンスとして網羅し、コピーして使える計算式も多数収録しました。
+  </p>
+  <div><span class="tag">2026 ・ COMPLETE REFERENCE ・ v1.0</span></div>
+</header>
+
+<!-- TOC -->
+<nav class="toc" id="toc">
+  <h2>次</h2>
+  <p style="color:var(--muted);font-size:14px;margin-top:0;">章名をクリックすると、その章へジャンプします。</p>
+
+  <div class="part">第 I 部　Domo の全体像とデータの流れ</div>
+  <ol>
+    <li><a href="#ch1"><span class="num">01</span><span class="ttl">Domo とは何か ── データを「決定」に変える場所</span><span class="dots"></span></a></li>
+    <li><a href="#ch2"><span class="num">02</span><span class="ttl">データの3階層 ── データセット・ETL・カード</span><span class="dots"></span></a></li>
+    <li><a href="#ch3"><span class="num">03</span><span class="ttl">データを取り込む ── コネクタとアップロード</span><span class="dots"></span></a></li>
+  </ol>
+
+  <div class="part">第 II 部　Magic ETL ── データ加工の全技術</div>
+  <ol>
+    <li><a href="#ch4"><span class="num">04</span><span class="ttl">Magic ETL の基本 ── タイルをつなぐ</span><span class="dots"></span></a></li>
+    <li><a href="#ch5"><span class="num">05</span><span class="ttl">入力・出力タイル</span><span class="dots"></span></a></li>
+    <li><a href="#ch6"><span class="num">06</span><span class="ttl">行を操作するタイル（絞る・並べる・集計）</span><span class="dots"></span></a></li>
+    <li><a href="#ch7"><span class="num">07</span><span class="ttl">列を操作するタイル（追加・計算・変換）</span><span class="dots"></span></a></li>
+    <li><a href="#ch8"><span class="num">08</span><span class="ttl">データを結合するタイル（Join・Append・Group By）</span><span class="dots"></span></a></li>
+    <li><a href="#ch9"><span class="num">09</span><span class="ttl">高度なタイル（SQL・JSON・AI・Documents）</span><span class="dots"></span></a></li>
+    <li><a href="#ch10"><span class="num">10</span><span class="ttl">実践：売上データを分析用に整える</span><span class="dots"></span></a></li>
+  </ol>
+
+  <div class="part">第 III 部　Beast Mode ── 関数リファレンス完全版</div>
+  <ol>
+    <li><a href="#ch11"><span class="num">11</span><span class="ttl">Beast Mode とは ── カード上で計算する</span><span class="dots"></span></a></li>
+    <li><a href="#ch12"><span class="num">12</span><span class="ttl">集計関数（SUM・AVG・COUNT ほか）</span><span class="dots"></span></a></li>
+    <li><a href="#ch13"><span class="num">13</span><span class="ttl">論理・条件関数（CASE・IFNULL ほか）</span><span class="dots"></span></a></li>
+    <li><a href="#ch14"><span class="num">14</span><span class="ttl">数値・数学関数</span><span class="dots"></span></a></li>
+    <li><a href="#ch15"><span class="num">15</span><span class="ttl">文字列関数</span><span class="dots"></span></a></li>
+    <li><a href="#ch16"><span class="num">16</span><span class="ttl">日付・時刻関数</span><span class="dots"></span></a></li>
+    <li><a href="#ch17"><span class="num">17</span><span class="ttl">ウィンドウ関数と高度な計算</span><span class="dots"></span></a></li>
+    <li><a href="#ch18"><span class="num">18</span><span class="ttl">実践レシピ集 ── 前年比・累計・構成比</span><span class="dots"></span></a></li>
+  </ol>
+
+  <div class="part">第 IV 部　カードとダッシュボード</div>
+  <ol>
+    <li><a href="#ch19"><span class="num">19</span><span class="ttl">カードの作り方 ── Analyzer 徹底解説</span><span class="dots"></span></a></li>
+    <li><a href="#ch20"><span class="num">20</span><span class="ttl">チャートの選び方カタログ</span><span class="dots"></span></a></li>
+    <li><a href="#ch21"><span class="num">21</span><span class="ttl">高度なカード ── サマリー・色ルール・ドリル</span><span class="dots"></span></a></li>
+    <li><a href="#ch22"><span class="num">22</span><span class="ttl">ダッシュボード設計とフィルター</span><span class="dots"></span></a></li>
+  </ol>
+
+  <div class="part">第 V 部　運用・共有・上達</div>
+  <ol>
+    <li><a href="#ch23"><span class="num">23</span><span class="ttl">共有・権限・PDP（行レベル制御）</span><span class="dots"></span></a></li>
+    <li><a href="#ch24"><span class="num">24</span><span class="ttl">パフォーマンスとベストプラクティス</span><span class="dots"></span></a></li>
+    <li><a href="#ch25"><span class="num">25</span><span class="ttl">まとめ ── 高度なカードを作る最短ルート</span><span class="dots"></span></a></li>
+  </ol>
+</nav>
+
+<!-- ============ PART I ============ -->
+<section class="page-break"><div class="part-banner"><div class="pl">PART I</div><h2>第 I 部　Domo の全体像とデータの流れ</h2></div></section>
+
+<!-- CH1 -->
+<article class="chapter" id="ch1">
+  <div class="chapter-head"><span class="kicker">Chapter 01</span><h2>Domo とは何か ── データを「決定」に変える場所</h2></div>
+  <p>Domo（ドーモ）は、<strong>社内外に散らばったデータを1か所に集め、加工し、グラフ（カード）にして、意思決定に使う</strong>クラウド型のデータ分析プラットフォーム（BIツール）です。Excel でやっていた「データ集め→集計→グラフ化→共有」を、より大規模に・自動で・チーム全体で行える、と考えてください。</p>
+
+  <div class="analogy">
+    <b>たとえるなら「データの調理場」。</b><br>
+    あちこちの<b>食材（データ）</b>を仕入れ（コネクタ）、下ごしらえして調理し（Magic ETL）、
+    味付けの計算をして（Beast Mode）、お皿に美しく盛り付けて出す（カード／ダッシュボード）。
+    本書は、この調理場の使い方を、仕入れから盛り付けまで順番に学ぶレシピ本です。
+  </div>
+
+  <h3>Domo でできること</h3>
+  <ul>
+    <li><strong>接続</strong>：1,000種類以上のコネクタで、各種SaaS・データベース・ファイルからデータを取り込む。</li>
+    <li><strong>加工</strong>：Magic ETL でデータを結合・整形・集計し、分析しやすい「きれいなデータ」に変える。</li>
+    <li><strong>計算</strong>：Beast Mode で、カード上に独自の指標（前年比・構成比など）を作る。</li>
+    <li><strong>可視化</strong>：豊富なチャートでカードを作り、ダッシュボードに並べて共有する。</li>
+    <li><strong>自動化・AI</strong>：データ更新の自動化、AIによる文書処理やエージェント連携。</li>
+  </ul>
+
+  <div class="note">本書は2026年時点の機能に基づきます。Domo は更新が速く、画面やタイル名が変わることがあります。実際の操作で本書と画面が異なる場合は、Domo 公式ドキュメント（domo-support.domo.com / knowledge.domo.com）の最新版を正としてください。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH2 -->
+<article class="chapter page-break" id="ch2">
+  <div class="chapter-head"><span class="kicker">Chapter 02</span><h2>データの3階層 ── データセット・ETL・カード</h2></div>
+  <p>Domo を理解する最大のコツは、<strong>データが3つの階層を流れていく</strong>という全体像を最初につかむことです。この流れさえ頭に入れば、どの機能がどこで使われるのか迷いません。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="データの流れ">
+      <g font-family="sans-serif" font-size="11.5">
+        <rect x="40" y="20" width="520" height="48" rx="12" fill="#274b8c"/>
+        <text x="300" y="40" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">① データセット（DataSet）＝ 仕入れた食材</text>
+        <text x="300" y="58" text-anchor="middle" fill="#c5d3ec" font-size="10">コネクタやアップロードで取り込んだ生のデータ（表）</text>
+
+        <rect x="40" y="100" width="520" height="48" rx="12" fill="#1c6e8c"/>
+        <text x="300" y="120" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">② Magic ETL ＋ Beast Mode ＝ 下ごしらえ・味付け</text>
+        <text x="300" y="138" text-anchor="middle" fill="#c5e4ee" font-size="10">結合・整形・集計（ETL）／ カード上の計算式（Beast Mode）</text>
+
+        <rect x="40" y="180" width="520" height="48" rx="12" fill="#5a9e2f"/>
+        <text x="300" y="200" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">③ カード／ダッシュボード ＝ 盛り付け・提供</text>
+        <text x="300" y="218" text-anchor="middle" fill="#dcefca" font-size="10">グラフ・表・KPI を作り、並べて共有する</text>
+
+        <line x1="300" y1="68" x2="300" y2="98" stroke="#5c6878" stroke-width="2" marker-end="url(#d2a)"/>
+        <line x1="300" y1="148" x2="300" y2="178" stroke="#5c6878" stroke-width="2" marker-end="url(#d2a)"/>
+        <defs><marker id="d2a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5c6878"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption>図2-1　データは「データセット→加工→カード」と流れる</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>階層</th><th>正体</th><th>本書で学ぶ章</th></tr>
+    <tr><td>① データセット</td><td>取り込んだ生データの表。Domoのすべての出発点</td><td>第3章</td></tr>
+    <tr><td>② Magic ETL</td><td>データセットを加工して「きれいなデータセット」を作る加工工程</td><td>第II部</td></tr>
+    <tr><td>② Beast Mode</td><td>カードを作る段階で書く計算式。データセットを変えずに指標を追加</td><td>第III部</td></tr>
+    <tr><td>③ カード</td><td>1つのグラフや表。分析の最小単位</td><td>第IV部</td></tr>
+    <tr><td>③ ダッシュボード</td><td>複数のカードを並べた1枚の画面</td><td>第22章</td></tr>
+  </table>
+
+  <h3>ETL と Beast Mode の使い分け（重要）</h3>
+  <p>どちらも「計算・加工」ですが、使う場所が違います。<strong>原則は「重い処理・全カードで共通の加工は ETL、カードごとの軽い指標は Beast Mode」</strong>です。</p>
+  <table>
+    <tr><th></th><th>Magic ETL</th><th>Beast Mode</th></tr>
+    <tr><td>処理する場所</td><td>事前にデータセットを加工</td><td>カードを表示する瞬間に計算</td></tr>
+    <tr><td>向く用途</td><td>結合・大量データの集計・共通の前処理</td><td>前年比・構成比などカード固有の指標</td></tr>
+    <tr><td>再利用</td><td>作った結果は全カードで使える</td><td>そのデータセットを使うカードで共有可</td></tr>
+    <tr><td>速度への影響</td><td>表示は速い（事前計算済み）</td><td>複雑だと表示が遅くなることがある</td></tr>
+  </table>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH3 -->
+<article class="chapter page-break" id="ch3">
+  <div class="chapter-head"><span class="kicker">Chapter 03</span><h2>データを取り込む ── コネクタとアップロード</h2></div>
+  <p>すべては<strong>データセットを作る</strong>ことから始まります。取り込み方は主に3つです。</p>
+
+  <h3>① ファイルアップロード</h3>
+  <p>最も簡単な方法。Excel（xlsx）や CSV を Domo にドラッグ＆ドロップするだけでデータセットになります。まず試すならこれです。手動更新のほか、定期的な差し替えも設定できます。</p>
+
+  <h3>② コネクタ（自動連携）</h3>
+  <p>Domo の真骨頂。<strong>1,000以上のコネクタ</strong>で、Google アナリティクス、各種広告、Salesforce、データベースなどに接続し、<strong>スケジュールに沿って自動でデータを取り込み続けます</strong>。一度設定すれば、最新データが毎日入ってくる状態を作れます。</p>
+
+  <h3>③ クラウドデータウェアハウス連携</h3>
+  <p>Snowflake、Databricks、Google BigQuery、AWS などの大規模データ基盤と、ガバナンスを保ったまま接続できます。大企業のデータ基盤と直結する使い方です。</p>
+
+  <h3>取り込み方式：追加（Append）か置換（Replace）か</h3>
+  <p>更新時の挙動は重要な設定です。<strong>置換（Replace）</strong>は毎回まるごと入れ替え、<strong>追加（Append）</strong>は新しい行を足していきます。日々の履歴を貯めるなら Append、最新スナップショットだけでよいなら Replace を選びます。</p>
+
+  <div class="note">取り込んだ直後のデータは「生」の状態です。列名がバラバラ、日付が文字列、不要な行が混在——そのままカードにするより、次章からの <strong>Magic ETL できれいに整える</strong>のが、高度な分析への近道です。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- ============ PART II ============ -->
+<section class="page-break"><div class="part-banner cyan"><div class="pl">PART II</div><h2>第 II 部　Magic ETL ── データ加工の全技術</h2></div></section>
+
+<!-- CH4 -->
+<article class="chapter" id="ch4">
+  <div class="chapter-head"><span class="kicker">Chapter 04</span><h2>Magic ETL の基本 ── タイルをつなぐ</h2></div>
+  <p><strong>Magic ETL</strong>（マジックETL）は、Domo のデータ加工ツールです。「ETL」は Extract（抽出）・Transform（変換）・Load（書き出し）の略。<strong>プログラミングなしで、「タイル」と呼ばれる処理ブロックを線でつなぐだけ</strong>でデータを加工できます。</p>
+
+  <div class="analogy">
+    <b>たとえるなら「ベルトコンベアの工場ライン」。</b><br>
+    左端から<b>生データ</b>を投入し、コンベア上に<b>加工機（タイル）</b>を順番に並べる。
+    「不要な行を捨てる機械」「列を計算する機械」「2つのデータをくっつける機械」を通過するたびに
+    データがきれいになり、右端から<b>完成データセット</b>が出てくる——これが Magic ETL です。
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 600 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Magic ETLの流れ">
+      <g font-family="sans-serif" font-size="10.5">
+        <rect x="15" y="45" width="90" height="40" rx="8" fill="#274b8c"/><text x="60" y="63" text-anchor="middle" fill="#fff">入力</text><text x="60" y="77" text-anchor="middle" fill="#c5d3ec" font-size="9">DataSet</text>
+        <rect x="135" y="45" width="90" height="40" rx="8" fill="#fff" stroke="#1c6e8c" stroke-width="1.5"/><text x="180" y="63" text-anchor="middle">絞り込み</text><text x="180" y="77" text-anchor="middle" font-size="9" fill="#5c6878">Filter</text>
+        <rect x="255" y="45" width="90" height="40" rx="8" fill="#fff" stroke="#1c6e8c" stroke-width="1.5"/><text x="300" y="63" text-anchor="middle">列を計算</text><text x="300" y="77" text-anchor="middle" font-size="9" fill="#5c6878">Formula</text>
+        <rect x="375" y="45" width="90" height="40" rx="8" fill="#fff" stroke="#1c6e8c" stroke-width="1.5"/><text x="420" y="63" text-anchor="middle">集計</text><text x="420" y="77" text-anchor="middle" font-size="9" fill="#5c6878">Group By</text>
+        <rect x="495" y="45" width="90" height="40" rx="8" fill="#5a9e2f"/><text x="540" y="63" text-anchor="middle" fill="#fff">出力</text><text x="540" y="77" text-anchor="middle" fill="#dcefca" font-size="9">完成</text>
+        <g stroke="#c8821a" stroke-width="2" marker-end="url(#d4a)">
+          <line x1="105" y1="65" x2="133" y2="65"/><line x1="225" y1="65" x2="253" y2="65"/>
+          <line x1="345" y1="65" x2="373" y2="65"/><line x1="465" y1="65" x2="493" y2="65"/>
+        </g>
+        <defs><marker id="d4a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c8821a"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption>図4-1　タイルを左から右へつないでデータを加工する</figcaption>
+  </figure>
+
+  <h3>基本操作の流れ</h3>
+  <ol class="body">
+    <li>Domo で「<strong>Magic ETL</strong>」の新規 DataFlow を作成する。</li>
+    <li>左のタイル一覧から、使いたいタイルを<strong>キャンバスにドラッグ</strong>する。</li>
+    <li>タイル同士を<strong>線でつなぐ</strong>（出力→次の入力）。</li>
+    <li>タイルをクリックして<strong>設定</strong>する（下部のエディタで条件や式を入力）。</li>
+    <li><strong>プレビュー</strong>で結果を確認しながら組み立てる。</li>
+    <li>最後に<strong>出力タイル</strong>で名前を付け、DataFlow を<strong>実行・保存</strong>する。</li>
+  </ol>
+
+  <h3>2026年の便利機能</h3>
+  <ul>
+    <li><strong>タイルの無効化（Disable Tiles）</strong>：消さずに一時的にオフにして検証できる。</li>
+    <li><strong>Run to Here</strong>：選んだタイルまでだけ実行し、トラブル箇所を素早く切り分け。</li>
+    <li><strong>Undo/Redo・操作履歴</strong>：やり直しが効く。<strong>列検索</strong>でタイル内の列を探せる。</li>
+    <li><strong>付箋（Sticky Notes）・タイルセクション</strong>でキャンバスを整理。<strong>ダークモード</strong>も。</li>
+  </ul>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH5 -->
+<article class="chapter page-break" id="ch5">
+  <div class="chapter-head"><span class="kicker">Chapter 05</span><h2>入力・出力タイル</h2></div>
+  <p>すべての DataFlow は<strong>入力で始まり、出力で終わります</strong>。</p>
+
+  <h3>入力タイル（Input DataSet）</h3>
+  <p>加工の材料となるデータセットを指定します。複数の入力タイルを置けば、複数のデータを1つの DataFlow で扱えます（結合の準備）。</p>
+
+  <h3>Fixed Input タイル（固定入力）</h3>
+  <p>2026年に強化された便利機能。<strong>外部データに頼らず、キャンバス上で直接データを作れる</strong>タイルです。手入力、コピペ、Excel/CSVアップロード、さらに<strong>AIによるサンプルデータ生成</strong>に対応。マスタ表（例：部門コード対応表）を手早く作るのに重宝します。</p>
+
+  <h3>出力タイル（Output DataSet）</h3>
+  <p>加工後のデータを<strong>新しいデータセットとして書き出します</strong>。ここで付けた名前のデータセットが、カード作成で選べるようになります。1つの DataFlow から複数の出力を作ることも可能です。</p>
+
+  <div class="note"><strong>命名のコツ：</strong>出力データセットには「<strong>用途がわかる名前</strong>」を付けましょう（例：「売上_月次集計_店舗別」）。後でカードを作る人が選びやすくなり、チーム運用が円滑になります。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH6 -->
+<article class="chapter page-break" id="ch6">
+  <div class="chapter-head"><span class="kicker">Chapter 06</span><h2>行を操作するタイル（絞る・並べる・集計）</h2></div>
+  <p>「行（レコード）」を対象にするタイル群です。データの量や粒度を変えます。</p>
+
+  <table>
+    <tr><th>タイル</th><th>機能</th><th>使用例</th></tr>
+    <tr><td><strong>Filter Rows</strong><br>（行の絞り込み）</td><td>条件に合う行だけ残す</td><td>「2026年のデータだけ」「金額>0だけ」</td></tr>
+    <tr><td><strong>Remove Duplicates</strong><br>（重複削除）</td><td>重複行を除く</td><td>顧客リストの重複を1件に</td></tr>
+    <tr><td><strong>Limit Rows</strong></td><td>先頭N行だけ残す</td><td>サンプル抽出・上位確認</td></tr>
+    <tr><td><strong>Rank &amp; Window</strong><br>（順位・ウィンドウ）</td><td>順位付けや累計など、行をまたぐ計算</td><td>店舗ごとの売上ランキング、累計</td></tr>
+    <tr><td><strong>Group By</strong><br>（集計）</td><td>指定列でグループ化し、合計・平均などに集約</td><td>「店舗別の売上合計」に粒度を変える</td></tr>
+  </table>
+
+  <h3>最重要：Group By（集計）タイル</h3>
+  <p>分析の核となるタイルです。<strong>「何ごとに（グループ）」「何を計算するか（集計）」</strong>の2つを指定します。たとえば明細データを「店舗ごとの売上合計」に変えると、行数がぐっと減り、分析しやすくなります。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Group Byの動き">
+      <g font-family="sans-serif" font-size="10">
+        <text x="110" y="20" text-anchor="middle" font-size="11" fill="#5c6878" font-weight="bold">加工前（明細）</text>
+        <rect x="30" y="30" width="160" height="110" rx="8" fill="#fff" stroke="#d2dae3"/>
+        <text x="40" y="48">A店 ・ 100</text><text x="40" y="66">A店 ・ 150</text>
+        <text x="40" y="84">B店 ・ 200</text><text x="40" y="102">A店 ・ 50</text><text x="40" y="120">B店 ・ 80</text>
+        <rect x="240" y="65" width="120" height="44" rx="10" fill="#1c6e8c"/>
+        <text x="300" y="83" text-anchor="middle" fill="#fff" font-size="11">Group By</text>
+        <text x="300" y="99" text-anchor="middle" fill="#c5e4ee" font-size="9">店舗ごとに SUM</text>
+        <text x="500" y="20" text-anchor="middle" font-size="11" fill="#5a9e2f" font-weight="bold">加工後（集計）</text>
+        <rect x="420" y="40" width="160" height="80" rx="8" fill="#fff" stroke="#5a9e2f" stroke-width="1.5"/>
+        <text x="430" y="62" font-weight="bold">A店 ・ 300</text><text x="430" y="86" font-weight="bold">B店 ・ 280</text>
+        <g stroke="#c8821a" stroke-width="2" marker-end="url(#d6a)">
+          <line x1="190" y1="85" x2="238" y2="85"/><line x1="360" y1="85" x2="418" y2="80"/>
+        </g>
+        <defs><marker id="d6a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c8821a"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption>図6-1　Group By で明細を「店舗別合計」に集約する</figcaption>
+  </figure>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH7 -->
+<article class="chapter page-break" id="ch7">
+  <div class="chapter-head"><span class="kicker">Chapter 07</span><h2>列を操作するタイル（追加・計算・変換）</h2></div>
+  <p>「列（カラム）」を対象にするタイル群です。新しい指標を作ったり、データ型を直したりします。</p>
+
+  <table>
+    <tr><th>タイル</th><th>機能</th></tr>
+    <tr><td><strong>Add Formula</strong>（計算式で列追加）</td><td>計算式を書いて新しい列を作る。ETL内の Beast Mode的存在</td></tr>
+    <tr><td><strong>Add Constants</strong>（定数列）</td><td>すべての行に同じ固定値の列を追加</td></tr>
+    <tr><td><strong>Select Columns</strong>（列の選択）</td><td>必要な列だけ残す／不要な列を捨てる</td></tr>
+    <tr><td><strong>Rename Columns</strong>（列名変更）</td><td>列名を分かりやすく変更</td></tr>
+    <tr><td><strong>Set Column Type</strong>（型変換）</td><td>文字列→数値、文字列→日付などに変換</td></tr>
+    <tr><td><strong>Value Mapper</strong>（値の置換）</td><td>「A→優良」のように値を別の値へ対応づけ</td></tr>
+    <tr><td><strong>Text Operations</strong>（テキスト処理）</td><td>大文字化、前後空白除去、結合など</td></tr>
+    <tr><td><strong>Replace Text</strong></td><td>文字列の一部を置換</td></tr>
+  </table>
+
+  <h3>Add Formula タイル ── ETL内で計算する</h3>
+  <p>列を計算で作る中心的なタイルです。Beast Mode と似た関数が使えます。たとえば「売上 − 原価」で粗利の列を作る、といった処理です。</p>
+  <pre><code><span class="c">-- 粗利の列を作る</span>
+`売上金額` - `原価金額`
+
+<span class="c">-- 税込金額の列を作る</span>
+<span class="f">ROUND</span>(`金額` * <span class="k">1.1</span>, <span class="k">0</span>)
+
+<span class="c">-- 区分の列を作る（条件分岐）</span>
+<span class="k">CASE WHEN</span> `金額` >= <span class="k">10000</span> <span class="k">THEN</span> <span class="s">'高額'</span>
+     <span class="k">WHEN</span> `金額` >= <span class="k">1000</span> <span class="k">THEN</span> <span class="s">'中額'</span>
+     <span class="k">ELSE</span> <span class="s">'少額'</span> <span class="k">END</span></code></pre>
+
+  <div class="caution"><b>型変換は最初にやる：</b>取り込んだ日付が「文字列」のままだと、日付の計算やグラフの時系列表示ができません。<b>Set Column Type で、日付列・数値列を正しい型に直す</b>ことを、加工の最初の習慣にしましょう。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH8 -->
+<article class="chapter page-break" id="ch8">
+  <div class="chapter-head"><span class="kicker">Chapter 08</span><h2>データを結合するタイル（Join・Append・Group By）</h2></div>
+  <p>複数のデータセットを1つにまとめるタイル群です。<strong>「横につなぐ（Join）」と「縦につなぐ（Append）」</strong>の違いが核心です。</p>
+
+  <h3>Join Data（横につなぐ）</h3>
+  <p>共通のキー（例：顧客ID）を手がかりに、<strong>2つの表を横に連結</strong>します。売上データに顧客マスタの「顧客名・地域」をくっつける、といった使い方です。</p>
+
+  <h4>4種類の結合タイプ</h4>
+  <table>
+    <tr><th>種類</th><th>残るデータ</th><th>使いどころ</th></tr>
+    <tr><td>Inner Join</td><td>両方に存在する行だけ</td><td>確実に一致するものだけ見たい</td></tr>
+    <tr><td>Left Join</td><td>左の全行＋右の一致分</td><td>売上を主役に、マスタ情報を付加（最頻出）</td></tr>
+    <tr><td>Right Join</td><td>右の全行＋左の一致分</td><td>Leftの逆</td></tr>
+    <tr><td>Full Outer Join</td><td>両方の全行</td><td>突合・欠損チェック</td></tr>
+  </table>
+
+  <figure>
+    <svg viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JoinとAppend">
+      <g font-family="sans-serif" font-size="10.5">
+        <text x="150" y="20" text-anchor="middle" font-size="12" fill="#1c6e8c" font-weight="bold">Join（横につなぐ）</text>
+        <rect x="50" y="35" width="90" height="60" rx="8" fill="#274b8c"/><text x="95" y="60" text-anchor="middle" fill="#fff">売上</text><text x="95" y="78" text-anchor="middle" fill="#c5d3ec" font-size="9">ID・金額</text>
+        <rect x="160" y="35" width="90" height="60" rx="8" fill="#1c6e8c"/><text x="205" y="60" text-anchor="middle" fill="#fff">顧客マスタ</text><text x="205" y="78" text-anchor="middle" fill="#c5e4ee" font-size="9">ID・名前</text>
+        <text x="150" y="115" text-anchor="middle" font-size="9" fill="#5c6878">ID をキーに 名前 を付加</text>
+
+        <text x="450" y="20" text-anchor="middle" font-size="12" fill="#5a9e2f" font-weight="bold">Append（縦につなぐ）</text>
+        <rect x="405" y="35" width="90" height="36" rx="8" fill="#5a9e2f"/><text x="450" y="58" text-anchor="middle" fill="#fff">1月の売上</text>
+        <rect x="405" y="80" width="90" height="36" rx="8" fill="#7bb84e"/><text x="450" y="103" text-anchor="middle" fill="#fff">2月の売上</text>
+        <text x="450" y="135" text-anchor="middle" font-size="9" fill="#5c6878">同じ列構成を積み重ねる</text>
+      </g>
+    </svg>
+    <figcaption>図8-1　Joinは横方向、Appendは縦方向の結合</figcaption>
+  </figure>
+
+  <h3>Append Rows（縦につなぐ）</h3>
+  <p><strong>同じ列構成のデータを縦に積み重ねます</strong>。「1月の売上」「2月の売上」を1つにまとめる、複数店舗の同形式データを統合する、といった用途です。</p>
+
+  <h3>Group By（集計）</h3>
+  <p>第6章で触れた集計タイルも、結合的に使えます。結合後のデータを「月×店舗ごと」に集計して粒度をそろえる、といった仕上げに使います。</p>
+
+  <blockquote><strong>結合の鉄則：</strong>Join の前に、両方のキー列の<strong>型と表記をそろえる</strong>こと。「ID」が片方は数値、片方は文字列だと一致しません。事前に Set Column Type で型を合わせましょう。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH9 -->
+<article class="chapter page-break" id="ch9">
+  <div class="chapter-head"><span class="kicker">Chapter 09</span><h2>高度なタイル（SQL・JSON・AI・Documents）</h2></div>
+  <p>標準タイルだけでは難しい処理に対応する、上級者向けのタイル群です。初心者は「こういうこともできる」と知っておけば十分です。</p>
+
+  <h3>SQL タイル</h3>
+  <p>自由に<strong>SQL文（MySQL系の文法）</strong>を書いて加工できます。共通テーブル式（CTE）、ウィンドウ関数、集計など標準的なSQLが使えます。複雑なロジックを一気に書きたい上級者向け。<strong>SELECT文のみ</strong>で、ストアドプロシージャや変数は使えません。</p>
+  <pre><code><span class="c">-- SQLタイルの例：店舗別の売上合計と平均</span>
+<span class="k">SELECT</span>
+  `店舗`,
+  <span class="f">SUM</span>(`金額`) <span class="k">AS</span> 売上合計,
+  <span class="f">AVG</span>(`金額`) <span class="k">AS</span> 平均単価
+<span class="k">FROM</span> input
+<span class="k">GROUP BY</span> `店舗`</code></pre>
+
+  <h3>JSON Expander タイル</h3>
+  <p>1つの列に詰め込まれた<strong>JSON形式のデータを、複数の列に展開</strong>します。APIから取得したネストされたデータを、複雑な解析なしで扱える形に変えられます。</p>
+
+  <h3>AI タイル群（2026年）</h3>
+  <ul>
+    <li><strong>AI Text Generation タイル</strong>：テキスト列をAIで処理。要約・分類・特定情報の抽出を、指示文（プロンプト）で指定して実行。例：問い合わせ文を「カテゴリ」に自動分類。</li>
+    <li><strong>Documents タイル</strong>：PDF・画像などの非構造化文書から構造化データを抽出し、通常のデータと一緒に扱える。</li>
+  </ul>
+
+  <div class="note">これらのAIタイルは、「数値だけでなく文章も分析対象にできる」という新時代の機能です。アンケートの自由記述、問い合わせ履歴、契約書などを、構造化データと並べて分析できます。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH10 -->
+<article class="chapter page-break" id="ch10">
+  <div class="chapter-head"><span class="kicker">Chapter 10</span><h2>実践：売上データを分析用に整える</h2></div>
+  <p>ここまでのタイルを組み合わせ、<strong>生の売上明細を「店舗別・月別の分析用データセット」に仕立てる</strong>流れを通しで見ます。これが Magic ETL の典型パターンです。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="実践フロー">
+      <g font-family="sans-serif" font-size="10">
+        <rect x="20" y="20" width="120" height="34" rx="8" fill="#274b8c"/><text x="80" y="41" text-anchor="middle" fill="#fff">① 入力：売上明細</text>
+        <rect x="20" y="68" width="120" height="34" rx="8" fill="#fff" stroke="#1c6e8c" stroke-width="1.4"/><text x="80" y="89" text-anchor="middle">② 型変換（日付）</text>
+        <rect x="20" y="116" width="120" height="34" rx="8" fill="#fff" stroke="#1c6e8c" stroke-width="1.4"/><text x="80" y="137" text-anchor="middle">③ 絞り込み</text>
+        <rect x="240" y="20" width="120" height="34" rx="8" fill="#274b8c"/><text x="300" y="41" text-anchor="middle" fill="#fff">④ 入力：店舗マスタ</text>
+        <rect x="240" y="68" width="120" height="34" rx="8" fill="#fff" stroke="#1c6e8c" stroke-width="1.4"/><text x="300" y="89" text-anchor="middle">⑤ Join（地域付加）</text>
+        <rect x="240" y="116" width="120" height="34" rx="8" fill="#fff" stroke="#1c6e8c" stroke-width="1.4"/><text x="300" y="137" text-anchor="middle">⑥ 粗利を計算</text>
+        <rect x="240" y="164" width="120" height="34" rx="8" fill="#fff" stroke="#1c6e8c" stroke-width="1.4"/><text x="300" y="185" text-anchor="middle">⑦ Group By</text>
+        <rect x="450" y="116" width="130" height="34" rx="8" fill="#5a9e2f"/><text x="515" y="137" text-anchor="middle" fill="#fff">⑧ 出力：分析用</text>
+        <g stroke="#c8821a" stroke-width="1.6" marker-end="url(#d10a)" fill="none">
+          <line x1="80" y1="54" x2="80" y2="66"/><line x1="80" y1="102" x2="80" y2="114"/>
+          <path d="M140,133 C190,133 190,89 238,86"/>
+          <line x1="300" y1="54" x2="300" y2="66"/>
+          <line x1="300" y1="102" x2="300" y2="114"/><line x1="300" y1="150" x2="300" y2="162"/>
+          <path d="M360,181 C410,181 410,137 448,133"/>
+        </g>
+        <defs><marker id="d10a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c8821a"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption>図10-1　典型的なETLパイプラインの全体像</figcaption>
+  </figure>
+
+  <h3>手順の解説</h3>
+  <ol class="body">
+    <li><strong>入力</strong>：売上明細データセットを置く。</li>
+    <li><strong>型変換</strong>：「日付」列を文字列から日付型へ（Set Column Type）。</li>
+    <li><strong>絞り込み</strong>：分析対象期間や有効データだけに（Filter Rows）。</li>
+    <li><strong>店舗マスタを入力</strong>：店舗コードと地域・店舗名の対応表。</li>
+    <li><strong>Join</strong>：売上に店舗マスタを Left Join し、地域・店舗名を付加。</li>
+    <li><strong>粗利を計算</strong>：Add Formula で「売上 − 原価」。</li>
+    <li><strong>Group By</strong>：「年月 × 地域 × 店舗」で、売上合計・粗利合計・件数を集計。</li>
+    <li><strong>出力</strong>：「売上_月次_店舗別」として書き出し、実行。</li>
+  </ol>
+
+  <div class="note">この出来上がったデータセットを使えば、第IV部で<strong>地域別売上の推移グラフ、店舗ランキング、粗利率のKPI</strong>などを、すいすい作れます。<strong>「きれいなデータセットを先に作る」ことが、高度なカード作成の9割を決めます。</strong></div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- ============ PART III ============ -->
+<section class="page-break"><div class="part-banner lime"><div class="pl">PART III</div><h2>第 III 部　Beast Mode ── 関数リファレンス完全版</h2></div></section>
+
+<!-- CH11 -->
+<article class="chapter" id="ch11">
+  <div class="chapter-head"><span class="kicker">Chapter 11</span><h2>Beast Mode とは ── カード上で計算する</h2></div>
+  <p><strong>Beast Mode</strong>（ビーストモード）は、<strong>カードを作る画面（Analyzer）で、その場で計算式を書いて新しい指標を作る</strong>機能です。データセットを変更せずに、「前年比」「構成比」「条件付きの集計」などを足せます。</p>
+
+  <div class="analogy">
+    <b>たとえるなら「料理を出す直前のひと手間」。</b><br>
+    ETLが厨房での本格的な仕込みなら、Beast Modeは<b>盛り付け直前にかける追加のソース</b>。
+    そのお皿（カード）だけにサッと加える、軽くて素早い計算です。
+  </div>
+
+  <h3>基本のルール（最重要）</h3>
+  <ul>
+    <li><strong>列名はバッククォートで囲む</strong>：<code>`売上金額`</code> のように。これが最頻出のエラー原因です。</li>
+    <li><strong>文字列はシングルクォート</strong>：<code>'東京'</code> のように。</li>
+    <li><strong>集計はSUM等で「列全体を包む」</strong>：カードの粒度に応じて正しく集計するため、<code>SUM(...)</code> で全体を包むのが基本です。</li>
+  </ul>
+
+  <h3>最重要の落とし穴：CASE と SUM の順番</h3>
+  <p>初心者が必ずつまずく点です。条件で絞った値を合計したいとき、<strong>SUMをCASEの内側に書くと正しく集計されません。CASE全体をSUMで包む</strong>のが正解です。</p>
+  <pre><code><span class="c">-- ✗ 間違い：SUMがCASEの内側（セル単位になってしまう）</span>
+<span class="k">CASE WHEN</span> `区分` = <span class="s">'新規'</span> <span class="k">THEN</span> <span class="f">SUM</span>(`売上`) <span class="k">END</span>
+
+<span class="c">-- ◎ 正しい：CASE全体をSUMで包む</span>
+<span class="f">SUM</span>(<span class="k">CASE WHEN</span> `区分` = <span class="s">'新規'</span> <span class="k">THEN</span> `売上` <span class="k">ELSE</span> <span class="k">0</span> <span class="k">END</span>)</code></pre>
+
+  <h3>ETLと Beast Mode、どちらで計算する？</h3>
+  <table>
+    <tr><th>こういうとき</th><th>おすすめ</th></tr>
+    <tr><td>全カードで使う共通の加工・結合</td><td>Magic ETL</td></tr>
+    <tr><td>大量データ・重い処理</td><td>Magic ETL（表示が速くなる）</td></tr>
+    <tr><td>このカードだけの指標（前年比など）</td><td>Beast Mode</td></tr>
+    <tr><td>試行錯誤しながら素早く作りたい</td><td>Beast Mode</td></tr>
+  </table>
+
+  <div class="caution"><b>パフォーマンス注意：</b><code>COUNT(DISTINCT ...)</code> や30行を超える複雑なCASEは、大きなデータセットでカード表示を遅くします。重い計算は ETL 側で事前処理するのが定石です。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH12 -->
+<article class="chapter page-break" id="ch12">
+  <div class="chapter-head"><span class="kicker">Chapter 12</span><h2>集計関数（SUM・AVG・COUNT ほか）</h2></div>
+  <p>複数の行を1つの値にまとめる関数です。<strong>カードのサマリー数値（Summary Number）に使えるのは、この集計関数で計算したもの</strong>です。</p>
+
+  <table>
+    <tr><th>関数</th><th>意味</th><th>例</th></tr>
+    <tr><td><code>SUM(x)</code></td><td>合計</td><td><code>SUM(`売上`)</code></td></tr>
+    <tr><td><code>AVG(x)</code></td><td>平均</td><td><code>AVG(`単価`)</code></td></tr>
+    <tr><td><code>COUNT(x)</code></td><td>件数（NULL除く）</td><td><code>COUNT(`注文ID`)</code></td></tr>
+    <tr><td><code>COUNT(DISTINCT x)</code></td><td>重複を除いた件数</td><td><code>COUNT(DISTINCT `顧客ID`)</code></td></tr>
+    <tr><td><code>MIN(x)</code> / <code>MAX(x)</code></td><td>最小 / 最大</td><td><code>MAX(`金額`)</code></td></tr>
+    <tr><td><code>MEDIAN(x)</code></td><td>中央値</td><td><code>MEDIAN(`単価`)</code></td></tr>
+    <tr><td><code>STDDEV_POP(x)</code></td><td>母標準偏差</td><td>ばらつきの分析</td></tr>
+    <tr><td><code>VAR_POP(x)</code></td><td>母分散</td><td>ばらつきの分析</td></tr>
+  </table>
+
+  <h3>よく使う組み合わせ</h3>
+  <pre><code><span class="c">-- 平均単価（合計を件数で割る＝加重平均）</span>
+<span class="f">SUM</span>(`売上金額`) / <span class="f">SUM</span>(`数量`)
+
+<span class="c">-- 条件付きの件数（新規顧客の数）</span>
+<span class="f">SUM</span>(<span class="k">CASE WHEN</span> `区分` = <span class="s">'新規'</span> <span class="k">THEN</span> <span class="k">1</span> <span class="k">ELSE</span> <span class="k">0</span> <span class="k">END</span>)
+
+<span class="c">-- ユニーク顧客数</span>
+<span class="f">COUNT</span>(<span class="k">DISTINCT</span> `顧客ID`)</code></pre>
+
+  <div class="note"><strong>サマリー数値の条件：</strong>カード左上に大きく出る「サマリー数値」にBeast Modeを使うには、その計算が<strong>何らかの形で集計されている</strong>必要があります（SUM等で包む）。集計していない式はサマリーに使えません。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH13 -->
+<article class="chapter page-break" id="ch13">
+  <div class="chapter-head"><span class="kicker">Chapter 13</span><h2>論理・条件関数（CASE・IFNULL ほか）</h2></div>
+  <p>条件によって値を変える、Beast Modeで最も多用する関数群です。</p>
+
+  <h3>CASE ── 条件分岐の王様</h3>
+  <p>「もし〜なら〜」を表現します。複数条件は WHEN を並べます。</p>
+  <pre><code><span class="c">-- 金額でランク分け</span>
+<span class="k">CASE</span>
+  <span class="k">WHEN</span> `金額` >= <span class="k">100000</span> <span class="k">THEN</span> <span class="s">'Aランク'</span>
+  <span class="k">WHEN</span> `金額` >= <span class="k">50000</span>  <span class="k">THEN</span> <span class="s">'Bランク'</span>
+  <span class="k">WHEN</span> `金額` >= <span class="k">10000</span>  <span class="k">THEN</span> <span class="s">'Cランク'</span>
+  <span class="k">ELSE</span> <span class="s">'Dランク'</span>
+<span class="k">END</span>
+
+<span class="c">-- 複数条件の組み合わせ（AND / OR / IN）</span>
+<span class="k">CASE WHEN</span> `地域` <span class="k">IN</span> (<span class="s">'東京'</span>,<span class="s">'神奈川'</span>) <span class="k">AND</span> `金額` > <span class="k">0</span>
+     <span class="k">THEN</span> <span class="s">'首都圏・有効'</span> <span class="k">ELSE</span> <span class="s">'その他'</span> <span class="k">END</span></code></pre>
+
+  <h3>NULL（空欄）を扱う関数</h3>
+  <table>
+    <tr><th>関数</th><th>意味</th></tr>
+    <tr><td><code>IFNULL(x, y)</code></td><td>xがNULLならyを返す</td></tr>
+    <tr><td><code>COALESCE(a,b,c)</code></td><td>最初に見つかった非NULL値を返す</td></tr>
+    <tr><td><code>NULLIF(a,b)</code></td><td>aとbが等しければNULLを返す（ゼロ除算回避に便利）</td></tr>
+  </table>
+
+  <pre><code><span class="c">-- ゼロ除算を避ける（達成率の計算）</span>
+<span class="f">SUM</span>(`実績`) / <span class="f">NULLIF</span>(<span class="f">SUM</span>(`目標`), <span class="k">0</span>)
+
+<span class="c">-- 空欄を「未分類」と表示</span>
+<span class="f">IFNULL</span>(`カテゴリ`, <span class="s">'未分類'</span>)</code></pre>
+
+  <blockquote><strong>0で割るとエラー</strong>になります。割り算の分母には <code>NULLIF(分母, 0)</code> を使う癖をつけると、エラーを防げます（0で割ろうとするとNULL＝空欄になり、エラーにならない）。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH14 -->
+<article class="chapter page-break" id="ch14">
+  <div class="chapter-head"><span class="kicker">Chapter 14</span><h2>数値・数学関数</h2></div>
+  <p>数値を丸めたり、加工したりする関数です。</p>
+
+  <table>
+    <tr><th>関数</th><th>意味</th><th>例</th></tr>
+    <tr><td><code>ROUND(x, n)</code></td><td>小数n桁で四捨五入</td><td><code>ROUND(`率`, 2)</code></td></tr>
+    <tr><td><code>CEIL(x)</code> / <code>FLOOR(x)</code></td><td>切り上げ / 切り捨て</td><td><code>CEIL(`個数`)</code></td></tr>
+    <tr><td><code>TRUNCATE(x, n)</code></td><td>n桁で切り捨て</td><td><code>TRUNCATE(`値`, 1)</code></td></tr>
+    <tr><td><code>ABS(x)</code></td><td>絶対値</td><td><code>ABS(`差分`)</code></td></tr>
+    <tr><td><code>POWER(x, y)</code></td><td>xのy乗</td><td><code>POWER(`値`, 2)</code></td></tr>
+    <tr><td><code>SQRT(x)</code></td><td>平方根</td><td><code>SQRT(`分散`)</code></td></tr>
+    <tr><td><code>MOD(x, y)</code></td><td>剰余（割った余り）</td><td><code>MOD(`行番号`, 2)</code></td></tr>
+    <tr><td><code>EXP(x)</code> / <code>LOG(x)</code> / <code>LN(x)</code></td><td>指数 / 対数</td><td>統計的な変換</td></tr>
+    <tr><td><code>SIGN(x)</code></td><td>符号（正なら1, 負なら-1）</td><td>増減の方向判定</td></tr>
+  </table>
+
+  <pre><code><span class="c">-- 税込価格（小数切り捨て）</span>
+<span class="f">FLOOR</span>(`本体価格` * <span class="k">1.1</span>)
+
+<span class="c">-- 達成率をパーセント表示用に（小数1桁）</span>
+<span class="f">ROUND</span>(<span class="f">SUM</span>(`実績`) / <span class="f">NULLIF</span>(<span class="f">SUM</span>(`目標`),<span class="k">0</span>) * <span class="k">100</span>, <span class="k">1</span>)</code></pre>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH15 -->
+<article class="chapter page-break" id="ch15">
+  <div class="chapter-head"><span class="kicker">Chapter 15</span><h2>文字列関数</h2></div>
+  <p>テキストを加工・抽出・判定する関数です。</p>
+
+  <table>
+    <tr><th>関数</th><th>意味</th><th>例</th></tr>
+    <tr><td><code>CONCAT(a, b)</code></td><td>文字列を結合</td><td><code>CONCAT(`姓`,' ',`名`)</code></td></tr>
+    <tr><td><code>UPPER(x)</code> / <code>LOWER(x)</code></td><td>大文字 / 小文字化</td><td><code>UPPER(`コード`)</code></td></tr>
+    <tr><td><code>TRIM(x)</code></td><td>前後の空白を除去</td><td><code>TRIM(`名前`)</code></td></tr>
+    <tr><td><code>LENGTH(x)</code></td><td>文字数</td><td><code>LENGTH(`コード`)</code></td></tr>
+    <tr><td><code>SUBSTRING(x, 開始, 長さ)</code></td><td>部分文字列を抽出</td><td><code>SUBSTRING(`コード`,1,3)</code></td></tr>
+    <tr><td><code>LEFT(x, n)</code> / <code>RIGHT(x, n)</code></td><td>左 / 右からn文字</td><td><code>LEFT(`郵便番号`,3)</code></td></tr>
+    <tr><td><code>REPLACE(x, 旧, 新)</code></td><td>文字列を置換</td><td><code>REPLACE(`電話`,'-','')</code></td></tr>
+    <tr><td><code>LOCATE(探す, x)</code></td><td>位置を返す</td><td><code>LOCATE('@',`メール`)</code></td></tr>
+    <tr><td><code>x LIKE 'パターン'</code></td><td>部分一致判定（%は任意文字）</td><td><code>`商品` LIKE '%セット%'</code></td></tr>
+  </table>
+
+  <pre><code><span class="c">-- 商品コードの先頭2文字でカテゴリ判定</span>
+<span class="k">CASE</span> <span class="f">LEFT</span>(`商品コード`, <span class="k">2</span>)
+  <span class="k">WHEN</span> <span class="s">'FD'</span> <span class="k">THEN</span> <span class="s">'食品'</span>
+  <span class="k">WHEN</span> <span class="s">'DR'</span> <span class="k">THEN</span> <span class="s">'飲料'</span>
+  <span class="k">ELSE</span> <span class="s">'その他'</span>
+<span class="k">END</span>
+
+<span class="c">-- メールアドレスからドメインを抽出</span>
+<span class="f">SUBSTRING</span>(`メール`, <span class="f">LOCATE</span>(<span class="s">'@'</span>, `メール`) + <span class="k">1</span>, <span class="k">100</span>)</code></pre>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH16 -->
+<article class="chapter page-break" id="ch16">
+  <div class="chapter-head"><span class="kicker">Chapter 16</span><h2>日付・時刻関数</h2></div>
+  <p>時系列分析の要。日付の加工・抽出・差分計算を行います。</p>
+
+  <table>
+    <tr><th>関数</th><th>意味</th></tr>
+    <tr><td><code>CURRENT_DATE()</code></td><td>今日の日付</td></tr>
+    <tr><td><code>YEAR(d)</code> / <code>MONTH(d)</code> / <code>DAY(d)</code></td><td>年 / 月 / 日を取り出す</td></tr>
+    <tr><td><code>QUARTER(d)</code></td><td>四半期（1〜4）</td></tr>
+    <tr><td><code>DAYOFWEEK(d)</code></td><td>曜日（1=日曜）。※WEEKDAYは非対応</td></tr>
+    <tr><td><code>WEEK(d)</code></td><td>年の第何週か</td></tr>
+    <tr><td><code>DATE_FORMAT(d, '書式')</code></td><td>日付を指定書式の文字列に</td></tr>
+    <tr><td><code>DATE_ADD(d, INTERVAL n 単位)</code></td><td>日付を加算</td></tr>
+    <tr><td><code>DATE_SUB(d, INTERVAL n 単位)</code></td><td>日付を減算</td></tr>
+    <tr><td><code>DATEDIFF(d1, d2)</code></td><td>2つの日付の差（日数）</td></tr>
+    <tr><td><code>STR_TO_DATE(s, '書式')</code></td><td>文字列を日付に変換</td></tr>
+    <tr><td><code>LAST_DAY(d)</code></td><td>その月の末日</td></tr>
+  </table>
+
+  <pre><code><span class="c">-- 年月のラベルを作る（例：2026-06）</span>
+<span class="f">DATE_FORMAT</span>(`受注日`, <span class="s">'%Y-%m'</span>)
+
+<span class="c">-- 30日前以降か判定（直近30日フラグ）</span>
+<span class="k">CASE WHEN</span> `受注日` >= <span class="f">DATE_SUB</span>(<span class="f">CURRENT_DATE</span>(), <span class="k">INTERVAL</span> <span class="k">30</span> <span class="k">DAY</span>)
+     <span class="k">THEN</span> <span class="s">'直近30日'</span> <span class="k">ELSE</span> <span class="s">'それ以前'</span> <span class="k">END</span>
+
+<span class="c">-- 受注から出荷までのリードタイム（日数）</span>
+<span class="f">DATEDIFF</span>(`出荷日`, `受注日`)
+
+<span class="c">-- 今年のデータだけを集計</span>
+<span class="f">SUM</span>(<span class="k">CASE WHEN</span> <span class="f">YEAR</span>(`受注日`) = <span class="f">YEAR</span>(<span class="f">CURRENT_DATE</span>())
+         <span class="k">THEN</span> `金額` <span class="k">ELSE</span> <span class="k">0</span> <span class="k">END</span>)</code></pre>
+
+  <div class="note"><strong>書式記号：</strong><code>%Y</code>=4桁年、<code>%m</code>=月（01-12）、<code>%d</code>=日、<code>%H</code>=時。<code>DATE_ADD</code>等の単位は <code>DAY / MONTH / YEAR / WEEK / HOUR</code> などが使えます。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH17 -->
+<article class="chapter page-break" id="ch17">
+  <div class="chapter-head"><span class="kicker">Chapter 17</span><h2>ウィンドウ関数と高度な計算</h2></div>
+  <p>「行をまたいだ計算」を行う高度な関数です。累計・順位・前行との比較などに使います。</p>
+
+  <h3>主なウィンドウ関数</h3>
+  <table>
+    <tr><th>関数</th><th>意味</th></tr>
+    <tr><td><code>RANK()</code> / <code>DENSE_RANK()</code></td><td>順位付け</td></tr>
+    <tr><td><code>ROW_NUMBER()</code></td><td>連番</td></tr>
+    <tr><td><code>LAG(x)</code> / <code>LEAD(x)</code></td><td>前の行 / 次の行の値</td></tr>
+    <tr><td><code>SUM(x) OVER (...)</code></td><td>累計などの集計ウィンドウ</td></tr>
+    <tr><td><code>FIRST_VALUE</code> / <code>LAST_VALUE</code></td><td>区間の最初 / 最後の値</td></tr>
+  </table>
+
+  <pre><code><span class="c">-- 店舗ごとの売上ランキング</span>
+<span class="f">RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER BY</span> <span class="f">SUM</span>(`売上`) <span class="k">DESC</span>)
+
+<span class="c">-- 日次の累計売上（時系列で積み上げ）</span>
+<span class="f">SUM</span>(<span class="f">SUM</span>(`売上`)) <span class="k">OVER</span> (<span class="k">ORDER BY</span> `日付`
+     <span class="k">ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</span>)</code></pre>
+
+  <div class="caution"><b>重要な注意：</b>ウィンドウ関数をBeast Modeでさらに集計（SUMで包むなど）しようとすると、エラーや想定外の結果になりがちです。公式コミュニティでも<b>「ウィンドウ関数を使う計算は、Beast Modeより Magic ETL の Rank &amp; Window タイルで事前に作る」</b>ことが推奨されています。複雑な行間計算は ETL 側が安全です。</div>
+
+  <h3>使い分けの指針</h3>
+  <table>
+    <tr><th>やりたいこと</th><th>おすすめの作り方</th></tr>
+    <tr><td>シンプルな順位・累計</td><td>ETLの Rank &amp; Window タイル</td></tr>
+    <tr><td>前年比・前月比</td><td>Beast Mode（次章のレシピ参照）または Period over Period 機能</td></tr>
+    <tr><td>複雑な行間ロジック</td><td>ETLの SQL タイル</td></tr>
+  </table>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH18 -->
+<article class="chapter page-break" id="ch18">
+  <div class="chapter-head"><span class="kicker">Chapter 18</span><h2>実践レシピ集 ── 前年比・累計・構成比</h2></div>
+  <p>現場で頻出する指標を、<strong>そのままコピーして使えるBeast Mode</strong>として集めました。列名はご自身のデータに合わせて変えてください。</p>
+
+  <h3>① 構成比（全体に占める割合）</h3>
+  <pre><code><span class="c">-- このカテゴリの売上が全体の何%か</span>
+<span class="f">SUM</span>(`売上`) / <span class="f">SUM</span>(<span class="f">SUM</span>(`売上`)) <span class="k">OVER</span> () * <span class="k">100</span></code></pre>
+
+  <h3>② 前年同期比（YoY）</h3>
+  <pre><code><span class="c">-- 今年の売上</span>
+<span class="f">SUM</span>(<span class="k">CASE WHEN</span> <span class="f">YEAR</span>(`日付`) = <span class="f">YEAR</span>(<span class="f">CURRENT_DATE</span>())
+         <span class="k">THEN</span> `売上` <span class="k">ELSE</span> <span class="k">0</span> <span class="k">END</span>)
+
+<span class="c">-- 前年の売上</span>
+<span class="f">SUM</span>(<span class="k">CASE WHEN</span> <span class="f">YEAR</span>(`日付`) = <span class="f">YEAR</span>(<span class="f">CURRENT_DATE</span>()) - <span class="k">1</span>
+         <span class="k">THEN</span> `売上` <span class="k">ELSE</span> <span class="k">0</span> <span class="k">END</span>)
+
+<span class="c">-- 前年比（%）= 今年 ÷ 前年 × 100</span>
+<span class="f">SUM</span>(<span class="k">CASE WHEN</span> <span class="f">YEAR</span>(`日付`)=<span class="f">YEAR</span>(<span class="f">CURRENT_DATE</span>()) <span class="k">THEN</span> `売上` <span class="k">ELSE</span> <span class="k">0</span> <span class="k">END</span>)
+/ <span class="f">NULLIF</span>(<span class="f">SUM</span>(<span class="k">CASE WHEN</span> <span class="f">YEAR</span>(`日付`)=<span class="f">YEAR</span>(<span class="f">CURRENT_DATE</span>())-<span class="k">1</span> <span class="k">THEN</span> `売上` <span class="k">ELSE</span> <span class="k">0</span> <span class="k">END</span>), <span class="k">0</span>) * <span class="k">100</span></code></pre>
+
+  <h3>③ 達成率（目標に対する実績）</h3>
+  <pre><code><span class="f">SUM</span>(`実績`) / <span class="f">NULLIF</span>(<span class="f">SUM</span>(`目標`), <span class="k">0</span>) * <span class="k">100</span></code></pre>
+
+  <h3>④ 粗利率</h3>
+  <pre><code>(<span class="f">SUM</span>(`売上`) - <span class="f">SUM</span>(`原価`)) / <span class="f">NULLIF</span>(<span class="f">SUM</span>(`売上`), <span class="k">0</span>) * <span class="k">100</span></code></pre>
+
+  <h3>⑤ 客単価</h3>
+  <pre><code><span class="f">SUM</span>(`売上`) / <span class="f">NULLIF</span>(<span class="f">COUNT</span>(<span class="k">DISTINCT</span> `注文ID`), <span class="k">0</span>)</code></pre>
+
+  <h3>⑥ 条件付き構成比（新規顧客比率）</h3>
+  <pre><code><span class="f">COUNT</span>(<span class="k">DISTINCT CASE WHEN</span> `区分`=<span class="s">'新規'</span> <span class="k">THEN</span> `顧客ID` <span class="k">END</span>)
+/ <span class="f">NULLIF</span>(<span class="f">COUNT</span>(<span class="k">DISTINCT</span> `顧客ID`), <span class="k">0</span>) * <span class="k">100</span></code></pre>
+
+  <div class="note">これらは<strong>テンプレートとして保存</strong>しておくと便利です。一度作ったBeast Modeは、同じデータセットを使う他のカードでも呼び出せます。チームで共有すれば、全員が同じ定義の指標を使えます。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- ============ PART IV ============ -->
+<section class="page-break"><div class="part-banner cyan"><div class="pl">PART IV</div><h2>第 IV 部　カードとダッシュボード</h2></div></section>
+
+<!-- CH19 -->
+<article class="chapter" id="ch19">
+  <div class="chapter-head"><span class="kicker">Chapter 19</span><h2>カードの作り方 ── Analyzer 徹底解説</h2></div>
+  <p><strong>カード</strong>は、1つのグラフや表のこと。Domo分析の最小単位です。カードは<strong>Analyzer（アナライザー）</strong>という画面で作ります。</p>
+
+  <h3>Analyzer の3つの基本パーツ</h3>
+  <p>Analyzerは、左から「データの列」「設定エリア」「プレビュー」で構成されます。設定の中心は次の3つです。</p>
+  <table>
+    <tr><th>パーツ</th><th>役割</th><th>たとえると</th></tr>
+    <tr><td>カテゴリ（X軸 / 行）</td><td>「何ごとに」見るか</td><td>グラフの横軸・表の行</td></tr>
+    <tr><td>値（Y軸 / メジャー）</td><td>「何を」測るか（集計対象）</td><td>グラフの縦軸・棒の高さ</td></tr>
+    <tr><td>シリーズ（系列 / 色分け）</td><td>「何で」分けるか</td><td>色違いの棒・線</td></tr>
+  </table>
+
+  <figure>
+    <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Analyzerの構成">
+      <g font-family="sans-serif" font-size="10.5">
+        <rect x="30" y="30" width="120" height="120" rx="10" fill="#fff" stroke="#274b8c" stroke-width="1.5"/>
+        <text x="90" y="50" text-anchor="middle" font-weight="bold" fill="#274b8c">① データの列</text>
+        <text x="90" y="72" text-anchor="middle" font-size="9" fill="#5c6878">日付 / 店舗</text>
+        <text x="90" y="88" text-anchor="middle" font-size="9" fill="#5c6878">売上 / 数量</text>
+        <text x="90" y="110" text-anchor="middle" font-size="9" fill="#5c6878">＋ Beast Mode</text>
+        <rect x="180" y="30" width="160" height="120" rx="10" fill="#fff" stroke="#1c6e8c" stroke-width="1.5"/>
+        <text x="260" y="50" text-anchor="middle" font-weight="bold" fill="#1c6e8c">② 設定エリア</text>
+        <text x="260" y="74" text-anchor="middle" font-size="9.5" fill="#16202e">カテゴリ：店舗</text>
+        <text x="260" y="94" text-anchor="middle" font-size="9.5" fill="#16202e">値：SUM(売上)</text>
+        <text x="260" y="114" text-anchor="middle" font-size="9.5" fill="#16202e">シリーズ：年</text>
+        <rect x="370" y="30" width="200" height="120" rx="10" fill="#5a9e2f"/>
+        <text x="470" y="50" text-anchor="middle" font-weight="bold" fill="#fff">③ プレビュー</text>
+        <rect x="400" y="95" width="20" height="40" fill="#fff" opacity=".85"/>
+        <rect x="430" y="75" width="20" height="60" fill="#fff" opacity=".85"/>
+        <rect x="460" y="105" width="20" height="30" fill="#fff" opacity=".85"/>
+        <rect x="490" y="65" width="20" height="70" fill="#fff" opacity=".85"/>
+        <rect x="520" y="88" width="20" height="47" fill="#fff" opacity=".85"/>
+      </g>
+    </svg>
+    <figcaption>図19-1　Analyzer：列を設定に置くとグラフができる</figcaption>
+  </figure>
+
+  <h3>作成の基本手順</h3>
+  <ol class="body">
+    <li>データセットを選び「カードを作成」→ Analyzerを開く。</li>
+    <li><strong>カテゴリ</strong>に「店舗」、<strong>値</strong>に「売上（SUM）」を入れる。</li>
+    <li>必要なら<strong>シリーズ</strong>に「年」を入れて色分け。</li>
+    <li>上部で<strong>チャートの種類</strong>を選ぶ（棒・線・円など）。</li>
+    <li>必要な指標がなければ<strong>Beast Mode</strong>で作って値に追加。</li>
+    <li>タイトルを付けて<strong>保存</strong>。ダッシュボードに配置。</li>
+  </ol>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH20 -->
+<article class="chapter page-break" id="ch20">
+  <div class="chapter-head"><span class="kicker">Chapter 20</span><h2>チャートの選び方カタログ</h2></div>
+  <p>Domoには非常に多くのチャート種類があります。<strong>「何を伝えたいか」で選ぶ</strong>のが正解です。目的別の早見表です。</p>
+
+  <table>
+    <tr><th>伝えたいこと</th><th>おすすめチャート</th></tr>
+    <tr><td>項目間の大小を比べる</td><td>横棒・縦棒グラフ</td></tr>
+    <tr><td>時間の推移を見る</td><td>折れ線・面グラフ</td></tr>
+    <tr><td>全体に占める割合</td><td>円・ドーナツ・100%積み上げ棒</td></tr>
+    <tr><td>2指標の関係を見る</td><td>散布図・バブルチャート</td></tr>
+    <tr><td>1つの重要数値を見せる</td><td>サマリー数値・ゲージ</td></tr>
+    <tr><td>目標と実績の対比</td><td>ゲージ・ターゲット付き棒</td></tr>
+    <tr><td>地域別の分布</td><td>マップ（地図）</td></tr>
+    <tr><td>多数の明細を見せる</td><td>テーブル（表）</td></tr>
+    <tr><td>2軸の複合（売上と件数など）</td><td>複合グラフ（棒＋線）</td></tr>
+    <tr><td>段階ごとの減少</td><td>ファネル（じょうご）</td></tr>
+    <tr><td>カテゴリ×時間の濃淡</td><td>ヒートマップ</td></tr>
+  </table>
+
+  <div class="analogy"><b>選び方の合言葉：</b>「<b>比較は棒、推移は線、割合は円、関係は散布図</b>」。この4つを基本に、迷ったらまず棒グラフから始めると失敗しません。円グラフは項目が多いと見づらいので、5個程度までが目安です。</div>
+
+  <blockquote><strong>やりがちな失敗：</strong>1枚のカードに情報を詰め込みすぎること。<strong>「1カード＝1メッセージ」</strong>を守ると、見る人に伝わりやすくなります。複雑なものは複数カードに分けましょう。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH21 -->
+<article class="chapter page-break" id="ch21">
+  <div class="chapter-head"><span class="kicker">Chapter 21</span><h2>高度なカード ── サマリー・色ルール・ドリル</h2></div>
+  <p>ここが本書の目標、<strong>「初心者でも高度なカードを作る」</strong>核心です。見栄えと機能を一段引き上げる技を紹介します。</p>
+
+  <h3>① サマリー数値（Summary Number）</h3>
+  <p>カード左上に<strong>大きく1つの数値</strong>を表示する機能。KPIを一目で見せられます。Beast Modeで作った集計指標（達成率など）も設定でき、<strong>「前年比 +12%」</strong>のような重要数字を主役にできます。</p>
+
+  <h3>② 色ルール（Color Rules）</h3>
+  <p>値に応じて<strong>自動で色を変える</strong>機能。「目標未達は赤、達成は緑」のように、<strong>見るだけで状態がわかるカード</strong>を作れます。条件はBeast Modeと組み合わせるとさらに柔軟になります。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="色ルール">
+      <g font-family="sans-serif" font-size="11">
+        <text x="300" y="22" text-anchor="middle" font-size="12" fill="#16202e" font-weight="bold">達成率に応じて棒の色が自動で変わる</text>
+        <rect x="60" y="80" width="50" height="40" fill="#c0461f"/><text x="85" y="135" text-anchor="middle" font-size="9">A店 70%</text>
+        <rect x="160" y="55" width="50" height="65" fill="#c8821a"/><text x="185" y="135" text-anchor="middle" font-size="9">B店 90%</text>
+        <rect x="260" y="40" width="50" height="80" fill="#5a9e2f"/><text x="285" y="135" text-anchor="middle" font-size="9">C店 105%</text>
+        <rect x="360" y="35" width="50" height="85" fill="#5a9e2f"/><text x="385" y="135" text-anchor="middle" font-size="9">D店 110%</text>
+        <rect x="460" y="90" width="50" height="30" fill="#c0461f"/><text x="485" y="135" text-anchor="middle" font-size="9">E店 60%</text>
+        <text x="540" y="55" font-size="9" fill="#5a9e2f">■達成</text>
+        <text x="540" y="72" font-size="9" fill="#c8821a">■あと一歩</text>
+        <text x="540" y="89" font-size="9" fill="#c0461f">■未達</text>
+      </g>
+    </svg>
+    <figcaption>図21-1　色ルールで「状態が一目でわかる」カードに</figcaption>
+  </figure>
+
+  <h3>③ ドリルダウン（Drill Path）</h3>
+  <p>カードをクリックすると<strong>より詳細な階層へ掘り下げられる</strong>機能。「地域別」のグラフをクリック→「その地域の店舗別」→「店舗の商品別」と、1枚のカードで多段階の分析ができます。経営層向けには概要、クリックで現場の詳細、という使い方が可能です。</p>
+
+  <h3>④ その他の高度機能</h3>
+  <ul>
+    <li><strong>参照線（Goal/Reference Line）</strong>：目標ラインを引いて達成状況を可視化。</li>
+    <li><strong>並べ替え・上位N</strong>：「売上トップ10店舗」だけを表示。</li>
+    <li><strong>注釈（Annotation）</strong>：グラフ上に「ここでキャンペーン実施」などのメモを残す。</li>
+    <li><strong>期間比較（Period over Period）</strong>：前期間との比較を自動で表示。</li>
+  </ul>
+
+  <div class="note"><strong>高度なカードの正体：</strong>実は「きれいなETLデータ ＋ 的確なBeast Mode ＋ サマリー数値 ＋ 色ルール ＋ ドリル」の組み合わせにすぎません。<strong>一つずつ足していけば、初心者でも“それっぽい”高度なカードが必ず作れます。</strong></div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH22 -->
+<article class="chapter page-break" id="ch22">
+  <div class="chapter-head"><span class="kicker">Chapter 22</span><h2>ダッシュボード設計とフィルター</h2></div>
+  <p><strong>ダッシュボード</strong>は、複数のカードを1枚に並べた画面です。バラバラのカードを「意味のあるストーリー」にまとめる場所です。</p>
+
+  <h3>良いダッシュボードの構成</h3>
+  <ol class="body">
+    <li><strong>上段にKPI</strong>：最重要の数値（売上・達成率など）をサマリーカードで。</li>
+    <li><strong>中段に推移</strong>：時系列の折れ線で「流れ」を見せる。</li>
+    <li><strong>下段に内訳</strong>：店舗別・商品別などの詳細を棒や表で。</li>
+  </ol>
+  <p>視線は上から下へ流れます。<strong>「結論（KPI）→ 推移 → 詳細」</strong>の順に置くと、誰が見ても理解しやすくなります。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ダッシュボード構成">
+      <g font-family="sans-serif" font-size="10">
+        <rect x="40" y="20" width="160" height="40" rx="8" fill="#274b8c"/><text x="120" y="44" text-anchor="middle" fill="#fff">KPI：売上 ¥12.3M</text>
+        <rect x="220" y="20" width="160" height="40" rx="8" fill="#274b8c"/><text x="300" y="44" text-anchor="middle" fill="#fff">KPI：達成率 108%</text>
+        <rect x="400" y="20" width="160" height="40" rx="8" fill="#274b8c"/><text x="480" y="44" text-anchor="middle" fill="#fff">KPI：客単価 ¥3,200</text>
+        <rect x="40" y="75" width="520" height="55" rx="8" fill="#1c6e8c"/><text x="300" y="107" text-anchor="middle" fill="#fff">中段：月別売上推移（折れ線）</text>
+        <rect x="40" y="145" width="250" height="45" rx="8" fill="#5a9e2f"/><text x="165" y="172" text-anchor="middle" fill="#fff">下段：店舗別ランキング</text>
+        <rect x="310" y="145" width="250" height="45" rx="8" fill="#5a9e2f"/><text x="435" y="172" text-anchor="middle" fill="#fff">下段：商品カテゴリ別内訳</text>
+      </g>
+    </svg>
+    <figcaption>図22-1　KPI→推移→詳細の三段構成</figcaption>
+  </figure>
+
+  <h3>フィルター（Page Filters）</h3>
+  <p>ダッシュボード上部に<strong>フィルター</strong>を置くと、<strong>1つの操作で全カードを一斉に絞り込めます</strong>。「2026年6月」「東京地域」を選ぶと、すべてのカードがその条件に更新されます。見る人が自分で切り口を変えられる、インタラクティブなダッシュボードの要です。</p>
+
+  <h3>関連機能</h3>
+  <ul>
+    <li><strong>カードのコピー・サイズ調整</strong>でレイアウトを整える。</li>
+    <li><strong>テキストカード</strong>で見出しや説明を挿入。</li>
+    <li><strong>スケジュール配信</strong>で、定期的にダッシュボードをメール送信。</li>
+    <li><strong>Alerts（アラート）</strong>で、指標が閾値を超えたら通知。</li>
+  </ul>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- ============ PART V ============ -->
+<section class="page-break"><div class="part-banner lime"><div class="pl">PART V</div><h2>第 V 部　運用・共有・上達</h2></div></section>
+
+<!-- CH23 -->
+<article class="chapter" id="ch23">
+  <div class="chapter-head"><span class="kicker">Chapter 23</span><h2>共有・権限・PDP（行レベル制御）</h2></div>
+  <p>作ったカードやダッシュボードは、チームで共有してこそ価値が出ます。同時に<strong>「誰に何を見せるか」の制御</strong>が重要になります。</p>
+
+  <h3>共有の基本</h3>
+  <ul>
+    <li><strong>ダッシュボード／カードの共有</strong>：個人・グループに対し、閲覧・編集の権限を付与。</li>
+    <li><strong>スケジュール配信</strong>：定期的にPDFやリンクをメール送信。</li>
+    <li><strong>埋め込み（Embed）</strong>：外部サイトやポータルにカードを埋め込む。</li>
+  </ul>
+
+  <h3>PDP（Personalized Data Permissions）── 行レベルの制御</h3>
+  <p>Domo の強力な機能。<strong>同じカードでも、見る人によって表示されるデータを変えられます</strong>。たとえば「東京の店長には東京のデータだけ、大阪の店長には大阪のデータだけ」を、1枚のカードで実現できます。</p>
+
+  <div class="analogy"><b>たとえるなら「自動で内容が変わる回覧板」。</b>同じダッシュボードを配っても、受け取った人の担当範囲のデータだけが見える。全社員に同じURLを共有しても、情報漏洩なく「自分ごとの数字」を届けられます。</div>
+
+  <div class="caution"><b>権限設計は最初に決める：</b>後から変えると混乱します。「部署ごと」「役職ごと」など、<b>共有のルールを最初に決めてからグループを作る</b>のが、安全でスムーズな運用のコツです。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH24 -->
+<article class="chapter page-break" id="ch24">
+  <div class="chapter-head"><span class="kicker">Chapter 24</span><h2>パフォーマンスとベストプラクティス</h2></div>
+  <p>「カードが重い」「更新が遅い」を防ぐ、現場の知恵をまとめます。</p>
+
+  <h3>速いダッシュボードの原則</h3>
+  <ol class="body">
+    <li><strong>重い計算はETLへ</strong>：複雑なBeast Mode、<code>COUNT(DISTINCT)</code>、長大なCASEは、できるだけMagic ETLで事前計算する。カード表示が劇的に速くなります。</li>
+    <li><strong>データは必要な粒度まで集計しておく</strong>：明細のまま何百万行を扱うより、ETLで日次・店舗別などに集計したデータセットを使う。</li>
+    <li><strong>不要な列は捨てる</strong>：Select Columnsで分析に使う列だけに絞る。</li>
+    <li><strong>ウィンドウ関数はETL側で</strong>：累計・順位はRank &amp; Windowタイルで作る（第17章）。</li>
+  </ol>
+
+  <h3>運用のベストプラクティス</h3>
+  <ul>
+    <li><strong>命名規則を統一</strong>：データセット・カード・DataFlowに、用途がわかる名前を。</li>
+    <li><strong>ETLにメモを残す</strong>：付箋（Sticky Notes）でロジックの意図を記録。引き継ぎが楽になります。</li>
+    <li><strong>Beast Modeを共有資産に</strong>：標準指標は定義を統一し、全員が同じ計算を使う。</li>
+    <li><strong>更新スケジュールを設計</strong>：データの鮮度と負荷のバランスを取る。</li>
+    <li><strong>まず小さく作る</strong>：完璧を目指さず、1枚のカードから。動かしながら育てる。</li>
+  </ul>
+
+  <blockquote><strong>困ったときは：</strong>Domoには活発な公式コミュニティフォーラムと知識ベースがあります。Beast Modeのエラーや特殊な集計は、たいてい誰かが同じ問題を解決済みです。「Domo community + やりたいこと」で検索する習慣が、上達を加速します。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH25 -->
+<article class="chapter page-break" id="ch25">
+  <div class="chapter-head"><span class="kicker">Chapter 25</span><h2>まとめ ── 高度なカードを作る最短ルート</h2></div>
+  <p>本書の全体を、行動の地図に凝縮します。<strong>高度なカードは、この順番で作れば必ず完成します。</strong></p>
+
+  <figure>
+    <svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="最短ルート">
+      <g font-family="sans-serif" font-size="10.5" fill="#fff">
+        <circle cx="70" cy="75" r="34" fill="#274b8c"/><text x="70" y="72" text-anchor="middle">取込</text><text x="70" y="88" text-anchor="middle" font-size="8">データセット</text>
+        <circle cx="190" cy="75" r="34" fill="#1c6e8c"/><text x="190" y="72" text-anchor="middle">加工</text><text x="190" y="88" text-anchor="middle" font-size="8">Magic ETL</text>
+        <circle cx="310" cy="75" r="34" fill="#3a8aa0"/><text x="310" y="72" text-anchor="middle">計算</text><text x="310" y="88" text-anchor="middle" font-size="8">Beast Mode</text>
+        <circle cx="430" cy="75" r="34" fill="#5a9e2f"/><text x="430" y="72" text-anchor="middle">可視化</text><text x="430" y="88" text-anchor="middle" font-size="8">カード</text>
+        <circle cx="545" cy="75" r="35" fill="#3f7720"/><text x="545" y="72" text-anchor="middle">共有</text><text x="545" y="88" text-anchor="middle" font-size="8">ダッシュ</text>
+      </g>
+      <g stroke="#c8821a" stroke-width="2" marker-end="url(#d25a)">
+        <line x1="104" y1="75" x2="154" y2="75"/><line x1="224" y1="75" x2="274" y2="75"/>
+        <line x1="344" y1="75" x2="394" y2="75"/><line x1="464" y1="75" x2="508" y2="75"/>
+      </g>
+      <defs><marker id="d25a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c8821a"/></marker></defs>
+    </svg>
+    <figcaption>図25-1　Domo習得の5ステップ</figcaption>
+  </figure>
+
+  <h3>習得ロードマップ（推奨順）</h3>
+  <ol class="body">
+    <li><strong>まず1枚作る</strong>：CSVをアップロードし、棒グラフのカードを1枚。全体の流れを体感する。</li>
+    <li><strong>ETLで整える</strong>：型変換→絞り込み→Group Byの基本3点を覚え、きれいなデータセットを作る。</li>
+    <li><strong>Joinを覚える</strong>：2つのデータをLeft Joinで結合。これができると分析の幅が一気に広がる。</li>
+    <li><strong>Beast Modeのレシピを使う</strong>：第18章の前年比・達成率・構成比をコピーして使う。</li>
+    <li><strong>高度なカードに昇華</strong>：サマリー数値・色ルール・ドリルを足す（第21章）。</li>
+    <li><strong>ダッシュボード化</strong>：KPI→推移→詳細の三段で並べ、フィルターを付けて共有。</li>
+  </ol>
+
+  <h3>最後に</h3>
+  <p>Domoの高度なカードは、天才的なひらめきではなく、<strong>「きれいなデータ ＋ 正しい関数 ＋ 見せ方の工夫」という再現可能な組み立て</strong>でできています。本書のリファレンスを手元に置き、第18章のレシピをコピーするところから始めてください。<strong>一つずつ部品を足すだけで、初めての方でも“高度なカード”は必ず作れます。</strong></p>
+
+  <blockquote>本書はリファレンスとして、必要なときに該当章へ戻って使ってください。特に第II部（ETLタイル）と第III部（Beast Mode関数）は、実際の作業中に開きながら使うことを想定しています。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<footer style="text-align:center;margin-top:80px;padding-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;">
+  Domo 完全マニュアル ── Magic ETL・Beast Mode・カード作成のすべて ・ v1.0<br>
+  <span style="font-family:'JetBrains Mono',monospace;">2026年時点の情報に基づく学習教材。Domoの機能・タイル名・関数仕様・画面は頻繁に更新されます。利用時は必ず公式（domo-support.domo.com / knowledge.domo.com）の最新情報をご確認ください。</span>
+</footer>
+
+</div>
+</body>
+</html>

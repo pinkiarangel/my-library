@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三大AIアシスタント仕事術 ── Copilot・Gemini・Claude 使い分けの教科書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* 紫・橙テーマ（creative）── 創造・先進 */
+    --ink:#201a2e;
+    --paper:#f1eff5;
+    --paper2:#ffffff;
+    --accent:#6b4ea8;     /* 紫 */
+    --accent2:#d98a1f;    /* 橙 */
+    --teal:#0e8a6e;
+    --blue:#2563a8;
+    --line:#dad4e4;
+    --code-bg:#1a1426;
+    --code-ink:#ece7f5;
+    --muted:#6a6278;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 10% 0%, rgba(107,78,168,.07), transparent 42%),
+      radial-gradient(circle at 92% 100%, rgba(217,138,31,.07), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New",sans-serif;
+    line-height:1.95;font-size:16px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px 120px;}
+
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:60px 0;}
+  .cover .badge{width:104px;height:104px;margin:0 auto 26px;border-radius:26px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Shippori Mincho",serif;font-weight:800;font-size:40px;box-shadow:0 16px 42px -16px rgba(107,78,168,.6);}
+  .cover h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(27px,4.8vw,46px);line-height:1.4;margin:0 0 14px;letter-spacing:.02em;}
+  .cover .sub{font-size:17px;color:var(--accent);font-weight:700;letter-spacing:.05em;}
+  .cover .lead{color:var(--muted);max-width:620px;margin:24px auto 0;font-size:15px;}
+  .cover .rule{width:60px;height:4px;background:var(--accent2);margin:30px auto;border-radius:4px;}
+  .cover .tag{display:inline-block;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;color:var(--accent2);border:1px solid var(--accent2);padding:6px 16px;border-radius:30px;}
+
+  .toc{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:42px 46px;margin:40px 0;box-shadow:0 18px 50px -30px rgba(40,25,70,.45);}
+  .toc h2{font-family:"Shippori Mincho",serif;font-size:26px;margin:0 0 6px;display:flex;align-items:center;gap:12px;}
+  .toc h2::before{content:"目";color:#fff;background:var(--accent);width:34px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;}
+  .toc .part{margin-top:26px;font-family:"Shippori Mincho",serif;font-weight:700;color:var(--accent2);font-size:15px;letter-spacing:.06em;border-left:4px solid var(--accent2);padding-left:12px;}
+  .toc ol{list-style:none;margin:10px 0 0;padding:0;}
+  .toc li{display:block;}
+  .toc a{display:flex;align-items:baseline;gap:14px;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;transition:.18s;}
+  .toc a:hover{background:rgba(107,78,168,.08);color:var(--accent);transform:translateX(4px);}
+  .toc a .num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent2);min-width:30px;font-weight:600;}
+  .toc a .ttl{flex:1;}
+  .toc a .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);min-width:20px;}
+
+  .part-banner{margin:0 0 10px;background:linear-gradient(100deg,var(--accent),#4a3578);color:#fff;border-radius:16px;padding:26px 30px;}
+  .part-banner.orange{background:linear-gradient(100deg,var(--accent2),#a8650d);}
+  .part-banner .pl{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;opacity:.85;}
+  .part-banner h2{font-family:"Shippori Mincho",serif;font-size:25px;margin:6px 0 0;}
+
+  .chapter{padding-top:30px;margin-top:20px;}
+  .chapter-head{margin:0 0 24px;padding-bottom:16px;border-bottom:3px solid var(--ink);}
+  .chapter-head .kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.25em;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;}
+  .chapter-head h2{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(23px,3.6vw,33px);margin:0;line-height:1.4;}
+
+  h3{font-family:"Shippori Mincho",serif;font-size:21px;margin:32px 0 10px;color:var(--accent);}
+  h4{font-size:17px;margin:22px 0 6px;}
+  p{margin:12px 0;}
+  strong{color:var(--accent);font-weight:700;}
+  ul,ol.body{margin:12px 0;padding-left:24px;}
+  li{margin:7px 0;}
+
+  blockquote{margin:20px 0;padding:14px 22px;background:rgba(217,138,31,.1);border-left:5px solid var(--accent2);border-radius:0 12px 12px 0;color:#7a5616;font-size:15px;}
+  .note{background:rgba(107,78,168,.07);border-left:5px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 22px;margin:20px 0;font-size:15px;color:#3a2d56;}
+  .analogy{background:rgba(217,138,31,.08);border:1px dashed var(--accent2);border-radius:14px;padding:16px 22px;margin:20px 0;font-size:15px;}
+  .analogy b{color:var(--accent2);}
+  .caution{background:rgba(192,70,31,.08);border:1px solid rgba(192,70,31,.35);border-radius:14px;padding:16px 22px;margin:20px 0;font-size:14.5px;color:#8a3417;}
+  .caution b{color:#c0461f;}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;background:var(--paper2);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px -22px rgba(40,25,70,.5);}
+  th{background:var(--ink);color:#fff;padding:11px 13px;text-align:left;}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tr:nth-child(even) td{background:rgba(0,0,0,.02);}
+
+  figure{margin:28px 0;text-align:center;}
+  figure svg{max-width:100%;height:auto;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 14px 40px -28px rgba(40,25,70,.55);}
+  figcaption{font-size:13px;color:var(--muted);margin-top:10px;font-family:"JetBrains Mono",monospace;letter-spacing:.05em;}
+
+  .backtop{display:inline-block;margin-top:32px;font-size:12px;font-family:"JetBrains Mono",monospace;color:var(--accent);text-decoration:none;letter-spacing:.1em;border:1px solid var(--accent);padding:6px 14px;border-radius:20px;transition:.2s;}
+  .backtop:hover{background:var(--accent);color:#fff;}
+
+  .promptbox{background:#231a33;border:1px solid #3a2d56;border-radius:14px;padding:18px 22px;margin:16px 0;color:#e5def2;font-size:14.5px;line-height:1.8;position:relative;}
+  .promptbox::before{content:"COPY して貼り付け";position:absolute;top:-11px;left:18px;background:var(--accent2);color:#fff;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;padding:3px 10px;border-radius:6px;}
+
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:none;}
+    .page-break{break-before:page;page-break-before:always;}
+    .toc a:hover{background:none;transform:none;}
+    .backtop{display:none;}
+    figure svg,table{box-shadow:none;}
+  }
+  @media screen{ .page-break{margin-top:70px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- COVER -->
+<header class="cover" id="top">
+  <div class="badge">三</div>
+  <h1>三大AIアシスタント仕事術</h1>
+  <div class="sub">Copilot・Gemini・Claude ── 使い分けの教科書</div>
+  <div class="rule"></div>
+  <p class="lead">
+    Microsoft Copilot、Google Gemini、Anthropic Claude。職場で名前を聞かない日はない3つのAIですが、
+    「結局どれを、どの仕事に使えばいいのか」と迷っていませんか。本書は、それぞれの得意分野と
+    実務での活用法を整理し、シーン別の使い分けまで一気に学べる一冊です。
+  </p>
+  <div><span class="tag">2026 ・ FOR BUSINESS ・ v1.0</span></div>
+</header>
+
+<!-- TOC -->
+<nav class="toc" id="toc">
+  <h2>次</h2>
+  <p style="color:var(--muted);font-size:14px;margin-top:0;">章名をクリックすると、その章へジャンプします。</p>
+
+  <div class="part">第 I 部　全体像をつかむ</div>
+  <ol>
+    <li><a href="#ch1"><span class="num">01</span><span class="ttl">3つのAI、何がどう違うのか ── 一言で整理</span><span class="dots"></span></a></li>
+    <li><a href="#ch2"><span class="num">02</span><span class="ttl">選び方の大原則 ──「ホームグラウンド」で考える</span><span class="dots"></span></a></li>
+  </ol>
+
+  <div class="part">第 II 部　ツール別の活用法</div>
+  <ol>
+    <li><a href="#ch3"><span class="num">03</span><span class="ttl">Copilot ── Office の中で働くAI</span><span class="dots"></span></a></li>
+    <li><a href="#ch4"><span class="num">04</span><span class="ttl">Gemini ── Google の仕事場に溶け込むAI</span><span class="dots"></span></a></li>
+    <li><a href="#ch5"><span class="num">05</span><span class="ttl">Claude ── 深く考え、長い仕事を任せられるAI</span><span class="dots"></span></a></li>
+  </ol>
+
+  <div class="part">第 III 部　業務シーン別・使い分け実践</div>
+  <ol>
+    <li><a href="#ch6"><span class="num">06</span><span class="ttl">メール・文書作成</span><span class="dots"></span></a></li>
+    <li><a href="#ch7"><span class="num">07</span><span class="ttl">会議 ── 準備・議事録・フォロー</span><span class="dots"></span></a></li>
+    <li><a href="#ch8"><span class="num">08</span><span class="ttl">データ分析・資料読解</span><span class="dots"></span></a></li>
+    <li><a href="#ch9"><span class="num">09</span><span class="ttl">調査・リサーチ</span><span class="dots"></span></a></li>
+    <li><a href="#ch10"><span class="num">10</span><span class="ttl">開発・自動化・AIエージェント</span><span class="dots"></span></a></li>
+  </ol>
+
+  <div class="part">第 IV 部　導入と上達</div>
+  <ol>
+    <li><a href="#ch11"><span class="num">11</span><span class="ttl">セキュリティと社内ルールの考え方</span><span class="dots"></span></a></li>
+    <li><a href="#ch12"><span class="num">12</span><span class="ttl">3ツール共通・指示の上達法</span><span class="dots"></span></a></li>
+    <li><a href="#ch13"><span class="num">13</span><span class="ttl">まとめ ── 明日からの使い分け早見表</span><span class="dots"></span></a></li>
+  </ol>
+</nav>
+
+<!-- PART I -->
+<section class="page-break"><div class="part-banner"><div class="pl">PART I</div><h2>第 I 部　全体像をつかむ</h2></div></section>
+
+<!-- CH1 -->
+<article class="chapter" id="ch1">
+  <div class="chapter-head"><span class="kicker">Chapter 01</span><h2>3つのAI、何がどう違うのか ── 一言で整理</h2></div>
+  <p>まず全体像です。3つのAIは「何でもできる賢いアシスタント」という点では似ていますが、<strong>生まれた場所と、いちばん力を発揮する場所</strong>が違います。一言ずつで言えばこうなります。</p>
+
+  <ul>
+    <li><strong>Copilot（コパイロット／Microsoft）</strong>＝ <strong>Office の中で働くAI</strong>。Word・Excel・PowerPoint・Outlook・Teams に組み込まれている。</li>
+    <li><strong>Gemini（ジェミニ／Google）</strong>＝ <strong>Google の仕事場に溶け込むAI</strong>。Gmail・ドキュメント・スプレッドシート・Meet に組み込まれている。</li>
+    <li><strong>Claude（クロード／Anthropic）</strong>＝ <strong>深く考え、長い仕事を任せられるAI</strong>。特定の事務ソフトに縛られず、高度な分析・文章・開発に強い。</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3つのAIの位置づけ">
+      <g font-family="sans-serif">
+        <rect x="20" y="40" width="175" height="130" rx="16" fill="#fff" stroke="#2563a8" stroke-width="2.5"/>
+        <text x="107" y="75" text-anchor="middle" font-size="17" font-weight="bold" fill="#2563a8">Copilot</text>
+        <text x="107" y="100" text-anchor="middle" font-size="11" fill="#201a2e">Microsoft 365 の住人</text>
+        <text x="107" y="122" text-anchor="middle" font-size="11" fill="#6a6278">Word / Excel / Outlook</text>
+        <text x="107" y="144" text-anchor="middle" font-size="11" fill="#6a6278">Teams / PowerPoint</text>
+        <rect x="212" y="40" width="175" height="130" rx="16" fill="#fff" stroke="#0e8a6e" stroke-width="2.5"/>
+        <text x="299" y="75" text-anchor="middle" font-size="17" font-weight="bold" fill="#0e8a6e">Gemini</text>
+        <text x="299" y="100" text-anchor="middle" font-size="11" fill="#201a2e">Google Workspace の住人</text>
+        <text x="299" y="122" text-anchor="middle" font-size="11" fill="#6a6278">Gmail / ドキュメント</text>
+        <text x="299" y="144" text-anchor="middle" font-size="11" fill="#6a6278">スプレッドシート / Meet</text>
+        <rect x="404" y="40" width="175" height="130" rx="16" fill="#6b4ea8"/>
+        <text x="491" y="75" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">Claude</text>
+        <text x="491" y="100" text-anchor="middle" font-size="11" fill="#e5def2">場所を選ばない専門家</text>
+        <text x="491" y="122" text-anchor="middle" font-size="11" fill="#cdc2e4">深い分析 / 長文 / 開発</text>
+        <text x="491" y="144" text-anchor="middle" font-size="11" fill="#cdc2e4">エージェント / 長時間作業</text>
+        <text x="300" y="205" text-anchor="middle" font-size="12.5" fill="#201a2e" font-weight="bold">「どこに住んでいるか」が、それぞれの強みを決めている</text>
+      </g>
+    </svg>
+    <figcaption>図1-1　3つのAIの「住んでいる場所」</figcaption>
+  </figure>
+
+  <div class="analogy">
+    <b>たとえるなら、3人の優秀な同僚です。</b><br>
+    <b>Copilot</b> は「Office 部署のエース」。あなたが Word や Excel で作業している“その画面の中”で手伝ってくれます。
+    <b>Gemini</b> は「Google 部署のエース」。Gmail やドキュメントの“横”に常駐しています。
+    <b>Claude</b> は「社外の優秀なコンサルタント兼エンジニア」。どの部署にも属しませんが、難しい仕事や長い仕事を丸ごと任せられます。
+  </div>
+
+  <div class="note">大事なのは「どれが一番優秀か」ではなく、<strong>「この仕事は誰に頼むのが最短か」</strong>という発想です。3社とも開発競争で性能は急速に伸びており、優劣は入れ替わります。一方「どこに組み込まれているか」という構造は簡単には変わりません。だから本書は<strong>構造で覚える</strong>ことを勧めます。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH2 -->
+<article class="chapter page-break" id="ch2">
+  <div class="chapter-head"><span class="kicker">Chapter 02</span><h2>選び方の大原則 ──「ホームグラウンド」で考える</h2></div>
+  <p>使い分けの判断は、実はシンプルな2つの問いに集約できます。</p>
+
+  <h3>問い①：その仕事は「どこ」で起きているか</h3>
+  <p>AIの実力が最も出るのは、<strong>仕事のデータがある場所（ホームグラウンド）</strong>です。メールも予定も文書も社内データも、その場にあるAIなら「探して・読んで・反映する」まで一気にできます。</p>
+  <ul>
+    <li>会社が <strong>Microsoft 365</strong>（Outlook・Teams・Office）中心 → まず <strong>Copilot</strong></li>
+    <li>会社が <strong>Google Workspace</strong>（Gmail・ドライブ）中心 → まず <strong>Gemini</strong></li>
+    <li>特定の場所に縛られない仕事（深い分析・長文・開発・自動化）→ <strong>Claude</strong></li>
+  </ul>
+
+  <h3>問い②：その仕事は「軽い」か「重い」か</h3>
+  <p>もう一つの軸が仕事の重さです。<strong>軽い仕事</strong>（メールの下書き、要約、定型資料）は、手元のホームグラウンドAIが最速。<strong>重い仕事</strong>（大量資料の分析、複雑な調査、システム開発、数時間かかる作業）は、深い思考と長時間作業に強いAIに任せる価値があります。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="使い分けマトリクス">
+      <g font-family="sans-serif" font-size="11.5">
+        <line x1="300" y1="30" x2="300" y2="220" stroke="#dad4e4" stroke-width="2"/>
+        <line x1="60" y1="125" x2="540" y2="125" stroke="#dad4e4" stroke-width="2"/>
+        <text x="300" y="22" text-anchor="middle" font-size="12" fill="#6a6278">軽い仕事（即レス系）</text>
+        <text x="300" y="242" text-anchor="middle" font-size="12" fill="#6a6278">重い仕事（じっくり系）</text>
+        <text x="48" y="128" text-anchor="end" font-size="12" fill="#6a6278">MS系</text>
+        <text x="552" y="128" font-size="12" fill="#6a6278">Google系</text>
+        <rect x="80" y="45" width="190" height="62" rx="12" fill="#2563a8"/>
+        <text x="175" y="72" text-anchor="middle" fill="#fff" font-weight="bold">Copilot</text>
+        <text x="175" y="92" text-anchor="middle" fill="#cfe0f4" font-size="10.5">Office内の日常業務を即処理</text>
+        <rect x="330" y="45" width="190" height="62" rx="12" fill="#0e8a6e"/>
+        <text x="425" y="72" text-anchor="middle" fill="#fff" font-weight="bold">Gemini</text>
+        <text x="425" y="92" text-anchor="middle" fill="#cfeee5" font-size="10.5">Gmail・ドキュメントを即処理</text>
+        <rect x="150" y="145" width="300" height="62" rx="12" fill="#6b4ea8"/>
+        <text x="300" y="172" text-anchor="middle" fill="#fff" font-weight="bold">Claude</text>
+        <text x="300" y="192" text-anchor="middle" fill="#e5def2" font-size="10.5">場所を問わず、重い仕事を深く・長く</text>
+      </g>
+    </svg>
+    <figcaption>図2-1　「場所 × 重さ」で選ぶ基本マップ</figcaption>
+  </figure>
+
+  <div class="note">なお、この境界は近年あいまいになりつつあります。たとえば Microsoft は Copilot の中で <strong>Claude のモデルを選べる</strong>ようにし、長時間作業を任せる「Cowork」機能にも Claude を採用しました。「敵か味方か」ではなく、<strong>組み合わせて使う時代</strong>に入っています。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- PART II -->
+<section class="page-break"><div class="part-banner orange"><div class="pl">PART II</div><h2>第 II 部　ツール別の活用法</h2></div></section>
+
+<!-- CH3 -->
+<article class="chapter" id="ch3">
+  <div class="chapter-head"><span class="kicker">Chapter 03</span><h2>Copilot ── Office の中で働くAI</h2></div>
+  <p>Copilot の本質は、<strong>「Word・Excel・PowerPoint・Outlook・Teams の中に住んでいる」</strong>ことです。アプリを切り替えずに、作業中の画面でそのままAIに頼めます。さらに社内のメール・予定・文書（Microsoft Graph と呼ばれる社内データの網）とつながっているため、<strong>「あなたの会社の文脈」を踏まえた答え</strong>が返ってきます。</p>
+
+  <h3>2026年の大きな進化：「提案する」から「実行する」へ</h3>
+  <p>かつての Copilot は「文章の提案」が中心でした。現在は<strong>エージェント機能が標準化</strong>され、Word・Excel・PowerPoint の中で<strong>複数ステップの作業を計画し、実行し、仕上げまで行える</strong>ようになっています。文書をゼロから組み立てる、データを分析して報告書にする、プレゼンを一気に構成する——といった「完成まで持っていく」働き方です。</p>
+
+  <h3>主な活用シーン</h3>
+  <table>
+    <tr><th>アプリ</th><th>頼めること（例）</th></tr>
+    <tr><td>Outlook</td><td>長いメールスレッドの要約、返信案の作成、メールと予定の自動整理</td></tr>
+    <tr><td>Word</td><td>下書き作成、修正履歴付きの編集、文書全体の構成・推敲</td></tr>
+    <tr><td>Excel</td><td>データ分析、グラフ作成、レポート自動生成</td></tr>
+    <tr><td>PowerPoint</td><td>資料の構成案から一括スライド化、デザイン調整</td></tr>
+    <tr><td>Teams</td><td>会議の要約、決定事項とToDoの抽出、欠席会議のキャッチアップ</td></tr>
+  </table>
+
+  <figure>
+    <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Copilotの構造">
+      <g font-family="sans-serif" font-size="11">
+        <circle cx="300" cy="65" r="40" fill="#2563a8"/>
+        <text x="300" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Copilot</text>
+        <rect x="30" y="130" width="95" height="34" rx="9" fill="#fff" stroke="#2563a8" stroke-width="1.5"/><text x="77" y="151" text-anchor="middle">Outlook</text>
+        <rect x="145" y="130" width="95" height="34" rx="9" fill="#fff" stroke="#2563a8" stroke-width="1.5"/><text x="192" y="151" text-anchor="middle">Word</text>
+        <rect x="260" y="130" width="95" height="34" rx="9" fill="#fff" stroke="#2563a8" stroke-width="1.5"/><text x="307" y="151" text-anchor="middle">Excel</text>
+        <rect x="375" y="130" width="95" height="34" rx="9" fill="#fff" stroke="#2563a8" stroke-width="1.5"/><text x="422" y="151" text-anchor="middle">PowerPoint</text>
+        <rect x="490" y="130" width="85" height="34" rx="9" fill="#fff" stroke="#2563a8" stroke-width="1.5"/><text x="532" y="151" text-anchor="middle">Teams</text>
+        <g stroke="#d98a1f" stroke-width="1.8">
+          <line x1="272" y1="92" x2="80" y2="128"/><line x1="285" y1="100" x2="192" y2="128"/>
+          <line x1="300" y1="105" x2="307" y2="128"/><line x1="315" y1="100" x2="420" y2="128"/>
+          <line x1="328" y1="92" x2="528" y2="128"/>
+        </g>
+        <text x="300" y="25" text-anchor="middle" font-size="11" fill="#6a6278">社内のメール・予定・文書（Microsoft Graph）ともつながる</text>
+      </g>
+    </svg>
+    <figcaption>図3-1　Copilot は Office 全アプリの中に常駐する</figcaption>
+  </figure>
+
+  <h3>知っておきたい発展機能</h3>
+  <ul>
+    <li><strong>Copilot Studio</strong>：自社専用の業務ボット（エージェント）をノーコードで作れる仕組み。</li>
+    <li><strong>モデルの選択</strong>：OpenAI のモデルに加えて <strong>Anthropic の Claude</strong> も選べるようになり、仕事に合うAIを使い分けられます。</li>
+    <li><strong>外部サービス連携</strong>：1,000以上のコネクタで、会計・プロジェクト管理・ECなどの外部ツールとつながります。</li>
+  </ul>
+
+  <blockquote><strong>Copilot が最強になる条件</strong>：会社の情報が Microsoft 365 に集まっていること。逆に、社内データが別の場所にある場合は本領を発揮しにくい——これが「ホームグラウンド」の意味です。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH4 -->
+<article class="chapter page-break" id="ch4">
+  <div class="chapter-head"><span class="kicker">Chapter 04</span><h2>Gemini ── Google の仕事場に溶け込むAI</h2></div>
+  <p>Gemini の本質も Copilot と同じ発想で、<strong>「Gmail・ドキュメント・スプレッドシート・スライド・Meet の中に住んでいる」</strong>ことです。各アプリの横に「サイドパネル」として常駐し、ワンクリックで作業中の内容を踏まえた支援が受けられます。</p>
+
+  <h3>2026年の大きな進化：「Workspace Intelligence」</h3>
+  <p>Google は2026年、<strong>Workspace Intelligence</strong> という仕組みを発表しました。これは、Gmail・チャット・カレンダー・ドライブの中身を<strong>横断的に理解する“意味の地図”</strong>のようなもの。これまでは「あの件、どのメールだっけ」「資料はどこ？」と人間が場所を指定する必要がありましたが、Gemini が組織内の情報のつながりを把握しているため、<strong>「あのプロジェクトの最新状況をまとめて」だけで横断的に答えられる</strong>方向に進化しています。</p>
+
+  <div class="analogy">
+    <b>たとえるなら「全部の会議に出ていた同僚」。</b><br>
+    毎回ゼロから事情を説明しなければならないコンサルタントと違い、Gemini は
+    あなたのメールも文書も予定も“すでに読んでいる”状態から会話を始められます。
+    この「文脈を知っている強み」が Google 系AIの核心です。
+  </div>
+
+  <h3>主な活用シーン</h3>
+  <table>
+    <tr><th>アプリ</th><th>頼めること（例）</th></tr>
+    <tr><td>Gmail</td><td>受信箱の整理・要約、文脈を踏まえた返信案、横断検索</td></tr>
+    <tr><td>ドキュメント</td><td>下書き・推敲・要約（Help me write）</td></tr>
+    <tr><td>スプレッドシート</td><td>表の自動作成、複雑な分析、ダッシュボード化</td></tr>
+    <tr><td>Meet</td><td>自動議事録（Take notes for me）、遅れて参加した人への要約</td></tr>
+    <tr><td>NotebookLM</td><td>資料を読み込ませて、要点整理・音声解説・チーム共有</td></tr>
+  </table>
+
+  <h3>知っておきたい発展機能</h3>
+  <ul>
+    <li><strong>Gems（ジェム）</strong>：よく使う指示や役割を登録した「自分専用ミニAI」を作れる機能。定型業務の自動化に向きます。</li>
+    <li><strong>含まれ方がシンプル</strong>：有料の Workspace プランには Gemini が追加費用なしで含まれる構成が基本になっており、導入のハードルが低いのが特徴です（プランにより範囲は異なります）。</li>
+    <li><strong>NotebookLM</strong>：手持ち資料だけを情報源にして対話できる学習・調査ツール。社内ナレッジの整理に強力です。</li>
+  </ul>
+
+  <blockquote><strong>Gemini が最強になる条件</strong>：仕事が Gmail とドライブで回っていること。Google 中心の組織なら、まず Gemini を使い込むのが近道です。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH5 -->
+<article class="chapter page-break" id="ch5">
+  <div class="chapter-head"><span class="kicker">Chapter 05</span><h2>Claude ── 深く考え、長い仕事を任せられるAI</h2></div>
+  <p>Claude は前の2つと立ち位置が異なります。特定の事務ソフトの「中」に住むのではなく、<strong>仕事そのものを深く・長く・丸ごと引き受ける</strong>方向に進化してきたAIです。Anthropic は2026年6月、過去最高性能の <strong>Claude Fable 5</strong> を発表し、この路線を一段と強化しました。</p>
+
+  <h3>Claude の3つの強み</h3>
+  <h4>① 深い思考と長文の扱い</h4>
+  <p>大量の資料を読み込み、筋道を立てて分析する力に定評があります。金融の専門的な推論テストや契約書の修正案の品質で高い評価を得ており、<strong>「資料の山を渡して、考えさせる」仕事</strong>に向きます。</p>
+  <h4>② 長時間の自律作業（エージェント）</h4>
+  <p>最大の特徴です。目標を渡すと、<strong>段取りを組み、長時間ひとりで作業を続け、自分で検証してから提出する</strong>——「任せて待つ」働き方ができます。開発の現場では、人間チームで2か月かかる大規模なプログラム改修を1日で終えた事例が公式に紹介されています。</p>
+  <h4>③ 開発・モノづくりの強さ</h4>
+  <p>プログラミング支援は業界トップ級で、開発者向けの <strong>Claude Code</strong>、非開発者がエージェント的に働かせる <strong>Cowork</strong>、再利用できる手順書 <strong>スキル（Skills）</strong>、外部ツール接続の <strong>MCP</strong> など、「AIに仕事を任せる」ための道具立てが揃っています。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Claudeの強み">
+      <g font-family="sans-serif" font-size="12">
+        <circle cx="135" cy="85" r="52" fill="#6b4ea8"/>
+        <text x="135" y="78" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">深い思考</text>
+        <text x="135" y="98" text-anchor="middle" fill="#e5def2" font-size="10">資料分析・長文</text>
+        <circle cx="300" cy="85" r="52" fill="#8a6cc4"/>
+        <text x="300" y="78" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">長時間自律</text>
+        <text x="300" y="98" text-anchor="middle" fill="#efe9f8" font-size="10">任せて待つ</text>
+        <circle cx="465" cy="85" r="52" fill="#d98a1f"/>
+        <text x="465" y="78" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">開発・自動化</text>
+        <text x="465" y="98" text-anchor="middle" fill="#fbe6cc" font-size="10">Code / エージェント</text>
+        <text x="300" y="175" text-anchor="middle" font-size="12.5" fill="#201a2e" font-weight="bold">「重い仕事を丸ごと任せる」ための3点セット</text>
+      </g>
+    </svg>
+    <figcaption>図5-1　Claude の強みは「深さ・長さ・作る力」</figcaption>
+  </figure>
+
+  <h3>仕事の場所とのつなぎ方</h3>
+  <p>「Officeの中にいない」弱点は、<strong>コネクタ／MCP</strong>で補えます。カレンダー・メール・ドライブ・各種業務ツールと接続すれば、Claude も社内の文脈を踏まえて動けます。また前述の通り、<strong>Copilot の中から Claude のモデルを使う</strong>という選択肢も生まれており、ホームグラウンドの壁は下がりつつあります。</p>
+
+  <blockquote><strong>Claude が最強になる条件</strong>：仕事が「重い」とき。大量の読解、複雑な分析、長文の執筆、開発、数時間かかる自動化——「人なら丸一日かかる仕事」こそ Claude の出番です。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- PART III -->
+<section class="page-break"><div class="part-banner"><div class="pl">PART III ・ PRACTICE</div><h2>第 III 部　業務シーン別・使い分け実践</h2></div></section>
+
+<!-- CH6 -->
+<article class="chapter" id="ch6">
+  <div class="chapter-head"><span class="kicker">Chapter 06</span><h2>メール・文書作成</h2></div>
+  <p>最も利用頻度が高いシーンです。原則は「<strong>メールはホームグラウンドAI、重要文書は得意なAI</strong>」です。</p>
+
+  <table>
+    <tr><th>タスク</th><th>第一候補</th><th>理由</th></tr>
+    <tr><td>日々のメール返信・要約</td><td>Copilot / Gemini</td><td>受信箱の中に常駐。スレッドの文脈を把握済みで最速</td></tr>
+    <tr><td>定型文書（議事録・報告書）</td><td>Copilot / Gemini</td><td>テンプレと社内文書の文脈をそのまま使える</td></tr>
+    <tr><td>重要文書（提案書・長文レポート）</td><td>Claude</td><td>構成力・推敲力・長文の一貫性に強み</td></tr>
+    <tr><td>契約書など専門文書のチェック</td><td>Claude</td><td>深い読解と指摘の質に定評</td></tr>
+  </table>
+
+  <div class="promptbox">
+    <b>共通で使える指示の型：</b><br>
+    あなたは〔役割〕です。〔目的〕のために、〔対象読者〕向けの〔文書の種類〕を書いてください。<br>
+    長さは〔分量〕、トーンは〔丁寧/簡潔/フランク〕で。重要な点は箇条書きにしてください。
+  </div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH7 -->
+<article class="chapter page-break" id="ch7">
+  <div class="chapter-head"><span class="kicker">Chapter 07</span><h2>会議 ── 準備・議事録・フォロー</h2></div>
+  <p>会議まわりは<strong>ホームグラウンドAIの独壇場</strong>です。会議システムそのものに組み込まれているため、録音・文字起こし・要約が一気通貫で動きます。</p>
+
+  <ul>
+    <li><strong>Teams 中心の会社</strong> → Copilot が会議を要約し、決定事項とToDoを抽出。欠席した会議の内容も後から把握できます。</li>
+    <li><strong>Meet 中心の会社</strong> → Gemini の「Take notes for me」が自動でノートを作成。遅れて参加しても途中経過を要約してくれます。</li>
+  </ul>
+
+  <h3>Claude の出番は「会議の前後」</h3>
+  <p>会議中はホームグラウンドAIに任せ、Claude は<strong>前後の重い仕事</strong>で使います。たとえば、会議前に大量の関連資料を読ませて論点を整理させる。会議後に、議事録と資料一式を渡して<strong>提案書や実行計画に仕立てる</strong>。役割分担のイメージです。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="会議の役割分担">
+      <g font-family="sans-serif" font-size="11.5">
+        <rect x="30" y="50" width="160" height="56" rx="12" fill="#6b4ea8"/>
+        <text x="110" y="74" text-anchor="middle" fill="#fff" font-weight="bold">会議前：Claude</text>
+        <text x="110" y="93" text-anchor="middle" fill="#e5def2" font-size="10">資料読解・論点整理</text>
+        <rect x="220" y="50" width="160" height="56" rx="12" fill="#2563a8"/>
+        <text x="300" y="74" text-anchor="middle" fill="#fff" font-weight="bold">会議中：Copilot/Gemini</text>
+        <text x="300" y="93" text-anchor="middle" fill="#cfe0f4" font-size="10">議事録・要約・ToDo</text>
+        <rect x="410" y="50" width="160" height="56" rx="12" fill="#6b4ea8"/>
+        <text x="490" y="74" text-anchor="middle" fill="#fff" font-weight="bold">会議後：Claude</text>
+        <text x="490" y="93" text-anchor="middle" fill="#e5def2" font-size="10">提案書・実行計画化</text>
+        <g stroke="#d98a1f" stroke-width="2" marker-end="url(#a7c1)">
+          <line x1="190" y1="78" x2="218" y2="78"/><line x1="380" y1="78" x2="408" y2="78"/>
+        </g>
+        <defs><marker id="a7c1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d98a1f"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption>図7-1　会議の前・中・後で役割を分ける</figcaption>
+  </figure>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH8 -->
+<article class="chapter page-break" id="ch8">
+  <div class="chapter-head"><span class="kicker">Chapter 08</span><h2>データ分析・資料読解</h2></div>
+  <p>判断の軸は「<strong>データがどこにあるか</strong>」と「<strong>分析の深さ</strong>」です。</p>
+
+  <table>
+    <tr><th>タスク</th><th>第一候補</th><th>理由</th></tr>
+    <tr><td>Excel上の集計・グラフ化</td><td>Copilot</td><td>Excelの中で即実行。レポート自動生成も</td></tr>
+    <tr><td>スプレッドシートの分析・整形</td><td>Gemini</td><td>シート内で高度な分析やダッシュボード化が可能</td></tr>
+    <tr><td>PDF・図表入り資料の読解</td><td>Claude</td><td>図表理解（ビジョン）と深い読解に強み</td></tr>
+    <tr><td>大量資料の横断分析・本格レポート</td><td>Claude</td><td>長文処理と多段階の分析を一括で任せられる</td></tr>
+    <tr><td>手持ち資料からの知識整理</td><td>Gemini (NotebookLM)</td><td>資料だけを情報源に対話・要約できる</td></tr>
+  </table>
+
+  <div class="analogy">
+    <b>目安はこうです。</b>「いま開いている表をどうにかしたい」→ その場のAI（Copilot/Gemini）。
+    「資料の山から意味を引き出したい」→ Claude。<b>“その場の作業”か“持ち込みの大仕事”か</b>で分けると迷いません。
+  </div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH9 -->
+<article class="chapter page-break" id="ch9">
+  <div class="chapter-head"><span class="kicker">Chapter 09</span><h2>調査・リサーチ</h2></div>
+  <p>調査は3ツールとも強化している領域で、それぞれに「深掘りモード」があります。</p>
+
+  <ul>
+    <li><strong>Gemini</strong>：Google検索との親和性が高く、Web上の最新情報の収集に強い。Deep Research 系の機能で多段階の調査も可能。</li>
+    <li><strong>Copilot</strong>：社内データと外部情報を組み合わせた調査に向く。Researcher 機能では複数のAIモデルの回答を比較・批評させる仕組みも登場しています。</li>
+    <li><strong>Claude</strong>：リサーチ機能で複数回の検索と読解を自律的に繰り返し、根拠付きで統合。<strong>「調べた後に深く考える」「調査結果を長文レポートに仕立てる」</strong>工程まで含めると強力です。</li>
+  </ul>
+
+  <h3>使い分けの目安</h3>
+  <table>
+    <tr><th>調査の種類</th><th>第一候補</th></tr>
+    <tr><td>最新ニュース・トレンドの把握</td><td>Gemini</td></tr>
+    <tr><td>社内資料＋外部情報の組み合わせ調査</td><td>Copilot</td></tr>
+    <tr><td>市場・競合・技術の本格調査レポート</td><td>Claude</td></tr>
+  </table>
+
+  <div class="caution"><b>共通の注意：</b>どのAIも、もっともらしい誤り（ハルシネーション）をゼロにはできません。<b>重要な数字・固有名詞・出典は必ず人が確認</b>してください。調査結果を意思決定に使うなら、出典リンクを出させて原典に当たるのが鉄則です。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH10 -->
+<article class="chapter page-break" id="ch10">
+  <div class="chapter-head"><span class="kicker">Chapter 10</span><h2>開発・自動化・AIエージェント</h2></div>
+  <p>「作る・自動化する」領域は、3ツールの個性が最もはっきり出ます。</p>
+
+  <h3>本格的な開発・長時間の自律作業 → Claude</h3>
+  <p>プログラミング支援はClaudeの看板分野です。<strong>Claude Code</strong> で開発を委任し、<strong>スキル</strong>で手順を再利用し、<strong>MCP</strong>で外部ツールとつなぐ——「AIエージェントを自分で組む」ところまで一気通貫でできます。大規模改修を短期間で終えた実績も公式に示されています。</p>
+
+  <h3>社内業務ボットの量産 → Copilot Studio</h3>
+  <p>「経費精算の質問に答えるボット」「申請フローを案内するボット」のような<strong>社内向けエージェントをノーコードで量産</strong>するなら Copilot Studio が向きます。Microsoft 365 の権限管理の中で動かせるのが企業導入での利点です。</p>
+
+  <h3>個人の定型業務の自動化 → Gemini の Gems</h3>
+  <p>「毎週のレポート要約」「決まった形式の文章化」など、<strong>個人レベルの繰り返し作業</strong>は Gems に登録しておくと、ワンタッチで再現できます。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="自動化の階段">
+      <g font-family="sans-serif" font-size="11">
+        <rect x="30" y="110" width="170" height="44" rx="10" fill="#0e8a6e"/>
+        <text x="115" y="128" text-anchor="middle" fill="#fff" font-weight="bold">個人の定型業務</text>
+        <text x="115" y="145" text-anchor="middle" fill="#cfeee5" font-size="10">Gemini Gems</text>
+        <rect x="215" y="65" width="170" height="44" rx="10" fill="#2563a8"/>
+        <text x="300" y="83" text-anchor="middle" fill="#fff" font-weight="bold">社内ボットの量産</text>
+        <text x="300" y="100" text-anchor="middle" fill="#cfe0f4" font-size="10">Copilot Studio</text>
+        <rect x="400" y="20" width="170" height="44" rx="10" fill="#6b4ea8"/>
+        <text x="485" y="38" text-anchor="middle" fill="#fff" font-weight="bold">本格開発・自律エージェント</text>
+        <text x="485" y="55" text-anchor="middle" fill="#e5def2" font-size="10">Claude Code / MCP / Skills</text>
+      </g>
+      <g stroke="#d98a1f" stroke-width="2" marker-end="url(#a10c1)">
+        <line x1="200" y1="125" x2="240" y2="95"/><line x1="385" y1="80" x2="425" y2="50"/>
+      </g>
+      <defs><marker id="a10c1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d98a1f"/></marker></defs>
+    </svg>
+    <figcaption>図10-1　自動化のレベルに応じてツールを選ぶ</figcaption>
+  </figure>
+
+  <div class="note">AIエージェントの考え方そのもの（目標・道具・くり返しの3部品）は、本シリーズの「はじめての AI エージェント」で基礎から解説しています。あわせてお読みください。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- PART IV -->
+<section class="page-break"><div class="part-banner orange"><div class="pl">PART IV</div><h2>第 IV 部　導入と上達</h2></div></section>
+
+<!-- CH11 -->
+<article class="chapter" id="ch11">
+  <div class="chapter-head"><span class="kicker">Chapter 11</span><h2>セキュリティと社内ルールの考え方</h2></div>
+  <p>業務利用で最初に確認すべきはセキュリティです。3社とも法人向けには「<strong>入力データを汎用AIの学習に使わない</strong>」「<strong>組織の権限管理の中で動く</strong>」方針を掲げていますが、<strong>契約プランによって扱いは異なります</strong>。</p>
+
+  <h3>確認すべき3点</h3>
+  <ol class="body">
+    <li><strong>法人契約か個人利用か</strong>：個人向け無料版と法人版ではデータの扱いが違います。仕事の情報は、会社が契約した環境でのみ使うのが原則です。</li>
+    <li><strong>データがどこまで見えるか</strong>：ホームグラウンド型AI（Copilot/Gemini)は社内データに広くアクセスします。権限設定の整備（誰がどのファイルを見られるか）が前提になります。</li>
+    <li><strong>保存期間と用途</strong>：たとえば Claude の最上位モデル（Mythos級）は安全対策のため入力データを30日間保管する方針が示されています（学習には不使用）。各社の最新ポリシーを確認しましょう。</li>
+  </ol>
+
+  <div class="caution"><b>現場の鉄則：</b>①機密・個人情報は社内ルールで許可された範囲だけ入力する、②迷ったら入力しない、③AIの出力は外に出す前に人が確認する。この3つを守るだけで、リスクの大半は防げます。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH12 -->
+<article class="chapter page-break" id="ch12">
+  <div class="chapter-head"><span class="kicker">Chapter 12</span><h2>3ツール共通・指示の上達法</h2></div>
+  <p>うれしいことに、<strong>良い指示（プロンプト）の原則は3ツールでほぼ共通</strong>です。一度身につければ、どのAIでも通用します。</p>
+
+  <h3>合言葉は「誰として・何を・どんな形で」</h3>
+  <ul>
+    <li><strong>役割を与える</strong>：「あなたは経験豊富な営業企画です」</li>
+    <li><strong>目的と対象を明確に</strong>：「新規顧客向けの提案概要を」</li>
+    <li><strong>形式と分量を指定</strong>：「A4一枚・見出し付き・箇条書き中心で」</li>
+    <li><strong>お手本を見せる</strong>：「この過去資料と同じトーンで」</li>
+    <li><strong>段階を踏ませる</strong>：「まず構成案を出して。OKを出したら本文に進んで」</li>
+  </ul>
+
+  <div class="promptbox">
+    <b>万能テンプレート：</b><br>
+    あなたは〔役割〕です。〔背景・目的〕。<br>
+    〔やってほしいこと〕を、〔形式・分量・トーン〕でお願いします。<br>
+    不明点があれば、作業の前に質問してください。
+  </div>
+
+  <h3>ツール別のひと工夫</h3>
+  <table>
+    <tr><th>ツール</th><th>効くひと工夫</th></tr>
+    <tr><td>Copilot</td><td>「この文書の○○を踏まえて」と社内ファイルを参照させる</td></tr>
+    <tr><td>Gemini</td><td>「@」でファイルやメールを指定し、文脈を明示的に渡す</td></tr>
+    <tr><td>Claude</td><td>長い資料を丸ごと渡し、「まず全体を要約→次に論点→最後に提言」と多段で頼む</td></tr>
+  </table>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH13 -->
+<article class="chapter page-break" id="ch13">
+  <div class="chapter-head"><span class="kicker">Chapter 13</span><h2>まとめ ── 明日からの使い分け早見表</h2></div>
+  <p>本書の結論を一枚に凝縮します。迷ったらこの表に戻ってください。</p>
+
+  <table>
+    <tr><th>あなたの状況・仕事</th><th>第一候補</th></tr>
+    <tr><td>会社が Microsoft 365 中心</td><td>日常業務は <strong>Copilot</strong></td></tr>
+    <tr><td>会社が Google Workspace 中心</td><td>日常業務は <strong>Gemini</strong></td></tr>
+    <tr><td>メール・議事録・定型資料</td><td>ホームグラウンドAI（Copilot / Gemini）</td></tr>
+    <tr><td>大量資料の分析・長文レポート</td><td><strong>Claude</strong></td></tr>
+    <tr><td>本格的な開発・長時間の自動化</td><td><strong>Claude</strong>（Code / エージェント）</td></tr>
+    <tr><td>社内ボットの量産</td><td><strong>Copilot Studio</strong></td></tr>
+    <tr><td>個人の定型業務のワンタッチ化</td><td><strong>Gemini の Gems</strong></td></tr>
+    <tr><td>手持ち資料からの知識整理</td><td><strong>NotebookLM</strong>（Gemini系）</td></tr>
+  </table>
+
+  <figure>
+    <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="結論の三角形">
+      <g font-family="sans-serif" font-size="11.5">
+        <polygon points="300,20 80,145 520,145" fill="none" stroke="#dad4e4" stroke-width="2"/>
+        <circle cx="300" cy="38" r="34" fill="#6b4ea8"/><text x="300" y="43" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Claude</text>
+        <circle cx="110" cy="132" r="34" fill="#2563a8"/><text x="110" y="137" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Copilot</text>
+        <circle cx="490" cy="132" r="34" fill="#0e8a6e"/><text x="490" y="137" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Gemini</text>
+        <text x="300" y="100" text-anchor="middle" font-size="11" fill="#6a6278">重い仕事は上へ、日常業務は足元のホームへ</text>
+        <text x="300" y="118" text-anchor="middle" font-size="11" fill="#6a6278">組み合わせて使うのが2026年の標準</text>
+      </g>
+    </svg>
+    <figcaption>図13-1　三角形で覚える使い分け</figcaption>
+  </figure>
+
+  <h3>最後に：上達の最短ルート</h3>
+  <p>3つ全部を一度に極める必要はありません。おすすめの順路は、<strong>①自社のホームグラウンドAIで日常業務を効率化 → ②重い仕事を一つ Claude に任せてみる → ③定型化できた業務を自動化（Gems / Copilot Studio / スキル）</strong>。この順で進めば、無理なく「AIと働く職場」に移行できます。</p>
+  <p>道具は3つとも、もう目の前にあります。今日の仕事から、一つだけ任せてみてください。</p>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<footer style="text-align:center;margin-top:80px;padding-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;">
+  三大AIアシスタント仕事術 ── Copilot・Gemini・Claude 使い分けの教科書 ・ v1.0<br>
+  <span style="font-family:'JetBrains Mono',monospace;">2026年6月時点の情報に基づく学習教材。各製品の機能・プラン・料金は頻繁に更新されます。導入時は必ず各社公式の最新情報をご確認ください。</span>
+</footer>
+
+</div>
+</body>
+</html>

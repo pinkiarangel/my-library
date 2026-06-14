@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copilot 完全活用マニュアル ── 日常業務から Copilot Studio のエージェント作成まで</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* 青・菫テーマ ── Copilot のグラデーションを意識 */
+    --ink:#1a2133;
+    --paper:#eef1f6;
+    --paper2:#ffffff;
+    --accent:#1f5fa8;     /* 青 */
+    --accent2:#7a4fb5;    /* 菫 */
+    --amber:#c8821a;
+    --teal:#0e8a8a;
+    --line:#d4dae5;
+    --code-bg:#101a2e;
+    --code-ink:#e7ecf5;
+    --muted:#5f6a7d;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 10% 0%, rgba(31,95,168,.07), transparent 42%),
+      radial-gradient(circle at 92% 100%, rgba(122,79,181,.07), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New",sans-serif;
+    line-height:1.95;font-size:16px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px 120px;}
+
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:60px 0;}
+  .cover .badge{width:104px;height:104px;margin:0 auto 26px;border-radius:26px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Shippori Mincho",serif;font-weight:800;font-size:38px;box-shadow:0 16px 42px -16px rgba(31,95,168,.6);}
+  .cover h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(26px,4.6vw,44px);line-height:1.4;margin:0 0 14px;letter-spacing:.02em;}
+  .cover .sub{font-size:17px;color:var(--accent);font-weight:700;letter-spacing:.05em;}
+  .cover .lead{color:var(--muted);max-width:630px;margin:24px auto 0;font-size:15px;}
+  .cover .rule{width:60px;height:4px;background:var(--accent2);margin:30px auto;border-radius:4px;}
+  .cover .tag{display:inline-block;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;color:var(--accent2);border:1px solid var(--accent2);padding:6px 16px;border-radius:30px;}
+
+  .toc{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:42px 46px;margin:40px 0;box-shadow:0 18px 50px -30px rgba(25,40,70,.45);}
+  .toc h2{font-family:"Shippori Mincho",serif;font-size:26px;margin:0 0 6px;display:flex;align-items:center;gap:12px;}
+  .toc h2::before{content:"目";color:#fff;background:var(--accent);width:34px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;}
+  .toc .part{margin-top:26px;font-family:"Shippori Mincho",serif;font-weight:700;color:var(--accent2);font-size:15px;letter-spacing:.06em;border-left:4px solid var(--accent2);padding-left:12px;}
+  .toc ol{list-style:none;margin:10px 0 0;padding:0;}
+  .toc li{display:block;}
+  .toc a{display:flex;align-items:baseline;gap:14px;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;transition:.18s;}
+  .toc a:hover{background:rgba(31,95,168,.08);color:var(--accent);transform:translateX(4px);}
+  .toc a .num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--amber);min-width:30px;font-weight:600;}
+  .toc a .ttl{flex:1;}
+  .toc a .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);min-width:20px;}
+
+  .part-banner{margin:0 0 10px;background:linear-gradient(100deg,var(--accent),#143e70);color:#fff;border-radius:16px;padding:26px 30px;}
+  .part-banner.violet{background:linear-gradient(100deg,var(--accent2),#553584);}
+  .part-banner .pl{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;opacity:.85;}
+  .part-banner h2{font-family:"Shippori Mincho",serif;font-size:24px;margin:6px 0 0;}
+
+  .chapter{padding-top:30px;margin-top:20px;}
+  .chapter-head{margin:0 0 24px;padding-bottom:16px;border-bottom:3px solid var(--ink);}
+  .chapter-head .kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.25em;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;}
+  .chapter-head h2{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(22px,3.4vw,32px);margin:0;line-height:1.4;}
+
+  h3{font-family:"Shippori Mincho",serif;font-size:21px;margin:32px 0 10px;color:var(--accent);}
+  h4{font-size:17px;margin:22px 0 6px;}
+  p{margin:12px 0;}
+  strong{color:var(--accent);font-weight:700;}
+  ul,ol.body{margin:12px 0;padding-left:24px;}
+  li{margin:7px 0;}
+
+  blockquote{margin:20px 0;padding:14px 22px;background:rgba(200,130,26,.1);border-left:5px solid var(--amber);border-radius:0 12px 12px 0;color:#7a5616;font-size:15px;}
+  .note{background:rgba(31,95,168,.07);border-left:5px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 22px;margin:20px 0;font-size:15px;color:#1d3a5c;}
+  .analogy{background:rgba(122,79,181,.08);border:1px dashed var(--accent2);border-radius:14px;padding:16px 22px;margin:20px 0;font-size:15px;}
+  .analogy b{color:var(--accent2);}
+  .caution{background:rgba(192,70,31,.08);border:1px solid rgba(192,70,31,.35);border-radius:14px;padding:16px 22px;margin:20px 0;font-size:14.5px;color:#8a3417;}
+  .caution b{color:#c0461f;}
+  .step-chip{display:inline-block;background:var(--accent2);color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;padding:3px 12px;border-radius:20px;letter-spacing:.1em;margin-bottom:6px;}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;background:var(--paper2);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px -22px rgba(25,40,70,.5);}
+  th{background:var(--ink);color:#fff;padding:11px 13px;text-align:left;}
+  td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tr:nth-child(even) td{background:rgba(0,0,0,.02);}
+
+  .promptbox{background:#16223a;border:1px solid #28395c;border-radius:14px;padding:18px 22px;margin:16px 0;color:#dde7f5;font-size:14.5px;line-height:1.8;position:relative;}
+  .promptbox::before{content:"COPY して貼り付け";position:absolute;top:-11px;left:18px;background:var(--amber);color:#fff;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;padding:3px 10px;border-radius:6px;}
+  .promptbox .who{color:#6fb0e8;font-weight:700;}
+
+  figure{margin:28px 0;text-align:center;}
+  figure svg{max-width:100%;height:auto;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 14px 40px -28px rgba(25,40,70,.55);}
+  figcaption{font-size:13px;color:var(--muted);margin-top:10px;font-family:"JetBrains Mono",monospace;letter-spacing:.05em;}
+
+  .backtop{display:inline-block;margin-top:32px;font-size:12px;font-family:"JetBrains Mono",monospace;color:var(--accent);text-decoration:none;letter-spacing:.1em;border:1px solid var(--accent);padding:6px 14px;border-radius:20px;transition:.2s;}
+  .backtop:hover{background:var(--accent);color:#fff;}
+
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:none;}
+    .page-break{break-before:page;page-break-before:always;}
+    .toc a:hover{background:none;transform:none;}
+    .backtop{display:none;}
+    figure svg,table{box-shadow:none;}
+  }
+  @media screen{ .page-break{margin-top:70px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- COVER -->
+<header class="cover" id="top">
+  <div class="badge">Co</div>
+  <h1>Copilot 完全活用マニュアル</h1>
+  <div class="sub">日常業務から Copilot Studio のエージェント作成まで</div>
+  <div class="rule"></div>
+  <p class="lead">
+    Microsoft Copilot を「たまに文章を直してもらう道具」で終わらせていませんか。
+    本書は、Outlook・Word・Excel・PowerPoint・Teams での日常活用から、
+    Copilot Studio で自社専用の AI エージェントを組み立てる方法まで、
+    一冊で網羅する実務マニュアルです。プログラミングの知識は不要です。
+  </p>
+  <div><span class="tag">2026 ・ FOR BUSINESS ・ HANDS-ON ・ v1.0</span></div>
+</header>
+
+<!-- TOC -->
+<nav class="toc" id="toc">
+  <h2>次</h2>
+  <p style="color:var(--muted);font-size:14px;margin-top:0;">章名をクリックすると、その章へジャンプします。</p>
+
+  <div class="part">第 I 部　Copilot の全体像</div>
+  <ol>
+    <li><a href="#ch1"><span class="num">01</span><span class="ttl">Copilot とは何か ── Office の中で働く同僚</span><span class="dots"></span></a></li>
+    <li><a href="#ch2"><span class="num">02</span><span class="ttl">Copilot ファミリーの見取り図</span><span class="dots"></span></a></li>
+    <li><a href="#ch3"><span class="num">03</span><span class="ttl">2026年の進化 ──「提案する」から「実行する」へ</span><span class="dots"></span></a></li>
+  </ol>
+
+  <div class="part">第 II 部　アプリ別・日常活用マニュアル</div>
+  <ol>
+    <li><a href="#ch4"><span class="num">04</span><span class="ttl">Copilot Chat ── すべての入口</span><span class="dots"></span></a></li>
+    <li><a href="#ch5"><span class="num">05</span><span class="ttl">Outlook ── メールと予定を制する</span><span class="dots"></span></a></li>
+    <li><a href="#ch6"><span class="num">06</span><span class="ttl">Word ── 文書を「完成まで」任せる</span><span class="dots"></span></a></li>
+    <li><a href="#ch7"><span class="num">07</span><span class="ttl">Excel ── 分析とレポートの自動化</span><span class="dots"></span></a></li>
+    <li><a href="#ch8"><span class="num">08</span><span class="ttl">PowerPoint ── 構成からスライドまで一気通貫</span><span class="dots"></span></a></li>
+    <li><a href="#ch9"><span class="num">09</span><span class="ttl">Teams ── 会議の前・中・後を支える</span><span class="dots"></span></a></li>
+  </ol>
+
+  <div class="part">第 III 部　Copilot Studio で AI エージェントを作る（ハンズオン）</div>
+  <ol>
+    <li><a href="#ch10"><span class="num">10</span><span class="ttl">Copilot Studio とは ── エージェントの解剖図</span><span class="dots"></span></a></li>
+    <li><a href="#ch11"><span class="num">11</span><span class="ttl">STEP 1：エージェントを新規作成し「指示」を書く</span><span class="dots"></span></a></li>
+    <li><a href="#ch12"><span class="num">12</span><span class="ttl">STEP 2：ナレッジ（知識）を与える</span><span class="dots"></span></a></li>
+    <li><a href="#ch13"><span class="num">13</span><span class="ttl">STEP 3：トピックとツールで「動き」を付ける</span><span class="dots"></span></a></li>
+    <li><a href="#ch14"><span class="num">14</span><span class="ttl">STEP 4：テストして Teams に公開する</span><span class="dots"></span></a></li>
+    <li><a href="#ch15"><span class="num">15</span><span class="ttl">完成レシピ：「総務アシスタント」エージェント</span><span class="dots"></span></a></li>
+  </ol>
+
+  <div class="part">第 IV 部　運用と上達</div>
+  <ol>
+    <li><a href="#ch16"><span class="num">16</span><span class="ttl">セキュリティとガバナンス</span><span class="dots"></span></a></li>
+    <li><a href="#ch17"><span class="num">17</span><span class="ttl">指示の上達法と社内定着のコツ</span><span class="dots"></span></a></li>
+    <li><a href="#ch18"><span class="num">18</span><span class="ttl">まとめ ── 明日からのアクション早見表</span><span class="dots"></span></a></li>
+  </ol>
+</nav>
+
+<!-- ===== PART I ===== -->
+<section class="page-break"><div class="part-banner"><div class="pl">PART I</div><h2>第 I 部　Copilot の全体像</h2></div></section>
+
+<!-- CH1 -->
+<article class="chapter" id="ch1">
+  <div class="chapter-head"><span class="kicker">Chapter 01</span><h2>Copilot とは何か ── Office の中で働く同僚</h2></div>
+  <p>結論から言います。Microsoft Copilot（コパイロット）とは、<strong>Word・Excel・PowerPoint・Outlook・Teams という、あなたが毎日使うアプリの中に組み込まれた AI</strong> です。「コパイロット」は飛行機の「副操縦士」の意味。操縦桿（仕事の主導権）はあなたが握ったまま、隣で実務を担ってくれる存在です。</p>
+
+  <h3>最大の特徴：「あなたの会社を知っている」</h3>
+  <p>Copilot が他の汎用 AI と決定的に違うのは、<strong>Microsoft Graph</strong> という仕組みを通じて、<strong>あなたがアクセス権を持つ社内のメール・予定・文書・チャット</strong>とつながっている点です。だから「先週の○○さんとのやり取りを要約して」「あの提案書をベースに新しい資料を」といった、<strong>社内の文脈を踏まえた依頼</strong>が成立します。</p>
+
+  <div class="analogy">
+    <b>たとえるなら「入社10年目の万能アシスタント」。</b><br>
+    外部のコンサルタントには、毎回イチから事情を説明しなければなりません。
+    Copilot は、あなたのメールも会議も資料も（権限の範囲で）<b>すでに知っている</b>状態から働き始めます。
+    この「文脈を知っている」ことこそ、Copilot の最大の武器です。
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Copilotの全体構造">
+      <g font-family="sans-serif" font-size="11">
+        <circle cx="300" cy="78" r="44" fill="#1f5fa8"/>
+        <text x="300" y="74" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">Copilot</text>
+        <text x="300" y="92" text-anchor="middle" fill="#cfe0f4" font-size="9">AI（大規模言語モデル）</text>
+        <rect x="195" y="5" width="210" height="26" rx="13" fill="#7a4fb5"/>
+        <text x="300" y="22" text-anchor="middle" fill="#fff" font-size="10.5">Microsoft Graph（社内データの網）</text>
+        <line x1="300" y1="31" x2="300" y2="33" stroke="#7a4fb5" stroke-width="2"/>
+        <g>
+          <rect x="22" y="155" width="100" height="36" rx="9" fill="#fff" stroke="#1f5fa8" stroke-width="1.5"/><text x="72" y="177" text-anchor="middle">Outlook</text>
+          <rect x="137" y="155" width="100" height="36" rx="9" fill="#fff" stroke="#1f5fa8" stroke-width="1.5"/><text x="187" y="177" text-anchor="middle">Word</text>
+          <rect x="252" y="155" width="100" height="36" rx="9" fill="#fff" stroke="#1f5fa8" stroke-width="1.5"/><text x="302" y="177" text-anchor="middle">Excel</text>
+          <rect x="367" y="155" width="100" height="36" rx="9" fill="#fff" stroke="#1f5fa8" stroke-width="1.5"/><text x="417" y="177" text-anchor="middle">PowerPoint</text>
+          <rect x="482" y="155" width="96" height="36" rx="9" fill="#fff" stroke="#1f5fa8" stroke-width="1.5"/><text x="530" y="177" text-anchor="middle">Teams</text>
+        </g>
+        <g stroke="#c8821a" stroke-width="1.8">
+          <line x1="268" y1="110" x2="75" y2="153"/><line x1="282" y1="118" x2="187" y2="153"/>
+          <line x1="300" y1="122" x2="302" y2="153"/><line x1="318" y1="118" x2="415" y2="153"/>
+          <line x1="332" y1="110" x2="525" y2="153"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>図1-1　Copilot ＝ AI ＋ 社内データ ＋ 毎日のアプリ</figcaption>
+  </figure>
+
+  <h3>本書で身につくこと</h3>
+  <ol class="body">
+    <li>各アプリ（Outlook / Word / Excel / PowerPoint / Teams）での実践的な使い方（第II部）</li>
+    <li><strong>Copilot Studio で、自社専用の AI エージェントをノーコードで作る方法</strong>（第III部・本書の山場）</li>
+    <li>安全に運用し、社内に定着させるコツ（第IV部）</li>
+  </ol>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH2 -->
+<article class="chapter page-break" id="ch2">
+  <div class="chapter-head"><span class="kicker">Chapter 02</span><h2>Copilot ファミリーの見取り図</h2></div>
+  <p>「Copilot」という名前は複数の製品に使われており、ここで混乱する方が非常に多いです。最初に整理しておきましょう。本書で扱うのは主に②③④です。</p>
+
+  <table>
+    <tr><th>名前</th><th>正体</th><th>ひとことで</th></tr>
+    <tr><td>① Copilot（無料版）</td><td>Web・アプリで使える一般向けAIチャット</td><td>誰でも使える入口</td></tr>
+    <tr><td>② <strong>Microsoft 365 Copilot</strong></td><td>Office アプリに組み込まれた法人向けAI（有料）</td><td><strong>本書の主役。</strong>社内データと連携</td></tr>
+    <tr><td>③ Copilot Chat</td><td>M365内の対話画面。社内データを横断検索・質問できる</td><td>仕事用の総合窓口</td></tr>
+    <tr><td>④ <strong>Copilot Studio</strong></td><td>自社専用エージェントを作るローコード開発ツール</td><td><strong>第III部の主役。</strong>作る側に回る道具</td></tr>
+    <tr><td>⑤ GitHub Copilot</td><td>プログラマー向けのコード支援AI</td><td>開発者専用（本書では扱わない）</td></tr>
+  </table>
+
+  <div class="note">名前は似ていますが、<strong>「①は個人の道具、②③は仕事の道具、④は道具を作る道具」</strong>と覚えれば整理できます。⑤は別物です。なお、各製品の名称・プラン構成は変更されることがあるため、導入時は公式の最新情報をご確認ください。</div>
+
+  <h3>利用に必要なもの</h3>
+  <ul>
+    <li><strong>Microsoft 365 Copilot</strong>：会社の Microsoft 365 契約に加えて、Copilot のライセンスが必要です（管理者が割り当てます）。</li>
+    <li><strong>Copilot Studio</strong>：Web アプリ（copilotstudio.microsoft.com）として提供され、ライセンスや試用版で利用します。組織の設定によっては管理者の許可が必要です。</li>
+  </ul>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH3 -->
+<article class="chapter page-break" id="ch3">
+  <div class="chapter-head"><span class="kicker">Chapter 03</span><h2>2026年の進化 ──「提案する」から「実行する」へ</h2></div>
+  <p>Copilot は2026年に大きな転換点を迎えました。一言でいえば、<strong>「文章を提案するAI」から「複数ステップの仕事を実行するAI（エージェント）」への進化</strong>です。</p>
+
+  <h3>何が変わったのか</h3>
+  <p>登場当初の Copilot は、文書の中の「受け身の相棒」でした。質問には答えられても、文書そのものを操作するのは苦手だったのです。それが現在は、<strong>Word・Excel・PowerPoint の中で、Copilot が作業を計画し、実行し、仕上げる「エージェント機能」が標準化</strong>されました。たとえば「このデータから報告書を作って」と頼むと、分析→構成→作成→整形まで、アプリの中で多段階に進めてくれます。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="提案から実行へ">
+      <g font-family="sans-serif" font-size="11.5">
+        <rect x="40" y="45" width="220" height="84" rx="14" fill="#fff" stroke="#5f6a7d" stroke-width="2"/>
+        <text x="150" y="75" text-anchor="middle" font-size="14" font-weight="bold" fill="#5f6a7d">以前：提案する</text>
+        <text x="150" y="98" text-anchor="middle" font-size="11" fill="#1a2133">「こんな文章はどうですか？」</text>
+        <text x="150" y="116" text-anchor="middle" font-size="10" fill="#5f6a7d">採用・反映は人間の作業</text>
+        <rect x="340" y="45" width="220" height="84" rx="14" fill="#1f5fa8"/>
+        <text x="450" y="75" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">現在：実行する</text>
+        <text x="450" y="98" text-anchor="middle" font-size="11" fill="#cfe0f4">計画→作成→修正→仕上げ</text>
+        <text x="450" y="116" text-anchor="middle" font-size="10" fill="#cfe0f4">人間は方向付けと最終確認</text>
+        <line x1="262" y1="87" x2="338" y2="87" stroke="#c8821a" stroke-width="2.5" marker-end="url(#c3a)"/>
+        <defs><marker id="c3a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c8821a"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption>図3-1　2026年の転換：受け身の相棒から、実行する担当者へ</figcaption>
+  </figure>
+
+  <h3>知っておきたい3つの新潮流</h3>
+  <ul>
+    <li><strong>Cowork（コワーク）</strong>：「やってほしい結果」を伝えると、ファイルや会話をまたいで<strong>長時間・多段階の仕事</strong>を進める新機能。Anthropic の Claude を動力にしています。</li>
+    <li><strong>モデルが選べる</strong>：Copilot の頭脳として、OpenAI のモデルに加え <strong>Anthropic の Claude</strong>（例：Opus 4.7）も選択可能に。Researcher 機能では、GPT の回答を Claude に批評させる「Critique」、両者を並べて比較する「Council」も登場しました。</li>
+    <li><strong>外部サービス連携の拡大</strong>：Shopify・Asana・Jira・Docusign など<strong>1,000 以上のコネクタ</strong>で、Office の外のツールとも連携して仕事を完結できます。</li>
+  </ul>
+
+  <div class="note">この「実行する Copilot」の集大成が、第III部で学ぶ <strong>Copilot Studio</strong> です。既製品のエージェントを使うだけでなく、<strong>自社の業務に合わせたエージェントを自分で組み立てる</strong>段階へ進みます。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- ===== PART II ===== -->
+<section class="page-break"><div class="part-banner violet"><div class="pl">PART II</div><h2>第 II 部　アプリ別・日常活用マニュアル</h2></div></section>
+
+<!-- CH4 -->
+<article class="chapter" id="ch4">
+  <div class="chapter-head"><span class="kicker">Chapter 04</span><h2>Copilot Chat ── すべての入口</h2></div>
+  <p>個別アプリの前に、まず<strong>「Copilot Chat」</strong>を押さえましょう。これは Microsoft 365 の中にある対話画面で、<strong>社内のメール・予定・文書・チャットを横断して質問できる総合窓口</strong>です。</p>
+
+  <h3>典型的な使い方</h3>
+  <ul>
+    <li><strong>キャッチアップ</strong>：「昨日休んでいた間の重要な動きをまとめて」</li>
+    <li><strong>横断検索</strong>：「○○プロジェクトの最新の資料と決定事項を探して」</li>
+    <li><strong>下準備</strong>：「明日の△△さんとの会議に向けて、過去のやり取りを要約して」</li>
+    <li><strong>下書き</strong>：「この要約をもとに、関係者向けの報告メール案を作って」</li>
+  </ul>
+
+  <div class="promptbox">
+    <span class="who">朝イチの定番プロンプト：</span><br>
+    今日の予定を確認して、各会議の目的と、私が事前に見ておくべき資料を一覧にしてください。
+    未読の重要メールがあれば、優先度順に3件だけ要約を添えてください。
+  </div>
+
+  <div class="analogy"><b>使い分けのコツ：</b>「どのアプリの仕事か決まっていない依頼」は Copilot Chat へ。「いま開いているファイルの作業」は各アプリ内の Copilot へ。<b>迷ったら Chat から始める</b>のが基本動作です。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH5 -->
+<article class="chapter page-break" id="ch5">
+  <div class="chapter-head"><span class="kicker">Chapter 05</span><h2>Outlook ── メールと予定を制する</h2></div>
+  <p>多くの人にとって、Copilot の効果を最初に実感するのが Outlook です。<strong>「読む・書く・さばく」の3つ</strong>が劇的に速くなります。</p>
+
+  <h3>読む：長いスレッドを一瞬で把握</h3>
+  <p>何十往復もしたメールスレッドの上部にある「要約」を押すだけで、<strong>経緯・論点・決定事項</strong>を短くまとめてくれます。CC で流れてきた長い議論への追いつきが数十秒で済みます。</p>
+
+  <h3>書く：返信案の自動作成</h3>
+  <p>「下書き」機能で、<strong>スレッドの文脈を踏まえた返信案</strong>を生成できます。トーン（丁寧・簡潔など）や長さも指定可能。ゼロから書くのではなく「案を直す」働き方に変わります。</p>
+
+  <div class="promptbox">
+    <span class="who">返信下書きの指示例：</span><br>
+    このスレッドに返信したい。先方の依頼は受けるが、納期は1週間延ばしてほしい。
+    丁寧だが回りくどくない文面で、代替日程を2案添えて。
+  </div>
+
+  <h3>さばく：予定とメールの自動整理</h3>
+  <p>Copilot にメールや予定の管理を任せる<strong>エージェント的な機能</strong>も段階的に広がっています。会議の自動承諾、フォローアップメールの下書き、受信箱の優先度付けなど、「秘書的な処理」を自然な言葉で頼める方向に進化しています（提供状況はプラン・時期により異なります）。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Outlookの3つの効果">
+      <g font-family="sans-serif" font-size="12">
+        <circle cx="120" cy="62" r="42" fill="#1f5fa8"/><text x="120" y="58" text-anchor="middle" fill="#fff" font-weight="bold">読む</text><text x="120" y="76" text-anchor="middle" fill="#cfe0f4" font-size="10">要約で即把握</text>
+        <circle cx="300" cy="62" r="42" fill="#7a4fb5"/><text x="300" y="58" text-anchor="middle" fill="#fff" font-weight="bold">書く</text><text x="300" y="76" text-anchor="middle" fill="#e3d8f2" font-size="10">下書きを直す</text>
+        <circle cx="480" cy="62" r="42" fill="#0e8a8a"/><text x="480" y="58" text-anchor="middle" fill="#fff" font-weight="bold">さばく</text><text x="480" y="76" text-anchor="middle" fill="#c9eaea" font-size="10">予定・優先度</text>
+      </g>
+    </svg>
+    <figcaption>図5-1　Outlook×Copilot の3大効果</figcaption>
+  </figure>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH6 -->
+<article class="chapter page-break" id="ch6">
+  <div class="chapter-head"><span class="kicker">Chapter 06</span><h2>Word ── 文書を「完成まで」任せる</h2></div>
+  <p>Word の Copilot は、エージェント機能の標準化により<strong>「下書き屋」から「編集者」に昇格</strong>しました。文書の新規作成だけでなく、<strong>既存文書への多段階の編集</strong>を任せられます。</p>
+
+  <h3>主な使い方</h3>
+  <ul>
+    <li><strong>ゼロから作る</strong>：「○○の社内提案書を、背景・課題・提案・効果・スケジュールの構成で下書きして」</li>
+    <li><strong>参照して作る</strong>：「この議事録（ファイル指定）をもとに、客先向けの報告書に仕立てて」── 社内文書を参照させるのが Copilot の真骨頂です。</li>
+    <li><strong>編集を任せる</strong>：「全体を3割短く」「敬体に統一」「見出しを付けて再構成」。<strong>修正履歴付きで反映</strong>させれば、どこが変わったか一目で確認できます。</li>
+    <li><strong>要約・抽出</strong>：長い文書を開いて「経営層向けに5行で要約」「リスクに関する記述だけ抜き出して」。</li>
+  </ul>
+
+  <div class="promptbox">
+    <span class="who">参照型の鉄板プロンプト：</span><br>
+    〔ファイル名〕を参照して、同じ構成・同じトーンで、テーマを「□□」に変えた新しい文書を作成してください。
+    社外秘の固有名詞は伏せ字にしてください。
+  </div>
+
+  <blockquote><strong>コツ：</strong>Word では「一発で完成」を狙わず、<strong>構成案 → 本文 → 推敲</strong>と段階を分けて指示すると品質が安定します。「まず構成案だけ出して」が魔法の一言です。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH7 -->
+<article class="chapter page-break" id="ch7">
+  <div class="chapter-head"><span class="kicker">Chapter 07</span><h2>Excel ── 分析とレポートの自動化</h2></div>
+  <p>Excel の Copilot は、<strong>「関数がわからない」を過去のものにする</strong>存在です。データを言葉で操作できます。</p>
+
+  <h3>主な使い方</h3>
+  <ul>
+    <li><strong>分析を頼む</strong>：「この売上データの傾向を分析して」「前年比が落ちている商品を特定して」</li>
+    <li><strong>可視化</strong>：「地域別の売上を棒グラフに」「このピボットを見やすく整えて」</li>
+    <li><strong>数式の生成・解説</strong>：「在庫が10未満なら『要発注』と表示する列を追加して」「このセルの数式を日本語で説明して」</li>
+    <li><strong>整形</strong>：「表記ゆれを統一して」「重複行を見つけて」</li>
+    <li><strong>レポート生成</strong>：データから分析コメント付きのレポートを自動生成する機能も強化されています。</li>
+  </ul>
+
+  <div class="promptbox">
+    <span class="who">分析の定番プロンプト：</span><br>
+    この表から、①売上上位5商品、②前月比の増減が大きい順、③特筆すべき傾向を3点、
+    の順で分析して。最後に、上司に報告する用の3行サマリーも付けて。
+  </div>
+
+  <div class="caution"><b>注意：</b>AI の集計・分析は<b>まれに誤ります</b>。重要な数値は、合計値の検算など<b>簡単なクロスチェック</b>を習慣に。「この分析の前提と計算方法を説明して」と聞き、ロジックを確認するのも有効です。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH8 -->
+<article class="chapter page-break" id="ch8">
+  <div class="chapter-head"><span class="kicker">Chapter 08</span><h2>PowerPoint ── 構成からスライドまで一気通貫</h2></div>
+  <p>PowerPoint の Copilot は、<strong>「白紙のスライドを前に固まる時間」をなくします</strong>。</p>
+
+  <h3>主な使い方</h3>
+  <ul>
+    <li><strong>文書からスライド化</strong>：「この Word の企画書からプレゼンを作って」── 構成・見出し・本文・ノートまで一括生成。<strong>最強の時短技</strong>です。</li>
+    <li><strong>ゼロから作る</strong>：「新人向け・15分・コンプライアンス研修のスライドを10枚で」</li>
+    <li><strong>整える</strong>：「全スライドのトーンを統一して」「このスライドを2枚に分けて」「図解を追加して」</li>
+    <li><strong>要約</strong>：他人の長大な資料を開いて「このデッキの要点を5つに」</li>
+  </ul>
+
+  <div class="promptbox">
+    <span class="who">文書→スライドの鉄板：</span><br>
+    〔ファイル名〕からプレゼン資料を作成してください。想定は役員向け10分。
+    1枚目に結論、その後に根拠を3枚、最後に依頼事項。文字は少なく、話す内容はノートに。
+  </div>
+
+  <blockquote><strong>コツ：</strong>生成後のデザイン微調整は人間が速いことも多いです。<strong>「構成と中身は Copilot、最終の見た目は自分」</strong>と割り切ると、トータルが最速になります。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH9 -->
+<article class="chapter page-break" id="ch9">
+  <div class="chapter-head"><span class="kicker">Chapter 09</span><h2>Teams ── 会議の前・中・後を支える</h2></div>
+  <p>Teams の Copilot は、<strong>会議という「時間泥棒」を取り返す</strong>機能群です。</p>
+
+  <h3>会議の前</h3>
+  <p>Copilot Chat で「次の会議の関連資料と前回の決定事項をまとめて」と頼めば、準備が数分で整います。</p>
+
+  <h3>会議の中</h3>
+  <ul>
+    <li><strong>リアルタイム要約</strong>：遅れて参加しても「ここまでの議論を要約して」で即キャッチアップ。</li>
+    <li><strong>論点整理</strong>：「いま出ている選択肢と、それぞれの賛否を整理して」</li>
+  </ul>
+
+  <h3>会議の後</h3>
+  <ul>
+    <li><strong>議事録の自動化</strong>：要約・決定事項・<strong>ToDo（誰が・何を・いつまでに）</strong>を自動抽出。</li>
+    <li><strong>欠席者フォロー</strong>：出られなかった会議の録画から「自分に関係する部分だけ」を要約させる。</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 600 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="会議の前中後">
+      <g font-family="sans-serif" font-size="11.5">
+        <rect x="30" y="45" width="160" height="56" rx="12" fill="#fff" stroke="#1f5fa8" stroke-width="2"/>
+        <text x="110" y="69" text-anchor="middle" font-weight="bold" fill="#1f5fa8">前：準備</text>
+        <text x="110" y="88" text-anchor="middle" font-size="10" fill="#5f6a7d">資料・経緯の整理</text>
+        <rect x="220" y="45" width="160" height="56" rx="12" fill="#1f5fa8"/>
+        <text x="300" y="69" text-anchor="middle" font-weight="bold" fill="#fff">中：把握</text>
+        <text x="300" y="88" text-anchor="middle" font-size="10" fill="#cfe0f4">要約・論点整理</text>
+        <rect x="410" y="45" width="160" height="56" rx="12" fill="#7a4fb5"/>
+        <text x="490" y="69" text-anchor="middle" font-weight="bold" fill="#fff">後：実行</text>
+        <text x="490" y="88" text-anchor="middle" font-size="10" fill="#e3d8f2">議事録・ToDo抽出</text>
+        <g stroke="#c8821a" stroke-width="2" marker-end="url(#c9a)">
+          <line x1="190" y1="73" x2="218" y2="73"/><line x1="380" y1="73" x2="408" y2="73"/>
+        </g>
+        <defs><marker id="c9a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c8821a"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption>図9-1　会議の前・中・後すべてに効く</figcaption>
+  </figure>
+
+  <div class="caution"><b>マナーの注意：</b>会議の録音・文字起こしは<b>参加者への告知と社内ルールの確認</b>が前提です。社外参加者がいる会議では特に慎重に。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- ===== PART III ===== -->
+<section class="page-break"><div class="part-banner"><div class="pl">PART III ・ HANDS-ON</div><h2>第 III 部　Copilot Studio で AI エージェントを作る</h2></div></section>
+
+<!-- CH10 -->
+<article class="chapter" id="ch10">
+  <div class="chapter-head"><span class="kicker">Chapter 10</span><h2>Copilot Studio とは ── エージェントの解剖図</h2></div>
+  <p>ここからが本書の山場です。<strong>Copilot Studio</strong> は、<strong>自社専用の AI エージェントを、プログラミングなし（ローコード）で組み立てられる開発ツール</strong>です。Web アプリ（copilotstudio.microsoft.com）として提供されています。</p>
+
+  <h3>そもそも「エージェント」とは</h3>
+  <p>公式の定義を噛み砕くと、エージェントとは<strong>「指示と状況にもとづいて、自分で最適な行動を選び、タスクをこなす AI の相棒」</strong>です。単に質問へ答えるだけでなく、複雑な会話を解決し、必要なら外部システムを操作します。</p>
+
+  <h3>エージェントの解剖図 ── 5つの部品</h3>
+  <p>Copilot Studio のエージェントは、次の部品の組み合わせでできています。<strong>この5つを覚えれば、Studio の画面はもう怖くありません。</strong></p>
+
+  <table>
+    <tr><th>部品</th><th>役割</th><th>会社にたとえると</th></tr>
+    <tr><td>① 指示（Instructions）</td><td>エージェントの役割・口調・行動ルールを定める文章</td><td>職務記述書</td></tr>
+    <tr><td>② ナレッジ（Knowledge）</td><td>回答の根拠となる知識源。文書・Webサイト・社内データ</td><td>マニュアル棚</td></tr>
+    <tr><td>③ トピック（Topics）</td><td>特定の話題での会話の進め方（決まった手順の対話フロー）</td><td>応対スクリプト</td></tr>
+    <tr><td>④ ツール（Tools / Actions）</td><td>外部システムを操作する手段。コネクタ経由で実行</td><td>業務システムの操作権限</td></tr>
+    <tr><td>⑤ トリガー（Triggers）</td><td>エージェントが動き出すきっかけ。発話やイベント</td><td>呼び出しベル・当番表</td></tr>
+  </table>
+
+  <figure>
+    <svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="エージェントの解剖図">
+      <g font-family="sans-serif" font-size="11">
+        <circle cx="300" cy="115" r="52" fill="#1f5fa8"/>
+        <text x="300" y="110" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">エージェント</text>
+        <text x="300" y="128" text-anchor="middle" fill="#cfe0f4" font-size="9">（AIが判断の中枢）</text>
+        <rect x="40" y="25" width="150" height="38" rx="10" fill="#fff" stroke="#7a4fb5" stroke-width="1.8"/><text x="115" y="48" text-anchor="middle">① 指示＝職務記述書</text>
+        <rect x="410" y="25" width="150" height="38" rx="10" fill="#fff" stroke="#7a4fb5" stroke-width="1.8"/><text x="485" y="48" text-anchor="middle">② ナレッジ＝知識源</text>
+        <rect x="40" y="170" width="150" height="38" rx="10" fill="#fff" stroke="#0e8a8a" stroke-width="1.8"/><text x="115" y="193" text-anchor="middle">③ トピック＝対話手順</text>
+        <rect x="410" y="170" width="150" height="38" rx="10" fill="#fff" stroke="#0e8a8a" stroke-width="1.8"/><text x="485" y="193" text-anchor="middle">④ ツール＝操作の手</text>
+        <rect x="225" y="8" width="150" height="34" rx="10" fill="#c8821a"/><text x="300" y="29" text-anchor="middle" fill="#fff">⑤ トリガー＝きっかけ</text>
+        <g stroke="#9aa6bb" stroke-width="1.6">
+          <line x1="170" y1="60" x2="258" y2="92"/><line x1="430" y1="60" x2="342" y2="92"/>
+          <line x1="170" y1="172" x2="258" y2="140"/><line x1="430" y1="172" x2="342" y2="140"/>
+          <line x1="300" y1="42" x2="300" y2="61"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption>図10-1　エージェント＝5つの部品の組み合わせ</figcaption>
+  </figure>
+
+  <h3>頭脳の動かし方：「生成オーケストレーション」</h3>
+  <p>もう一つ、重要な概念があります。エージェントがユーザーの発言を受けたとき、<strong>どのトピック・ツール・ナレッジを使うかを AI 自身が選ぶ</strong>仕組みを「生成オーケストレーション」と呼びます。各部品に書いた「説明文（description）」を手がかりに AI が判断するため、<strong>部品の名前と説明文を丁寧に書くことが、賢いエージェントを作る最大のコツ</strong>になります（従来型の「トリガーフレーズ一致」方式＝クラシックも選べます）。</p>
+
+  <div class="note">使う AI モデルも選択できます（例：Claude 系モデルの選択）。難しい判断が多いエージェントには高性能モデル、単純な FAQ なら標準モデル、という使い分けが可能です。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH11 -->
+<article class="chapter page-break" id="ch11">
+  <div class="chapter-head"><span class="kicker">Chapter 11</span><h2>STEP 1：エージェントを新規作成し「指示」を書く</h2></div>
+  <span class="step-chip">STEP 1 / 4</span>
+  <p>ここから4つの STEP で、実際に1体のエージェントを作ります。題材は多くの会社で需要のある<strong>「総務アシスタント」</strong>（社内手続き・規程の案内係）です。</p>
+
+  <h3>操作手順</h3>
+  <ol class="body">
+    <li>ブラウザで <strong>copilotstudio.microsoft.com</strong> を開き、組織アカウントでサインインします。</li>
+    <li>「<strong>作成</strong>」→「<strong>新しいエージェント</strong>」を選びます。<strong>会話で要望を伝えて AI に作らせる</strong>方法と、設定画面で直接作る方法があります。最初は会話形式が簡単です。</li>
+    <li>エージェントの<strong>名前</strong>（例：総務アシスタント）と<strong>説明</strong>を入力します。</li>
+    <li><strong>指示（Instructions）</strong>欄に、役割・口調・行動ルールを書きます。ここがエージェントの人格になります。</li>
+  </ol>
+
+  <h3>「指示」の書き方 ── 公式が勧める作法</h3>
+  <p>指示は、あいまいな精神論ではなく<strong>具体的な動詞で</strong>書きます。公式ガイドでは「<strong>Get / Use（取得して・使って）」「From / With（〜から・〜を使って）</strong>」のような明確な動詞・前置詞で、<strong>実際に設定したツールやナレッジに紐づけて</strong>書くことが推奨されています。持っていない道具への指示は実行できないからです。</p>
+
+  <div class="promptbox">
+    <span class="who">指示欄に貼る文例（総務アシスタント）：</span><br>
+    あなたは当社の総務アシスタントです。社員からの社内手続き・規程・福利厚生に関する質問に、丁寧かつ簡潔に答えます。<br>
+    ・回答は必ずナレッジ（就業規則・社内ポータル）を根拠にし、根拠が見つからない場合は推測せず「総務部にお問い合わせください」と案内する。<br>
+    ・手続きの質問には、必要書類・提出先・期限の3点を必ず含める。<br>
+    ・雑談や業務外の質問には応じず、本来の役割に戻す。
+  </div>
+
+  <blockquote><strong>ポイント：</strong>「推測せず、わからなければ人へ誘導」という一文は、社内ボットの信頼性を大きく左右します。<strong>正直に「わからない」と言えるエージェント</strong>が、結局いちばん信頼されます。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH12 -->
+<article class="chapter page-break" id="ch12">
+  <div class="chapter-head"><span class="kicker">Chapter 12</span><h2>STEP 2：ナレッジ（知識）を与える</h2></div>
+  <span class="step-chip">STEP 2 / 4</span>
+  <p>指示だけのエージェントは「やる気のある新人」にすぎません。<strong>正確に答えるには、根拠となる知識（ナレッジソース）</strong>が必要です。</p>
+
+  <h3>追加できるナレッジの種類</h3>
+  <ul>
+    <li><strong>ファイル</strong>：就業規則 PDF、マニュアル Word、FAQ 集など</li>
+    <li><strong>Web サイト</strong>：社内ポータルや公開サイトの URL</li>
+    <li><strong>社内データ</strong>：SharePoint、Dataverse、Dynamics 365 などの業務データ</li>
+  </ul>
+
+  <h3>操作手順</h3>
+  <ol class="body">
+    <li>エージェントの設定画面で「<strong>ナレッジ</strong>」を開きます。</li>
+    <li>「<strong>＋ ナレッジを追加</strong>」から、ファイルをアップロード、または URL・データ源を指定します。<br>（例：就業規則.pdf をアップロード、社内ポータルの URL を追加）</li>
+    <li>各ナレッジに<strong>分かりやすい名前と説明</strong>を付けます。AI はこの説明を手がかりに「どの知識を見るか」を判断します。</li>
+  </ol>
+
+  <h3>裏で起きていること：「生成回答」</h3>
+  <p>ナレッジを追加すると、エージェントは<strong>「生成回答（Generative answers）」</strong>という仕組みで、質問のたびに関連箇所を探し、根拠に基づいた回答文を組み立てます。一問一答を何百件も手作りしなくても、<strong>資料を置くだけで FAQ ボットが成立する</strong>──これが現代のエージェント作りの中核です。新規作成時に自動で入る「Conversational boosting」というシステムトピックが、この生成回答の受け皿になっています。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="生成回答のしくみ">
+      <g font-family="sans-serif" font-size="11">
+        <rect x="25" y="60" width="130" height="44" rx="10" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
+        <text x="90" y="79" text-anchor="middle">質問：</text><text x="90" y="95" text-anchor="middle" font-size="10">「育休の申請方法は？」</text>
+        <rect x="195" y="55" width="120" height="54" rx="12" fill="#1f5fa8"/>
+        <text x="255" y="78" text-anchor="middle" fill="#fff">関連箇所を</text><text x="255" y="95" text-anchor="middle" fill="#fff">ナレッジから検索</text>
+        <rect x="355" y="55" width="110" height="54" rx="12" fill="#7a4fb5"/>
+        <text x="410" y="78" text-anchor="middle" fill="#fff">根拠をもとに</text><text x="410" y="95" text-anchor="middle" fill="#fff">回答を生成</text>
+        <rect x="500" y="60" width="80" height="44" rx="10" fill="#0e8a8a"/>
+        <text x="540" y="86" text-anchor="middle" fill="#fff">回答</text>
+        <g stroke="#c8821a" stroke-width="2" marker-end="url(#c12a)">
+          <line x1="155" y1="82" x2="193" y2="82"/><line x1="315" y1="82" x2="353" y2="82"/><line x1="465" y1="82" x2="498" y2="82"/>
+        </g>
+        <text x="255" y="140" text-anchor="middle" font-size="10" fill="#5f6a7d">📄 就業規則.pdf ／ 🌐 社内ポータル（追加したナレッジ）</text>
+        <line x1="255" y1="112" x2="255" y2="126" stroke="#9aa6bb" stroke-width="1.5"/>
+        <defs><marker id="c12a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c8821a"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption>図12-1　資料を置くだけで、根拠付きの回答が生成される</figcaption>
+  </figure>
+
+  <div class="caution"><b>注意：</b>ナレッジに入れた資料の内容が<b>そのまま回答の根拠</b>になります。古い規程を入れれば古い案内をしてしまうため、<b>「正式版・最新版だけを入れる」「更新担当を決める」</b>ことが運用の生命線です。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH13 -->
+<article class="chapter page-break" id="ch13">
+  <div class="chapter-head"><span class="kicker">Chapter 13</span><h2>STEP 3：トピックとツールで「動き」を付ける</h2></div>
+  <span class="step-chip">STEP 3 / 4</span>
+  <p>ナレッジで「答える」はできました。次は<strong>「決まった手順で対話する」（トピック）</strong>と<strong>「実際に操作する」（ツール）</strong>を加えて、エージェントを一段階引き上げます。</p>
+
+  <h3>トピック ── 会話の進め方を設計する</h3>
+  <p>トピックは、特定の話題での<strong>対話フロー（会話の道筋）</strong>です。たとえば「備品申請の受付」なら、「品名を聞く → 数量を聞く → 確認して受け付ける」という流れを、<strong>フローチャートのような画面（オーサリングキャンバス）</strong>で組み立てます。</p>
+  <ol class="body">
+    <li>「<strong>トピック</strong>」→「<strong>＋ 新規作成</strong>」。<strong>やりたいことを文章で書いて AI に作らせる</strong>こともできます（例：「備品申請を受け付ける会話を作って」）。</li>
+    <li>トピックの<strong>説明文</strong>を書きます。生成オーケストレーションでは、AI がこの説明を読んで「いまこのトピックを使うべきか」を判断します。</li>
+    <li>キャンバス上で、質問ノード（ユーザーに聞く）・メッセージノード（伝える）・条件分岐などを並べて流れを作ります。</li>
+  </ol>
+
+  <div class="note">新規作成すると、あいさつや会話のリセットなどの<strong>システムトピック</strong>と、作り方を学べる<strong>レッスントピック</strong>が最初から入っています。まずレッスントピックを開いて構造を眺めるのが、最速の学習法です。</div>
+
+  <h3>ツール ── 外部システムを操作する「手」</h3>
+  <p>ツール（アクション）を追加すると、エージェントは<strong>会話の外の世界を操作</strong>できます。Power Platform の<strong>コネクタ</strong>（Microsoft 製・サードパーティ製が多数）や Power Automate のフローを通じて、たとえば次のようなことが可能になります。</p>
+  <ul>
+    <li>申請内容を <strong>SharePoint リストに登録</strong>する</li>
+    <li>担当者に <strong>Teams で通知</strong>を送る</li>
+    <li><strong>外部サービス</strong>（天気・翻訳・業務SaaS）から情報を取得する</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="トピックとツール">
+      <g font-family="sans-serif" font-size="11">
+        <rect x="30" y="30" width="250" height="100" rx="14" fill="#fff" stroke="#0e8a8a" stroke-width="2"/>
+        <text x="155" y="55" text-anchor="middle" font-weight="bold" fill="#0e8a8a">トピック＝会話の道筋</text>
+        <text x="155" y="80" text-anchor="middle" font-size="10">品名を聞く → 数量を聞く</text>
+        <text x="155" y="98" text-anchor="middle" font-size="10">→ 内容を確認 → 受付完了</text>
+        <rect x="320" y="30" width="250" height="100" rx="14" fill="#fff" stroke="#7a4fb5" stroke-width="2"/>
+        <text x="445" y="55" text-anchor="middle" font-weight="bold" fill="#7a4fb5">ツール＝操作の手</text>
+        <text x="445" y="80" text-anchor="middle" font-size="10">SharePoint に登録</text>
+        <text x="445" y="98" text-anchor="middle" font-size="10">担当者へ Teams 通知</text>
+        <line x1="280" y1="80" x2="318" y2="80" stroke="#c8821a" stroke-width="2.2" marker-end="url(#c13a)"/>
+        <defs><marker id="c13a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c8821a"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption>図13-1　トピックで聞き取り、ツールで実行する</figcaption>
+  </figure>
+
+  <h3>トリガー ── 自律エージェントへの入口</h3>
+  <p>トリガーを「ユーザーの発話」ではなく「<strong>イベント</strong>」（例：メール受信、定時、データ更新）に設定すると、<strong>人が話しかけなくても自分で動き出す自律エージェント</strong>が作れます。「毎朝8時に未処理の申請を集計して総務チャネルに投稿する」といった当番仕事を持たせられます。まずは対話型で完成させ、慣れたら自律型に挑戦しましょう。</p>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH14 -->
+<article class="chapter page-break" id="ch14">
+  <div class="chapter-head"><span class="kicker">Chapter 14</span><h2>STEP 4：テストして Teams に公開する</h2></div>
+  <span class="step-chip">STEP 4 / 4</span>
+  <p>部品が揃ったら、仕上げの<strong>「テスト → 公開」</strong>です。</p>
+
+  <h3>テスト ── 画面の右側で即確認</h3>
+  <p>Copilot Studio には<strong>テストパネル</strong>が常設されており、<strong>変更するたびに、公開せずその場で会話を試せます</strong>。確認すべき観点は次の4つです。</p>
+  <ol class="body">
+    <li><strong>正答性</strong>：ナレッジにある質問へ、根拠に沿って答えるか（例：「育休の申請方法は？」）</li>
+    <li><strong>誘導</strong>：ナレッジにない質問で、推測せず「総務部へ」と案内できるか</li>
+    <li><strong>フロー</strong>：トピックの聞き取りが最後まで流れるか（例：備品申請）</li>
+    <li><strong>逸脱</strong>：雑談や無関係な依頼を、役割に沿って断れるか</li>
+  </ol>
+
+  <h3>公開 ── 使う場所に配る</h3>
+  <ol class="body">
+    <li>画面右上の「<strong>公開</strong>」を押します。</li>
+    <li>「<strong>チャネル</strong>」設定で、公開先を選びます。代表的なのは <strong>Microsoft Teams</strong>。そのほか Web サイトへの埋め込みや Microsoft 365 Copilot への統合も選べます。</li>
+    <li>Teams に公開すると、社員は<strong>チャットで話しかけるだけ</strong>でエージェントを利用できます。チームへの展開は管理者の承認フローを通すのが一般的です。</li>
+  </ol>
+
+  <figure>
+    <svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="テストから公開へ">
+      <g font-family="sans-serif" font-size="11.5">
+        <rect x="40" y="48" width="150" height="54" rx="12" fill="#fff" stroke="#1f5fa8" stroke-width="2"/>
+        <text x="115" y="71" text-anchor="middle" font-weight="bold" fill="#1f5fa8">作る・直す</text>
+        <text x="115" y="90" text-anchor="middle" font-size="10" fill="#5f6a7d">指示/ナレッジ/トピック</text>
+        <rect x="230" y="48" width="150" height="54" rx="12" fill="#7a4fb5"/>
+        <text x="305" y="71" text-anchor="middle" font-weight="bold" fill="#fff">テストパネル</text>
+        <text x="305" y="90" text-anchor="middle" font-size="10" fill="#e3d8f2">その場で会話確認</text>
+        <rect x="420" y="48" width="150" height="54" rx="12" fill="#1f5fa8"/>
+        <text x="495" y="71" text-anchor="middle" font-weight="bold" fill="#fff">公開</text>
+        <text x="495" y="90" text-anchor="middle" font-size="10" fill="#cfe0f4">Teams / Web へ</text>
+        <g stroke="#c8821a" stroke-width="2" marker-end="url(#c14a)">
+          <line x1="190" y1="75" x2="228" y2="75"/><line x1="380" y1="75" x2="418" y2="75"/>
+        </g>
+        <path d="M305,102 C305,128 115,128 115,104" stroke="#9aa6bb" stroke-width="1.6" fill="none" marker-end="url(#c14a)"/>
+        <text x="210" y="138" text-anchor="middle" font-size="10" fill="#5f6a7d">直して再テスト（くり返す）</text>
+        <defs><marker id="c14a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c8821a"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption>図14-1　作る→試す→直す→公開のサイクル</figcaption>
+  </figure>
+
+  <blockquote><strong>公開後が本番です。</strong>実際の社員の質問ログを見て、答えられなかった質問をナレッジやトピックに反映する——この<strong>育てる運用</strong>こそが、エージェントの価値を伸ばします。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH15 -->
+<article class="chapter page-break" id="ch15">
+  <div class="chapter-head"><span class="kicker">Chapter 15</span><h2>完成レシピ：「総務アシスタント」エージェント</h2></div>
+  <p>STEP 1〜4 を一枚のレシピにまとめます。社内で再現するときは、この表の順に進めてください。</p>
+
+  <table>
+    <tr><th>STEP</th><th>やること</th><th>部品</th></tr>
+    <tr><td>1</td><td>copilotstudio.microsoft.com で新規作成。名前「総務アシスタント」、第11章の指示文を貼る</td><td>指示</td></tr>
+    <tr><td>2</td><td>就業規則PDF・社内ポータルURLをナレッジに追加し、説明文を書く</td><td>ナレッジ</td></tr>
+    <tr><td>3a</td><td>トピック「備品申請の受付」を作成（品名→数量→確認の流れ）</td><td>トピック</td></tr>
+    <tr><td>3b</td><td>受付内容を SharePoint に登録するツール（コネクタ）を接続</td><td>ツール</td></tr>
+    <tr><td>4</td><td>テストパネルで4観点を確認 → Teams に公開 → ログを見て改善</td><td>公開・運用</td></tr>
+  </table>
+
+  <h3>このレシピの応用形</h3>
+  <p>部品の差し替えだけで、さまざまな社内エージェントに化けます。</p>
+  <ul>
+    <li><strong>IT ヘルプデスク</strong>：ナレッジを IT マニュアルに、トピックを「障害受付」に</li>
+    <li><strong>経理アシスタント</strong>：ナレッジを経費規程に、ツールを申請システム連携に</li>
+    <li><strong>営業 FAQ</strong>：ナレッジを商品資料に、公開先を営業チームのチャネルに</li>
+    <li><strong>自律型・朝の集計係</strong>：トリガーを「毎朝8時」に変え、未処理案件をチャネルへ自動投稿</li>
+  </ul>
+
+  <div class="analogy"><b>本シリーズの読者へ：</b>ここで作ったものは、別冊「はじめての AI エージェント」で学んだ<b>3部品（目標・道具・くり返し）</b>そのものです。指示＝目標、ナレッジとツール＝道具、オーケストレーション＝くり返し。<b>考え方は Claude でも Copilot でも共通</b>──これが分かれば、どのプラットフォームでもエージェントを組めます。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- ===== PART IV ===== -->
+<section class="page-break"><div class="part-banner violet"><div class="pl">PART IV</div><h2>第 IV 部　運用と上達</h2></div></section>
+
+<!-- CH16 -->
+<article class="chapter" id="ch16">
+  <div class="chapter-head"><span class="kicker">Chapter 16</span><h2>セキュリティとガバナンス</h2></div>
+  <p>Copilot は社内データに広くアクセスできるからこそ、<strong>「権限」と「ルール」の整備</strong>が利用の前提になります。</p>
+
+  <h3>仕組み上の安心材料</h3>
+  <ul>
+    <li>Copilot が見られるのは、<strong>そのユーザー自身がアクセス権を持つ情報だけ</strong>です。Copilot を使ったからといって、見えなかったものが見えるようにはなりません。</li>
+    <li>法人向けでは、<strong>入力データは組織のテナント内に留まり、汎用 AI モデルの学習には使われない</strong>方針が示されています。</li>
+  </ul>
+
+  <h3>現場が守るべき3か条</h3>
+  <ol class="body">
+    <li><strong>権限の棚卸し</strong>：Copilot 導入は「アクセス権の総点検」の好機です。誰でも見られる場所に機密が置かれていないか確認を。</li>
+    <li><strong>出力の確認</strong>：AI の出した文章・数値は、<strong>社外に出す前に必ず人が確認</strong>。これは Copilot Studio で作ったエージェントの回答も同じです。</li>
+    <li><strong>エージェントの管理</strong>：Studio で作ったエージェントは「作って終わり」にせず、<strong>所有者・ナレッジ更新担当・公開範囲</strong>を決めて運用します。野良ボットの乱立は混乱のもとです。</li>
+  </ol>
+
+  <div class="caution"><b>会議・録音の注意（再掲）：</b>Teams の文字起こしや要約は便利ですが、<b>参加者への告知・同意と社内規程の確認</b>が前提です。社外との会議では特に慎重に運用してください。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH17 -->
+<article class="chapter page-break" id="ch17">
+  <div class="chapter-head"><span class="kicker">Chapter 17</span><h2>指示の上達法と社内定着のコツ</h2></div>
+  <h3>指示（プロンプト）の上達 ── 合言葉は「誰として・何を・どんな形で」</h3>
+  <ul>
+    <li><strong>役割</strong>：「あなたは営業企画の担当です」</li>
+    <li><strong>目的・対象</strong>：「部長への週次報告のために」</li>
+    <li><strong>形式・分量</strong>：「箇条書き5点、各1行で」</li>
+    <li><strong>参照</strong>：「このファイル／このスレッドをもとに」── Copilot では<strong>社内ファイルの参照指定</strong>が特に効きます。</li>
+    <li><strong>段階化</strong>：「まず構成案→OK後に本文」</li>
+  </ul>
+
+  <div class="promptbox">
+    <span class="who">万能テンプレート：</span><br>
+    あなたは〔役割〕です。〔目的〕のため、〔参照ファイル/スレッド〕をもとに、
+    〔やってほしいこと〕を〔形式・分量・トーン〕で作成してください。不明点は先に質問してください。
+  </div>
+
+  <h3>社内定着の3ステップ</h3>
+  <ol class="body">
+    <li><strong>勝ちパターンを1つ決める</strong>：まず「会議の議事録は Copilot」など、全員が毎週使う場面を1つだけ決めて徹底します。</li>
+    <li><strong>プロンプトを共有資産に</strong>：効いた指示文をチームの Wiki に貯めます。個人技を組織技に変える最短ルートです。</li>
+    <li><strong>エージェントで仕組み化</strong>：繰り返し発生する問い合わせ・定型業務は、第III部の手順で Copilot Studio のエージェントにして「人に聞かなくても済む」状態を作ります。</li>
+  </ol>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH18 -->
+<article class="chapter page-break" id="ch18">
+  <div class="chapter-head"><span class="kicker">Chapter 18</span><h2>まとめ ── 明日からのアクション早見表</h2></div>
+  <p>本書の全体を、行動レベルの早見表に凝縮します。</p>
+
+  <table>
+    <tr><th>やりたいこと</th><th>使う機能</th><th>参照章</th></tr>
+    <tr><td>朝のキャッチアップ・横断検索</td><td>Copilot Chat</td><td>第4章</td></tr>
+    <tr><td>メールの要約・返信下書き</td><td>Outlook の Copilot</td><td>第5章</td></tr>
+    <tr><td>文書の作成・編集・要約</td><td>Word の Copilot</td><td>第6章</td></tr>
+    <tr><td>データ分析・グラフ・数式</td><td>Excel の Copilot</td><td>第7章</td></tr>
+    <tr><td>資料の一括スライド化</td><td>PowerPoint の Copilot</td><td>第8章</td></tr>
+    <tr><td>議事録・ToDo 抽出・欠席フォロー</td><td>Teams の Copilot</td><td>第9章</td></tr>
+    <tr><td>社内 FAQ ボットを作る</td><td>Copilot Studio（指示＋ナレッジ）</td><td>第11〜12章</td></tr>
+    <tr><td>受付・申請フローを持たせる</td><td>Copilot Studio（トピック＋ツール）</td><td>第13章</td></tr>
+    <tr><td>毎朝の定時集計など当番仕事</td><td>Copilot Studio（イベントトリガー）</td><td>第13章</td></tr>
+    <tr><td>作ったボットを全社展開</td><td>公開（Teams チャネル）</td><td>第14章</td></tr>
+  </table>
+
+  <h3>上達の最短ルート（推奨順）</h3>
+  <ol class="body">
+    <li><strong>週1の定番をつくる</strong>：まず Teams 議事録か Outlook 要約を毎週の習慣に。</li>
+    <li><strong>参照指定を覚える</strong>：「このファイルをもとに」が使えると効果が倍増します。</li>
+    <li><strong>エージェントを1体作る</strong>：第III部のレシピで「総務アシスタント」を再現。<strong>作る側に回ると、使う側としても一段うまくなります。</strong></li>
+    <li><strong>ログで育てる</strong>：公開後の質問ログを月1で見直し、ナレッジを更新する係を決める。</li>
+  </ol>
+
+  <p>Copilot は「たまに使う便利機能」ではなく、<strong>毎日の仕事の進め方そのものを変える基盤</strong>です。まずは明日の朝、Copilot Chat に「今日の予定と準備すべきことをまとめて」と話しかけるところから始めてください。</p>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<footer style="text-align:center;margin-top:80px;padding-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;">
+  Copilot 完全活用マニュアル ── 日常業務から Copilot Studio のエージェント作成まで ・ v1.0<br>
+  <span style="font-family:'JetBrains Mono',monospace;">2026年6月時点の情報に基づく学習教材。製品の機能・画面・名称・ライセンス体系は頻繁に更新されます。導入・利用時は必ず Microsoft 公式（learn.microsoft.com 等）の最新情報をご確認ください。</span>
+</footer>
+
+</div>
+</body>
+</html>

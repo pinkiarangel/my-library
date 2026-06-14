@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>はじめての AI エージェント ── Claude で「自分専用の働き手」をつくる</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16202b;
+    --paper:#eef2f6;
+    --paper2:#ffffff;
+    --accent:#2563a8;      /* 青：信頼 */
+    --accent2:#0e8a6e;     /* 緑：実行 */
+    --amber:#d98a1f;       /* 橙：ヒント */
+    --line:#d3dce5;
+    --code-bg:#0f1923;
+    --code-ink:#e7eef5;
+    --muted:#5f6f7e;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(37,99,168,.06), transparent 42%),
+      radial-gradient(circle at 92% 100%, rgba(14,138,110,.06), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Zen Maru Gothic",sans-serif;
+    line-height:1.95;font-size:16px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px 120px;}
+
+  /* Cover */
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:60px 0;}
+  .cover .badge{
+    width:104px;height:104px;margin:0 auto 28px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-family:"Shippori Mincho",serif;font-weight:800;font-size:50px;
+    box-shadow:0 16px 40px -16px rgba(37,99,168,.6);
+  }
+  .cover h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(30px,5.4vw,52px);line-height:1.35;margin:0 0 14px;letter-spacing:.02em;}
+  .cover .sub{font-size:18px;color:var(--accent);font-weight:700;letter-spacing:.06em;}
+  .cover .lead{color:var(--muted);max-width:600px;margin:24px auto 0;font-size:15px;}
+  .cover .rule{width:60px;height:4px;background:var(--accent2);margin:30px auto;border-radius:4px;}
+  .cover .tag{display:inline-block;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;color:var(--accent2);border:1px solid var(--accent2);padding:6px 16px;border-radius:30px;}
+
+  /* TOC */
+  .toc{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:42px 46px;margin:40px 0;box-shadow:0 18px 50px -30px rgba(20,40,60,.5);}
+  .toc h2{font-family:"Shippori Mincho",serif;font-size:26px;margin:0 0 6px;display:flex;align-items:center;gap:12px;}
+  .toc h2::before{content:"目";color:#fff;background:var(--accent);width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:17px;}
+  .toc .part{margin-top:26px;font-family:"Shippori Mincho",serif;font-weight:700;color:var(--accent2);font-size:15px;letter-spacing:.06em;border-left:4px solid var(--accent2);padding-left:12px;}
+  .toc ol{list-style:none;margin:10px 0 0;padding:0;}
+  .toc li{display:block;}
+  .toc a{display:flex;align-items:baseline;gap:14px;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;transition:.18s;}
+  .toc a:hover{background:rgba(37,99,168,.08);color:var(--accent);transform:translateX(4px);}
+  .toc a .num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--amber);min-width:30px;font-weight:600;}
+  .toc a .ttl{flex:1;}
+  .toc a .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);min-width:20px;}
+
+  /* Part banner */
+  .part-banner{margin:0 0 10px;background:linear-gradient(100deg,var(--accent),#1e4f86);color:#fff;border-radius:16px;padding:26px 30px;}
+  .part-banner.green{background:linear-gradient(100deg,var(--accent2),#0a6d57);}
+  .part-banner .pl{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;opacity:.85;}
+  .part-banner h2{font-family:"Shippori Mincho",serif;font-size:25px;margin:6px 0 0;}
+
+  /* Chapters */
+  .chapter{padding-top:30px;margin-top:20px;}
+  .chapter-head{margin:0 0 24px;padding-bottom:16px;border-bottom:3px solid var(--ink);}
+  .chapter-head .kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.25em;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;}
+  .chapter-head h2{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(24px,3.8vw,34px);margin:0;line-height:1.4;}
+
+  h3{font-family:"Shippori Mincho",serif;font-size:21px;margin:32px 0 10px;color:var(--accent);}
+  h4{font-size:17px;margin:22px 0 6px;}
+  p{margin:12px 0;}
+  strong{color:var(--accent);font-weight:700;}
+  ul,ol.body{margin:12px 0;padding-left:24px;}
+  li{margin:7px 0;}
+
+  blockquote{margin:20px 0;padding:14px 22px;background:rgba(217,138,31,.1);border-left:5px solid var(--amber);border-radius:0 12px 12px 0;color:#7a5616;font-size:15px;}
+  .note{background:rgba(37,99,168,.07);border-left:5px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 22px;margin:20px 0;font-size:15px;color:#1f3a55;}
+  .analogy{background:rgba(14,138,110,.08);border:1px dashed var(--accent2);border-radius:14px;padding:16px 22px;margin:20px 0;font-size:15px;}
+  .analogy b{color:var(--accent2);}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px;background:var(--paper2);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px -22px rgba(20,40,60,.5);}
+  th{background:var(--ink);color:#fff;padding:11px 14px;text-align:left;}
+  td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tr:nth-child(even) td{background:rgba(0,0,0,.02);}
+
+  pre{background:var(--code-bg);color:var(--code-ink);padding:18px 20px;border-radius:12px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.7;margin:16px 0;border:1px solid #000;box-shadow:0 12px 30px -20px #000;}
+  code{font-family:"JetBrains Mono",monospace;background:rgba(37,99,168,.1);padding:2px 6px;border-radius:5px;font-size:.88em;color:var(--accent);}
+  pre code{background:none;padding:0;color:inherit;font-size:inherit;}
+  .tok-c{color:#7d8d99;} .tok-k{color:#e3a356;} .tok-s{color:#8fcf9b;} .tok-f{color:#6fb6e0;}
+
+  /* prompt box */
+  .promptbox{background:#102433;border:1px solid #1d3a4f;border-radius:14px;padding:18px 22px;margin:16px 0;color:#dce9f2;font-size:14.5px;line-height:1.8;position:relative;}
+  .promptbox::before{content:"COPY して貼り付け";position:absolute;top:-11px;left:18px;background:var(--amber);color:#fff;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;padding:3px 10px;border-radius:6px;}
+  .promptbox .who{color:#5fb0e8;font-weight:700;}
+
+  figure{margin:28px 0;text-align:center;}
+  figure svg{max-width:100%;height:auto;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 14px 40px -28px rgba(20,40,60,.6);}
+  figcaption{font-size:13px;color:var(--muted);margin-top:10px;font-family:"JetBrains Mono",monospace;letter-spacing:.05em;}
+
+  .step-chip{display:inline-block;background:var(--accent2);color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;padding:3px 12px;border-radius:20px;letter-spacing:.1em;margin-bottom:6px;}
+
+  .backtop{display:inline-block;margin-top:32px;font-size:12px;font-family:"JetBrains Mono",monospace;color:var(--accent);text-decoration:none;letter-spacing:.1em;border:1px solid var(--accent);padding:6px 14px;border-radius:20px;transition:.2s;}
+  .backtop:hover{background:var(--accent);color:#fff;}
+
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:none;}
+    .page-break{break-before:page;page-break-before:always;}
+    .toc a:hover{background:none;transform:none;}
+    .backtop{display:none;}
+    figure svg,table{box-shadow:none;}
+  }
+  @media screen{ .page-break{margin-top:70px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- COVER -->
+<header class="cover" id="top">
+  <div class="badge">AI</div>
+  <h1>はじめての AI エージェント</h1>
+  <div class="sub">Claude で「自分専用の働き手」をつくる</div>
+  <div class="rule"></div>
+  <p class="lead">
+    「AI エージェント」という言葉を今日はじめて聞いた方へ。<br>
+    プログラミングの知識はいりません。この一冊を最後まで読めば、Claude の画面上で
+    あなた専用の“働き手”を組み立て、実際に仕事を任せられるようになります。
+  </p>
+  <div><span class="tag">NO-CODE ・ FOR BEGINNERS ・ v1.0</span></div>
+</header>
+
+<!-- TOC -->
+<nav class="toc" id="toc">
+  <h2>次</h2>
+  <p style="color:var(--muted);font-size:14px;margin-top:0;">章名をクリックすると、その章へジャンプします。</p>
+
+  <div class="part">第 I 部　まず「AI エージェント」を理解する</div>
+  <ol>
+    <li><a href="#ch1"><span class="num">01</span><span class="ttl">AI エージェントとは何か ── 一言でいうと</span><span class="dots"></span></a></li>
+    <li><a href="#ch2"><span class="num">02</span><span class="ttl">チャットとの違い ── 「答える」から「やってくれる」へ</span><span class="dots"></span></a></li>
+    <li><a href="#ch3"><span class="num">03</span><span class="ttl">エージェントの3つの部品（目標・道具・くり返し）</span><span class="dots"></span></a></li>
+  </ol>
+
+  <div class="part">第 II 部　準備する</div>
+  <ol>
+    <li><a href="#ch4"><span class="num">04</span><span class="ttl">用意するもの ── アカウントと心構え</span><span class="dots"></span></a></li>
+    <li><a href="#ch5"><span class="num">05</span><span class="ttl">良い「指示書」の書き方の基本</span><span class="dots"></span></a></li>
+  </ol>
+
+  <div class="part">第 III 部　つくってみる（ハンズオン）</div>
+  <ol>
+    <li><a href="#ch6"><span class="num">06</span><span class="ttl">STEP 1：エージェントの“性格と役割”を決める（プロジェクト）</span><span class="dots"></span></a></li>
+    <li><a href="#ch7"><span class="num">07</span><span class="ttl">STEP 2：仕事のやり方を教える（スキル）</span><span class="dots"></span></a></li>
+    <li><a href="#ch8"><span class="num">08</span><span class="ttl">STEP 3：道具を持たせる（コネクタ／MCP）</span><span class="dots"></span></a></li>
+    <li><a href="#ch9"><span class="num">09</span><span class="ttl">STEP 4：仕事を任せて動かす</span><span class="dots"></span></a></li>
+    <li><a href="#ch10"><span class="num">10</span><span class="ttl">完成例：「朝イチ秘書」エージェントをつくる</span><span class="dots"></span></a></li>
+  </ol>
+
+  <div class="part">第 IV 部　育てる・広げる</div>
+  <ol>
+    <li><a href="#ch11"><span class="num">11</span><span class="ttl">うまく動かないときの対処法</span><span class="dots"></span></a></li>
+    <li><a href="#ch12"><span class="num">12</span><span class="ttl">安全に使うためのルール</span><span class="dots"></span></a></li>
+    <li><a href="#ch13"><span class="num">13</span><span class="ttl">次の一歩 ── もっと本格的なエージェントへ</span><span class="dots"></span></a></li>
+  </ol>
+</nav>
+
+<!-- PART I -->
+<section class="page-break"><div class="part-banner"><div class="pl">PART I</div><h2>第 I 部　まず「AI エージェント」を理解する</h2></div></section>
+
+<!-- CH1 -->
+<article class="chapter" id="ch1">
+  <div class="chapter-head"><span class="kicker">Chapter 01</span><h2>AI エージェントとは何か ── 一言でいうと</h2></div>
+  <p>結論から申し上げます。<strong>AI エージェントとは、「目標を伝えるだけで、自分で考え、必要な作業を最後までやり遂げてくれる AI」</strong>のことです。</p>
+
+  <div class="analogy">
+    <b>たとえるなら「優秀な新入社員」です。</b><br>
+    普通の AI チャットは、質問に「答える」だけの<b>“辞書”</b>に近い存在です。
+    一方 AI エージェントは、「来週の出張、手配しておいて」と頼めば、
+    予定を調べ、空き時間を見つけ、必要な作業を順番にこなしてくれる<b>“部下”</b>に近い存在です。
+  </div>
+
+  <p>ポイントは、あなたが手順を一つひとつ指示しなくても、エージェントが<strong>「次に何をすべきか」を自分で判断しながら進む</strong>点にあります。これが「ただのチャット」と決定的に違うところです。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="辞書と部下の違い">
+      <g font-family="sans-serif">
+        <rect x="40" y="40" width="220" height="100" rx="16" fill="#fff" stroke="#5f6f7e" stroke-width="2"/>
+        <text x="150" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#5f6f7e">ふつうの AI チャット</text>
+        <text x="150" y="100" text-anchor="middle" font-size="13" fill="#16202b">＝ 辞書</text>
+        <text x="150" y="122" text-anchor="middle" font-size="12" fill="#5f6f7e">聞けば「答える」</text>
+        <rect x="340" y="40" width="220" height="100" rx="16" fill="#0e8a6e"/>
+        <text x="450" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">AI エージェント</text>
+        <text x="450" y="100" text-anchor="middle" font-size="13" fill="#fff">＝ 部下</text>
+        <text x="450" y="122" text-anchor="middle" font-size="12" fill="#cfeee5">頼めば「やってくれる」</text>
+      </g>
+    </svg>
+    <figcaption>図1-1　「答える AI」から「やってくれる AI」へ</figcaption>
+  </figure>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH2 -->
+<article class="chapter page-break" id="ch2">
+  <div class="chapter-head"><span class="kicker">Chapter 02</span><h2>チャットとの違い ── 「答える」から「やってくれる」へ</h2></div>
+  <p>もう少し具体的に、両者の違いを見てみましょう。同じ「出張の件」でも、振る舞いがまったく変わります。</p>
+
+  <table>
+    <tr><th></th><th>ふつうのチャット</th><th>AI エージェント</th></tr>
+    <tr><td>あなたの依頼</td><td>「出張のメール文を書いて」</td><td>「来週の大阪出張、準備しておいて」</td></tr>
+    <tr><td>AI の動き</td><td>メール文を1つ出して終わり</td><td>予定を確認 → 空き時間を探す → 新幹線を調べる → 案をまとめる</td></tr>
+    <tr><td>手順の指示</td><td>あなたが毎回出す必要あり</td><td>AI が自分で判断して進める</td></tr>
+    <tr><td>たとえると</td><td>道具（電卓）</td><td>働き手（アシスタント）</td></tr>
+  </table>
+
+  <p>つまりエージェントの本質は、<strong>「複数の作業ステップを、自分で順番に実行できる」</strong>という点です。難しそうに聞こえますが、Claude にはこれを実現する仕組みがすでに用意されており、<strong>コードを一行も書かずに</strong>組み立てられます。本書ではその方法を順を追ってご説明します。</p>
+
+  <div class="note">本書のゴールは「完璧な自動化システム」ではありません。まずは<strong>“ちょっとした仕事を任せられる、自分専用の働き手”を一つ完成させること</strong>です。小さく作って動かす——これが上達の最短ルートです。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH3 -->
+<article class="chapter page-break" id="ch3">
+  <div class="chapter-head"><span class="kicker">Chapter 03</span><h2>エージェントの3つの部品（目標・道具・くり返し）</h2></div>
+  <p>どんなに高度な AI エージェントも、分解すれば<strong>たった3つの部品</strong>でできています。ここを押さえれば、あとは組み立てるだけです。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3つの部品">
+      <g font-family="sans-serif">
+        <circle cx="120" cy="80" r="56" fill="#2563a8"/>
+        <text x="120" y="74" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">① 目標</text>
+        <text x="120" y="96" text-anchor="middle" font-size="11" fill="#cfe0f2">何をしてほしいか</text>
+        <circle cx="300" cy="80" r="56" fill="#0e8a6e"/>
+        <text x="300" y="74" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">② 道具</text>
+        <text x="300" y="96" text-anchor="middle" font-size="11" fill="#cfeee5">使える手段</text>
+        <circle cx="480" cy="80" r="56" fill="#d98a1f"/>
+        <text x="480" y="74" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">③ くり返し</text>
+        <text x="480" y="96" text-anchor="middle" font-size="11" fill="#fbe6cc">終わるまで実行</text>
+        <text x="300" y="185" text-anchor="middle" font-family="serif" font-size="15" fill="#16202b" font-weight="bold">この3つが揃うと「エージェント」になる</text>
+      </g>
+    </svg>
+    <figcaption>図3-1　エージェントを構成する3つの部品</figcaption>
+  </figure>
+
+  <h3>① 目標 ── 「何をしてほしいか」</h3>
+  <p>ゴールを伝える部分です。「毎朝、今日の予定を3行でまとめて」のように、<strong>達成してほしい結果</strong>を言葉で渡します。これがエージェントの“仕事の依頼書”になります。</p>
+
+  <h3>② 道具 ── 「使える手段」</h3>
+  <p>目標を達成するために AI が使える“手段”です。たとえばカレンダーを見る、Web を検索する、メールを読む、といった能力。人間でいえば<strong>電話やパソコンといった仕事道具</strong>にあたります。道具がなければ、AI は「知っていること」しか答えられません。道具を持つと「調べて」「操作して」動けるようになります。</p>
+
+  <h3>③ くり返し ── 「終わるまで実行」</h3>
+  <p>エージェントの心臓部です。AI は「道具を使う → 結果を見る → 次に何をするか考える」を、<strong>目標が達成されるまで自動でくり返します</strong>。この“ぐるぐる回る仕組み”があるおかげで、一回の指示で複数の作業を片付けられるのです。</p>
+
+  <div class="analogy">
+    <b>料理にたとえると：</b>「カレーを作って」が<b>①目標</b>、包丁・鍋・コンロが<b>②道具</b>、
+    「切る→炒める→煮込む→味見する→まだ足りなければ煮込む」と完成まで進めるのが<b>③くり返し</b>です。
+  </div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- PART II -->
+<section class="page-break"><div class="part-banner green"><div class="pl">PART II</div><h2>第 II 部　準備する</h2></div></section>
+
+<!-- CH4 -->
+<article class="chapter" id="ch4">
+  <div class="chapter-head"><span class="kicker">Chapter 04</span><h2>用意するもの ── アカウントと心構え</h2></div>
+  <h3>必要なもの</h3>
+  <ul>
+    <li><strong>Claude のアカウント</strong>（claude.ai でメールアドレス登録するだけ）。</li>
+    <li><strong>ブラウザが動くパソコン</strong>（スマホでも基本操作は可能です）。</li>
+    <li>道具（カレンダー連携など）を使う場合は、<strong>有料プラン</strong>が必要なことがあります。まずは無料の範囲で十分に練習できます。</li>
+  </ul>
+  <div class="note">プランや使える機能は時期によって変わります。最新の対応状況は、Claude の公式ヘルプ（support.claude.com）でご確認ください。本書は「考え方」と「手順の型」を身につけることを重視しています。</div>
+
+  <h3>心構え：完璧を目指さない</h3>
+  <p>最初から完璧なエージェントを作ろうとすると、必ず行き詰まります。プロの開発者も「<strong>まず小さく作って、動かして、少しずつ直す</strong>」という進め方をしています。本書もその順番で進みます。1回でうまくいかなくて当たり前、と気楽に構えてください。</p>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH5 -->
+<article class="chapter page-break" id="ch5">
+  <div class="chapter-head"><span class="kicker">Chapter 05</span><h2>良い「指示書」の書き方の基本</h2></div>
+  <p>エージェントへの指示は、<strong>新しく入った部下に仕事を教えるつもり</strong>で書くのがコツです。部下は優秀ですが、あなたの会社の事情は知りません。だからこそ、丁寧に背景を伝えると、ぐっと良い結果が返ってきます。守るべきは次の4点です。</p>
+
+  <h3>① あいまいに書かない（具体的に）</h3>
+  <table>
+    <tr><th>△ 伝わりにくい</th><th>◎ 伝わりやすい</th></tr>
+    <tr><td>「予定をまとめて」</td><td>「今日の会議だけを、開始時刻が早い順に、3行で箇条書きにして」</td></tr>
+  </table>
+
+  <h3>② 役割を与える</h3>
+  <p>「あなたは私の<strong>秘書</strong>です」と最初に役割を決めると、AI の言葉づかいや視点が安定します。秘書なら秘書らしく、エンジニアならエンジニアらしく振る舞ってくれます。</p>
+
+  <h3>③ お手本を見せる</h3>
+  <p>「こういう形で出してほしい」という<strong>見本を1つ</strong>添えると、出力の形がそろいます。</p>
+
+  <h3>④ 出力の形を指定する</h3>
+  <p>「箇条書きで」「200字以内で」「表で」など、<strong>欲しい形</strong>を伝えます。これだけで結果が驚くほど整います。</p>
+
+  <div class="promptbox">
+    <span class="who">指示書の例：</span><br>
+    あなたは私の秘書です。これから渡す予定表を見て、<br>
+    今日の会議だけを開始時刻が早い順に、3行以内の箇条書きにまとめてください。<br>
+    各行は「時刻・件名・場所」の順に書いてください。
+  </div>
+
+  <blockquote>覚えておくと便利な合言葉は「<strong>誰として・何を・どんな形で</strong>」。この3つを書くだけで、指示書の質は大きく上がります。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- PART III -->
+<section class="page-break"><div class="part-banner"><div class="pl">PART III ・ HANDS-ON</div><h2>第 III 部　つくってみる（ハンズオン）</h2></div></section>
+
+<!-- CH6 -->
+<article class="chapter" id="ch6">
+  <div class="chapter-head"><span class="kicker">Chapter 06</span><h2>STEP 1：エージェントの“性格と役割”を決める（プロジェクト）</h2></div>
+  <span class="step-chip">STEP 1 / 4</span>
+  <p>いよいよ製作開始です。最初の部品「<strong>① 目標・役割</strong>」を、Claude の<strong>「プロジェクト」</strong>という機能で設定します。プロジェクトとは、エージェント専用の<strong>“作業部屋”</strong>のようなものです。この部屋に「あなたは何者で、何を担当するのか」を貼っておくと、毎回説明しなくても、その役割で動いてくれます。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="プロジェクトは作業部屋">
+      <rect x="40" y="25" width="520" height="120" rx="16" fill="#fff" stroke="#2563a8" stroke-width="2"/>
+      <text x="60" y="52" font-family="serif" font-size="15" fill="#2563a8" font-weight="bold">プロジェクト（エージェント専用の作業部屋）</text>
+      <g font-family="sans-serif" font-size="12" fill="#16202b">
+        <rect x="60" y="68" width="230" height="26" rx="6" fill="#e7eef7"/><text x="72" y="86">役割：あなたは私の秘書です</text>
+        <rect x="60" y="100" width="230" height="26" rx="6" fill="#e7eef7"/><text x="72" y="118">口調：丁寧で簡潔に</text>
+        <rect x="310" y="68" width="230" height="26" rx="6" fill="#e7f5f0"/><text x="322" y="86">資料：会社の予定表PDF</text>
+        <rect x="310" y="100" width="230" height="26" rx="6" fill="#e7f5f0"/><text x="322" y="118">資料：よく使う連絡先</text>
+      </g>
+    </svg>
+    <figcaption>図6-1　プロジェクトに役割と資料を置いておく</figcaption>
+  </figure>
+
+  <h3>操作手順</h3>
+  <ol class="body">
+    <li>Claude の画面で「<strong>プロジェクト</strong>」を新規作成します。</li>
+    <li>名前を「<strong>朝イチ秘書</strong>」など分かりやすいものにします。</li>
+    <li>「<strong>カスタム指示</strong>」（プロジェクトの説明欄）に、役割と口調を書きます。</li>
+    <li>必要なら、参考資料（予定表や連絡先のファイル）をアップロードします。</li>
+  </ol>
+
+  <div class="promptbox">
+    <span class="who">カスタム指示に貼る文：</span><br>
+    あなたは私専属の秘書です。常に丁寧で簡潔な言葉づかいをしてください。<br>
+    回答は結論から先に述べ、箇条書きを優先してください。<br>
+    不明な点があれば、勝手に決めず、私に短く質問してください。
+  </div>
+
+  <p>これで「① 目標・役割」の部品が完成です。この部屋の中で会話する限り、Claude はずっと“あなたの秘書”として振る舞います。</p>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH7 -->
+<article class="chapter page-break" id="ch7">
+  <div class="chapter-head"><span class="kicker">Chapter 07</span><h2>STEP 2：仕事のやり方を教える（スキル）</h2></div>
+  <span class="step-chip">STEP 2 / 4</span>
+  <p>次は、よくやる仕事の<strong>“手順書”</strong>を覚えさせます。Claude の「<strong>スキル</strong>」という機能を使うと、決まった作業のやり方をファイルにして持たせられます。一度教えれば、毎回説明しなくても同じ品質でこなしてくれる——いわば<strong>“業務マニュアル”</strong>です。</p>
+
+  <div class="analogy">
+    <b>イメージ：</b>新人に毎回「議事録はこう書いてね」と説明するのは大変ですよね。
+    そこで<b>マニュアルを1枚渡しておく</b>。すると新人は、議事録を頼まれるたびに自分でそれを読んで、同じ形式で仕上げてくれます。スキルはこの「マニュアル」にあたります。
+  </div>
+
+  <h3>スキルの正体は「やさしい手順書」</h3>
+  <p>スキルは、特別なプログラムではありません。<strong>「いつ使うか」と「どうやるか」を書いた、ただのテキスト</strong>です。難しく考えず、後輩へのメモを書くつもりで大丈夫です。</p>
+
+  <pre><code><span class="tok-c"># スキル名：議事録づくり</span>
+
+<span class="tok-k">いつ使うか：</span>「議事録にして」と頼まれたとき
+
+<span class="tok-k">やり方：</span>
+1. 会議の「日付・参加者」を最初に書く
+2. 決まったことを箇条書きにする
+3. 「誰が・何を・いつまでに」やる宿題を表にまとめる
+4. 最後に、次回までの確認事項を1〜2行で添える</code></pre>
+
+  <p>このような手順書を用意しておくと、エージェントは「議事録にして」と言うだけで、毎回この型どおりに仕上げてくれます。これで「目標を、決まったやり方で実行する」力が身につきました。</p>
+
+  <div class="note">最初は1つで十分です。あなたが「毎回同じ説明をしているな」と感じる作業こそ、スキルにする価値があります。慣れてきたら少しずつ増やしましょう。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH8 -->
+<article class="chapter page-break" id="ch8">
+  <div class="chapter-head"><span class="kicker">Chapter 08</span><h2>STEP 3：道具を持たせる（コネクタ／MCP）</h2></div>
+  <span class="step-chip">STEP 3 / 4</span>
+  <p>ここが、ただのチャットがエージェントへ進化する瞬間です。3つの部品のうち「<strong>② 道具</strong>」を持たせます。Claude を、あなたが普段使うサービス（カレンダー、メール、ファイル置き場など）に<strong>つなぐ</strong>のです。</p>
+
+  <p>この“つなぐ仕組み”を<strong>コネクタ</strong>と呼びます。そして、いろいろなサービスを同じやり方でつなげるための共通規格が <strong>MCP</strong>（エム・シー・ピー）です。名前は覚えなくて構いません。<strong>「Claude に道具を持たせるための差込口」</strong>とイメージしてください。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="道具をつなぐ">
+      <rect x="240" y="20" width="120" height="50" rx="14" fill="#16202b"/>
+      <text x="300" y="44" text-anchor="middle" font-family="serif" font-size="15" fill="#fff">Claude</text>
+      <text x="300" y="60" text-anchor="middle" font-family="monospace" font-size="9" fill="#8fcf9b">+ コネクタ</text>
+      <g font-family="sans-serif" font-size="11" fill="#16202b">
+        <rect x="30" y="135" width="120" height="44" rx="10" fill="#fff" stroke="#2563a8" stroke-width="1.5"/><text x="90" y="162" text-anchor="middle">📅 カレンダー</text>
+        <rect x="170" y="135" width="120" height="44" rx="10" fill="#fff" stroke="#2563a8" stroke-width="1.5"/><text x="230" y="162" text-anchor="middle">✉ メール</text>
+        <rect x="310" y="135" width="120" height="44" rx="10" fill="#fff" stroke="#0e8a6e" stroke-width="1.5"/><text x="370" y="162" text-anchor="middle">📁 ファイル</text>
+        <rect x="450" y="135" width="120" height="44" rx="10" fill="#fff" stroke="#0e8a6e" stroke-width="1.5"/><text x="510" y="162" text-anchor="middle">🔍 Web検索</text>
+      </g>
+      <g stroke="#d98a1f" stroke-width="2.5">
+        <line x1="290" y1="70" x2="90" y2="135"/>
+        <line x1="295" y1="70" x2="230" y2="135"/>
+        <line x1="305" y1="70" x2="370" y2="135"/>
+        <line x1="310" y1="70" x2="510" y2="135"/>
+      </g>
+      <text x="300" y="105" text-anchor="middle" font-family="monospace" font-size="10" fill="#5f6f7e">差込口（MCP）でつなぐ</text>
+    </svg>
+    <figcaption>図8-1　道具をつなぐと「調べる・操作する」ができるようになる</figcaption>
+  </figure>
+
+  <h3>操作手順</h3>
+  <ol class="body">
+    <li>Claude の設定から「<strong>コネクタ</strong>」または「ツール」を開きます。</li>
+    <li>使いたいサービス（例：カレンダー）を選んで「<strong>接続</strong>」を押します。</li>
+    <li>そのサービスのログイン画面が出るので、<strong>許可</strong>します。</li>
+    <li>接続できると、Claude がそのサービスを“道具”として使えるようになります。</li>
+  </ol>
+
+  <p>たとえばカレンダーをつなぐと、「今日の予定を教えて」と言うだけで、Claude が<strong>実際にあなたのカレンダーを見て</strong>答えてくれるようになります。記憶だけで答える状態から、現実のデータに触れる状態へ——これが道具を持たせる効果です。</p>
+
+  <blockquote>道具は欲張らず、まずは<strong>1つだけ</strong>つなぎましょう。たくさんつなぐほど便利ですが、最初は「カレンダーだけ」で十分に“エージェントらしさ”を体験できます。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH9 -->
+<article class="chapter page-break" id="ch9">
+  <div class="chapter-head"><span class="kicker">Chapter 09</span><h2>STEP 4：仕事を任せて動かす</h2></div>
+  <span class="step-chip">STEP 4 / 4</span>
+  <p>部品が3つ揃いました。①役割（プロジェクト）、②道具（コネクタ）、そして③くり返しは Claude が自動でやってくれます。あとは<strong>目標を伝えるだけ</strong>です。</p>
+
+  <p>STEP 1 で作った「朝イチ秘書」プロジェクトの中で、こう話しかけてみてください。</p>
+
+  <div class="promptbox">
+    <span class="who">あなた：</span><br>
+    今日のカレンダーを確認して、会議だけを時刻の早い順に3行でまとめて。<br>
+    そのあと、各会議の準備で私がやるべきことを1つずつ提案して。
+  </div>
+
+  <p>すると Claude は、頼まれた手順を<strong>自分で順番に</strong>こなします。これがエージェントの「くり返し」が働いている状態です。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="自動でくり返す">
+      <g font-family="sans-serif" font-size="11.5" fill="#16202b">
+        <rect x="15" y="45" width="120" height="40" rx="20" fill="#fff" stroke="#2563a8" stroke-width="1.5"/><text x="75" y="70" text-anchor="middle">①予定を見る</text>
+        <rect x="165" y="45" width="120" height="40" rx="20" fill="#fff" stroke="#2563a8" stroke-width="1.5"/><text x="225" y="70" text-anchor="middle">②会議を抽出</text>
+        <rect x="315" y="45" width="120" height="40" rx="20" fill="#fff" stroke="#0e8a6e" stroke-width="1.5"/><text x="375" y="70" text-anchor="middle">③準備を考える</text>
+        <rect x="465" y="45" width="120" height="40" rx="20" fill="#16202b"/><text x="525" y="70" text-anchor="middle" fill="#fff">④報告する</text>
+      </g>
+      <g stroke="#d98a1f" stroke-width="2" marker-end="url(#ar)">
+        <line x1="135" y1="65" x2="163" y2="65"/><line x1="285" y1="65" x2="313" y2="65"/><line x1="435" y1="65" x2="463" y2="65"/>
+      </g>
+      <text x="300" y="22" text-anchor="middle" font-family="monospace" font-size="10" fill="#5f6f7e">あなたの指示は1回。あとはClaudeが自動で順番に実行</text>
+      <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#d98a1f"/></marker></defs>
+    </svg>
+    <figcaption>図9-1　1回の依頼で、複数の作業を自動でこなす</figcaption>
+  </figure>
+
+  <p>おめでとうございます。これで<strong>あなた専用の AI エージェントが1つ完成</strong>しました。最初の作品としては、これで十分すぎるほどです。</p>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH10 -->
+<article class="chapter page-break" id="ch10">
+  <div class="chapter-head"><span class="kicker">Chapter 10</span><h2>完成例：「朝イチ秘書」エージェントをつくる</h2></div>
+  <p>ここまでの内容を、ひとつのレシピとしてまとめます。この通りに進めれば、毎朝あなたの一日を整えてくれる秘書が完成します。</p>
+
+  <table>
+    <tr><th>手順</th><th>やること</th><th>使う部品</th></tr>
+    <tr><td>STEP 1</td><td>「朝イチ秘書」プロジェクトを作り、役割と口調を書く</td><td>① 役割（プロジェクト）</td></tr>
+    <tr><td>STEP 2</td><td>「予定まとめ」の手順書（スキル）を用意する</td><td>やり方（スキル）</td></tr>
+    <tr><td>STEP 3</td><td>カレンダーをコネクタでつなぐ</td><td>② 道具（コネクタ）</td></tr>
+    <tr><td>STEP 4</td><td>「今日の予定をまとめて準備案を出して」と頼む</td><td>③ くり返し（自動）</td></tr>
+  </table>
+
+  <h3>仕上げの指示書（まるごとコピー可）</h3>
+  <div class="promptbox">
+    <span class="who">プロジェクトのカスタム指示に貼る：</span><br>
+    あなたは私専属の朝の秘書です。丁寧で簡潔に、結論から話してください。<br>
+    「朝の準備」と頼まれたら、次の手順で進めてください。<br>
+    1. 今日のカレンダーを確認する<br>
+    2. 会議だけを開始時刻の早い順に並べる<br>
+    3. 各会議について「私が事前にやるべき準備」を1つ提案する<br>
+    4. 全体を、時刻つきの箇条書きで報告する<br>
+    情報が足りないときは、勝手に判断せず、私に短く確認してください。
+  </div>
+
+  <p>あとは毎朝「<strong>朝の準備</strong>」と打つだけ。たった一言で、その日の段取りが整います。これがあなたの「自分専用の働き手」第1号です。</p>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- PART IV -->
+<section class="page-break"><div class="part-banner green"><div class="pl">PART IV</div><h2>第 IV 部　育てる・広げる</h2></div></section>
+
+<!-- CH11 -->
+<article class="chapter" id="ch11">
+  <div class="chapter-head"><span class="kicker">Chapter 11</span><h2>うまく動かないときの対処法</h2></div>
+  <p>思った通りに動かないのは、失敗ではなく<strong>“調整の途中”</strong>です。プロも必ず通る道です。よくある原因と対策を挙げます。</p>
+
+  <table>
+    <tr><th>こんなとき</th><th>たいていの原因</th><th>対策</th></tr>
+    <tr><td>見当違いの答えが返る</td><td>指示があいまい</td><td>「誰として・何を・どんな形で」を書き足す</td></tr>
+    <tr><td>道具を使ってくれない</td><td>接続が切れている</td><td>コネクタの接続状態を確認し、つなぎ直す</td></tr>
+    <tr><td>毎回出力の形が違う</td><td>お手本がない</td><td>「こういう形で」と見本を1つ見せる</td></tr>
+    <tr><td>途中で止まる</td><td>一度の依頼が大きすぎる</td><td>作業を2〜3個に分けて頼む</td></tr>
+  </table>
+
+  <blockquote>困ったときの裏ワザ：Claude に<strong>「なぜうまくいかなかったか、原因を説明して」</strong>と素直に聞いてみてください。AI 自身が、足りない情報や直すべき点を教えてくれることがよくあります。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH12 -->
+<article class="chapter page-break" id="ch12">
+  <div class="chapter-head"><span class="kicker">Chapter 12</span><h2>安全に使うためのルール</h2></div>
+  <p>便利な道具ほど、使い方には責任が伴います。ビジネスで使う前に、次の3点を必ず押さえてください。</p>
+
+  <h3>① 「取り返しのつく作業」から任せる</h3>
+  <p>最初は「まとめる」「下書きを作る」など、<strong>やり直しがきく作業</strong>から始めます。「メールを実際に送る」「予定を削除する」といった取り返しのつかない操作は、慣れて信頼できるまで<strong>人間が最終確認</strong>しましょう。</p>
+
+  <h3>② 機密情報の扱いに注意する</h3>
+  <p>会社の機密、個人情報、パスワードなどは、社内のルールに従って扱ってください。何を入力してよいか分からないときは、<strong>入力しない</strong>のが安全です。</p>
+
+  <h3>③ 最終責任は人間にある</h3>
+  <p>AI は強力な助手ですが、間違えることもあります。エージェントの出した結果は、<strong>送る前・実行する前に人が確認する</strong>。この一手間が、あなたと会社を守ります。</p>
+
+  <div class="note">合言葉は「<strong>小さく・確認しながら・少しずつ</strong>」。この姿勢を守れば、エージェントは頼れる戦力になります。</div>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<!-- CH13 -->
+<article class="chapter page-break" id="ch13">
+  <div class="chapter-head"><span class="kicker">Chapter 13</span><h2>次の一歩 ── もっと本格的なエージェントへ</h2></div>
+  <p>最初の一台が完成したら、あとは“レベルアップ”するだけです。あなたの今いる地点と、この先の道のりを地図にしました。</p>
+
+  <figure>
+    <svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="レベルの地図">
+      <g font-family="sans-serif" font-size="11.5" fill="#fff">
+        <rect x="20" y="55" width="130" height="44" rx="12" fill="#0e8a6e"/><text x="85" y="76" text-anchor="middle" font-weight="bold">Lv.1 今ここ</text><text x="85" y="92" text-anchor="middle" font-size="10">画面でエージェント作成</text>
+        <rect x="180" y="55" width="130" height="44" rx="12" fill="#2563a8"/><text x="245" y="76" text-anchor="middle" font-weight="bold">Lv.2 道具を増やす</text><text x="245" y="92" text-anchor="middle" font-size="10">複数サービス連携</text>
+        <rect x="340" y="55" width="130" height="44" rx="12" fill="#1e4f86"/><text x="405" y="76" text-anchor="middle" font-weight="bold">Lv.3 Claude Code</text><text x="405" y="92" text-anchor="middle" font-size="10">より自律的に</text>
+        <rect x="500" y="55" width="90" height="44" rx="12" fill="#16202b"/><text x="545" y="76" text-anchor="middle" font-weight="bold">Lv.4 API</text><text x="545" y="92" text-anchor="middle" font-size="10">自社へ組込</text>
+      </g>
+      <g stroke="#d98a1f" stroke-width="2" marker-end="url(#mp)">
+        <line x1="150" y1="77" x2="178" y2="77"/><line x1="310" y1="77" x2="338" y2="77"/><line x1="470" y1="77" x2="498" y2="77"/>
+      </g>
+      <defs><marker id="mp" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#d98a1f"/></marker></defs>
+    </svg>
+    <figcaption>図13-1　ここからのレベルアップ地図</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Lv.2　道具を増やす</strong>：メール・ファイル・Web 検索などを追加し、もっと複雑な仕事を任せる。</li>
+    <li><strong>Lv.3　Claude Code を使う</strong>：パソコンの中のファイルを読み書きさせるなど、より自律的に動くエージェントへ。専門用語が増えますが、本書の「3つの部品」の考え方はそのまま通用します。</li>
+    <li><strong>Lv.4　API で自社サービスに組み込む</strong>：プログラムから Claude を呼び出し、自社の製品やシステムにエージェントを埋め込む。エンジニアと一緒に取り組む段階です。</li>
+  </ul>
+
+  <h3>学びを深める公式リソース</h3>
+  <ul>
+    <li>使い方の基礎：Anthropic Academy（公式の無料学習コース）</li>
+    <li>困ったとき：support.claude.com（公式ヘルプ）</li>
+    <li>もっと作り込みたい：docs.claude.com（開発者向けドキュメント）</li>
+  </ul>
+
+  <blockquote>最後にもう一度。AI エージェントは、<strong>「① 目標を伝え、② 道具を持たせ、③ あとは任せる」</strong>——たったこれだけです。難しく考えず、今日作った一台を、明日の仕事で実際に使ってみてください。使うほどに、あなたの良き働き手へと育っていきます。<br><br>※ 機能名・対応プラン・操作画面は更新されることがあります。実際に使う際は公式の最新情報をご確認ください。</blockquote>
+  <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+</article>
+
+<footer style="text-align:center;margin-top:80px;padding-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;">
+  はじめての AI エージェント ── Claude で「自分専用の働き手」をつくる ・ v1.0<br>
+  <span style="font-family:'JetBrains Mono',monospace;">プログラミング不要・初心者向け学習教材</span>
+</footer>
+
+</div>
+</body>
+</html>

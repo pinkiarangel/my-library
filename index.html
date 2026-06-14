@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Learning Library ── 学習ライブラリ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a2230;
+    --paper:#eceff4;
+    --paper2:#ffffff;
+    --accent:#2f4a7c;
+    --muted:#697787;
+    --line:#d6dde6;
+    /* card themes */
+    --blue:#2563a8; --green:#0e8a6e; --amber:#d98a1f; --red:#c0461f; --purple:#6b4ea8;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;min-height:100vh;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(37,99,168,.07), transparent 45%),
+      radial-gradient(circle at 100% 100%, rgba(14,138,110,.07), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 100px;}
+
+  /* Header */
+  header.top{
+    padding:64px 0 30px;text-align:center;position:relative;
+  }
+  header.top .mark{
+    width:84px;height:84px;margin:0 auto 22px;border-radius:22px;
+    background:linear-gradient(135deg,var(--blue),var(--green));
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-family:"Shippori Mincho",serif;font-weight:800;font-size:40px;
+    box-shadow:0 18px 44px -18px rgba(37,99,168,.6);transform:rotate(-3deg);
+  }
+  header.top h1{
+    font-family:"Shippori Mincho",serif;font-weight:800;
+    font-size:clamp(30px,5vw,46px);margin:0 0 8px;letter-spacing:.04em;
+  }
+  header.top p{color:var(--muted);margin:0;font-size:15px;letter-spacing:.04em;}
+
+  /* Controls */
+  .controls{
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+    background:var(--paper2);border:1px solid var(--line);border-radius:16px;
+    padding:16px 20px;margin:26px 0 18px;box-shadow:0 12px 36px -26px rgba(20,40,60,.5);
+    position:sticky;top:14px;z-index:20;backdrop-filter:blur(6px);
+  }
+  .search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;}
+  .search input{flex:1;border:none;background:none;outline:none;font-size:15px;font-family:inherit;color:var(--ink);}
+  .search svg{flex:none;}
+  .count{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);white-space:nowrap;}
+
+  .tagbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px;}
+  .tagbar button{
+    font-family:inherit;font-size:13px;cursor:pointer;
+    border:1px solid var(--line);background:var(--paper2);color:var(--muted);
+    padding:6px 14px;border-radius:30px;transition:.18s;
+  }
+  .tagbar button:hover{border-color:var(--accent);color:var(--accent);}
+  .tagbar button.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;}
+  .card{
+    display:flex;flex-direction:column;text-decoration:none;color:inherit;
+    background:var(--paper2);border:1px solid var(--line);border-radius:18px;
+    overflow:hidden;transition:.22s;position:relative;
+    box-shadow:0 14px 40px -30px rgba(20,40,60,.6);
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(20,40,60,.55);border-color:var(--card);}
+  .card .band{height:8px;background:var(--card);}
+  .card .body{padding:24px 24px 20px;flex:1;display:flex;flex-direction:column;}
+  .card .level{
+    align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;
+    color:#fff;background:var(--card);padding:4px 12px;border-radius:20px;margin-bottom:14px;
+  }
+  .card h2{font-family:"Shippori Mincho",serif;font-size:21px;margin:0 0 8px;line-height:1.4;}
+  .card .sub{font-size:13.5px;color:var(--muted);line-height:1.7;flex:1;margin:0 0 16px;}
+  .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+  .card .tags span{font-size:11px;color:var(--muted);background:var(--paper);border:1px solid var(--line);padding:2px 9px;border-radius:12px;}
+  .card .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;}
+  .card .date{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);}
+  .card .open{font-size:13px;font-weight:700;color:var(--card);display:flex;align-items:center;gap:6px;}
+  .card:hover .open svg{transform:translateX(4px);}
+  .card .open svg{transition:.2s;}
+  .card .idx{position:absolute;top:18px;right:20px;font-family:"Shippori Mincho",serif;font-size:46px;font-weight:800;color:var(--card);opacity:.1;line-height:1;}
+
+  .empty{text-align:center;color:var(--muted);padding:60px 0;font-size:15px;grid-column:1/-1;}
+
+  /* Add-guide */
+  .guide{
+    margin-top:60px;background:var(--paper2);border:1px dashed var(--line);border-radius:18px;padding:28px 32px;
+  }
+  .guide h3{font-family:"Shippori Mincho",serif;font-size:18px;margin:0 0 12px;display:flex;align-items:center;gap:10px;}
+  .guide h3::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--green);color:#fff;font-weight:700;}
+  .guide ol{margin:0;padding-left:22px;color:var(--ink);font-size:14.5px;line-height:1.9;}
+  .guide code{font-family:"JetBrains Mono",monospace;background:rgba(37,99,168,.1);color:var(--accent);padding:2px 7px;border-radius:5px;font-size:.9em;}
+
+  footer{text-align:center;margin-top:50px;color:var(--muted);font-size:12px;font-family:"JetBrains Mono",monospace;}
+
+  @media (max-width:520px){
+    .controls{position:static;}
+    header.top{padding-top:44px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="mark">学</div>
+    <h1>My Learning Library</h1>
+    <p>自分のための学習ライブラリ。教材をいつでもここから開けます。</p>
+  </header>
+
+  <div class="controls">
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#697787" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="q" type="text" placeholder="タイトル・キーワードで検索…" autocomplete="off">
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="tagbar" id="tagbar"></div>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="guide">
+    <h3>新しい教材を追加するには</h3>
+    <ol>
+      <li>作った HTML ファイルを <code>texts</code> フォルダに入れる</li>
+      <li><code>library.js</code> を開き、<code>books</code> の中に項目ブロックを1つコピーして書き足す</li>
+      <li>保存して、このページを再読み込みする（以上！）</li>
+    </ol>
+  </section>
+
+  <footer>My Learning Library ・ ローカルで動作 ・ サーバー不要</footer>
+</div>
+
+<script src="library.js"></script>
+<script>
+  const COLORVARS = {blue:'--blue',green:'--green',amber:'--amber',red:'--red',purple:'--purple'};
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const qEl = document.getElementById('q');
+  const tagbar = document.getElementById('tagbar');
+
+  let activeTag = null;
+
+  // 全タグを集計
+  const allTags = [...new Set(books.flatMap(b => b.tags || []))];
+
+  function renderTags(){
+    tagbar.innerHTML = '';
+    const allBtn = document.createElement('button');
+    allBtn.textContent = 'すべて';
+    allBtn.className = activeTag === null ? 'active' : '';
+    allBtn.onclick = () => { activeTag = null; render(); };
+    tagbar.appendChild(allBtn);
+    allTags.forEach(t => {
+      const b = document.createElement('button');
+      b.textContent = t;
+      b.className = activeTag === t ? 'active' : '';
+      b.onclick = () => { activeTag = (activeTag === t ? null : t); render(); };
+      tagbar.appendChild(b);
+    });
+  }
+
+  function cardHTML(b, i){
+    const colorVar = COLORVARS[b.color] || '--blue';
+    const tags = (b.tags || []).map(t => `<span>${t}</span>`).join('');
+    return `
+      <a class="card" href="texts/${b.file}" target="_blank" rel="noopener"
+         style="--card:var(${colorVar});">
+        <div class="band"></div>
+        <div class="body">
+          <span class="idx">${String(i+1).padStart(2,'0')}</span>
+          <span class="level">${b.level || '教材'}</span>
+          <h2>${b.title}</h2>
+          <p class="sub">${b.subtitle || ''}</p>
+          <div class="tags">${tags}</div>
+          <div class="foot">
+            <span class="date">${b.date || ''}</span>
+            <span class="open">開く
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>`;
+  }
+
+  function render(){
+    const q = qEl.value.trim().toLowerCase();
+    const filtered = books.filter(b => {
+      const tagOk = !activeTag || (b.tags || []).includes(activeTag);
+      const hay = [b.title, b.subtitle, ...(b.tags||[]), b.level].join(' ').toLowerCase();
+      const qOk = !q || hay.includes(q);
+      return tagOk && qOk;
+    });
+    grid.innerHTML = filtered.length
+      ? filtered.map((b,i) => cardHTML(b, books.indexOf(b))).join('')
+      : `<div class="empty">該当する教材が見つかりませんでした。</div>`;
+    countEl.textContent = `${filtered.length} / ${books.length} 件`;
+    renderTags();
+  }
+
+  qEl.addEventListener('input', render);
+  render();
+</script>
+</body>
+</html>
