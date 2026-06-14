@@ -71,6 +71,15 @@ const books = [
   color: "amber",
   date: "2026-06"
   },
+  {
+  title: "経営指標 完全用語事典",
+  subtitle: "EPS・ROE からニッチ指標まで、引いて分かる辞書型テキスト",
+  file: "management_metrics_textbook.html",
+  level: "入門〜実践・リファレンス",
+  tags: ["経営指標", "財務分析", "ROE", "EPS", "PER", "決算書", "投資", "KPI"],
+  color: "red",
+  date: "2026-06"
+  },
   /* ↓↓↓ 新しい教材はこの下にコピーして追加 ↓↓↓
   {
     title: "ここにタイトル",

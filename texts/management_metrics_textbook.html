@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>経営指標 完全用語事典</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* 朱・深緑（vermilion）テーマ */
+    --ink:#1c1714;
+    --paper:#f4efe9;
+    --paper2:#ffffff;
+    --accent:#c0461f;     /* 主色：朱 */
+    --accent2:#1f5c4d;    /* 副色：深緑 */
+    --amber:#a8852c;      /* ヒント色：金 */
+    --line:#e2d8cd;
+    --code-bg:#1a1410;
+    --code-ink:#f0e9e2;
+    --muted:#6e6258;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(192,70,31,.06), transparent 42%),
+      radial-gradient(circle at 92% 100%, rgba(31,92,77,.06), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New",sans-serif;
+    line-height:1.95;font-size:16px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px 120px;}
+
+  /* Cover */
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:60px 0;}
+  .cover .badge{width:100px;height:100px;margin:0 auto 28px;border-radius:24px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Shippori Mincho",serif;font-weight:800;font-size:40px;box-shadow:0 16px 40px -16px rgba(192,70,31,.6);}
+  .cover h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(30px,5.4vw,52px);line-height:1.35;margin:0 0 14px;letter-spacing:.02em;}
+  .cover .sub{font-size:18px;color:var(--accent);font-weight:700;letter-spacing:.06em;}
+  .cover .lead{color:var(--muted);max-width:620px;margin:24px auto 0;font-size:15px;}
+  .cover .rule{width:60px;height:4px;background:var(--accent2);margin:30px auto;border-radius:4px;}
+  .cover .tag{display:inline-block;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;color:var(--accent2);border:1px solid var(--accent2);padding:6px 16px;border-radius:30px;}
+
+  /* TOC */
+  .toc{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:42px 46px;margin:40px 0;box-shadow:0 18px 50px -30px rgba(60,40,20,.5);}
+  .toc h2{font-family:"Shippori Mincho",serif;font-size:26px;margin:0 0 6px;display:flex;align-items:center;gap:12px;}
+  .toc h2::before{content:"目";color:#fff;background:var(--accent);width:34px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;}
+  .toc .part{margin-top:26px;font-family:"Shippori Mincho",serif;font-weight:700;color:var(--accent2);font-size:15px;letter-spacing:.06em;border-left:4px solid var(--accent2);padding-left:12px;}
+  .toc ol{list-style:none;margin:10px 0 0;padding:0;}
+  .toc li{display:block;}
+  .toc a{display:flex;align-items:baseline;gap:14px;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;transition:.18s;}
+  .toc a:hover{background:rgba(192,70,31,.08);color:var(--accent);transform:translateX(4px);}
+  .toc a .num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--amber);min-width:30px;font-weight:600;}
+  .toc a .ttl{flex:1;}
+  .toc a .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);min-width:20px;}
+
+  /* Part banner */
+  .part-banner{margin:0 0 10px;background:linear-gradient(100deg,var(--accent),#8f2f13);color:#fff;border-radius:16px;padding:26px 30px;}
+  .part-banner .pl{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;opacity:.85;}
+  .part-banner h2{font-family:"Shippori Mincho",serif;font-size:25px;margin:6px 0 0;}
+
+  /* Chapter */
+  .chapter{padding-top:30px;margin-top:20px;}
+  .chapter-head{margin:0 0 24px;padding-bottom:16px;border-bottom:3px solid var(--ink);}
+  .chapter-head .kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.25em;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;}
+  .chapter-head h2{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(24px,3.8vw,34px);margin:0;line-height:1.4;}
+
+  h3{font-family:"Shippori Mincho",serif;font-size:21px;margin:32px 0 10px;color:var(--accent);}
+  h4{font-size:17px;margin:22px 0 6px;}
+  p{margin:12px 0;}
+  strong{color:var(--accent);font-weight:700;}
+  ul,ol.body{margin:12px 0;padding-left:24px;}
+  li{margin:7px 0;}
+
+  blockquote{margin:20px 0;padding:14px 22px;background:rgba(168,133,44,.1);border-left:5px solid var(--amber);border-radius:0 12px 12px 0;color:#6e561a;font-size:15px;}
+  .note{background:rgba(192,70,31,.07);border-left:5px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 22px;margin:20px 0;font-size:15px;color:#6e2a16;}
+  .analogy{background:rgba(31,92,77,.08);border:1px dashed var(--accent2);border-radius:14px;padding:16px 22px;margin:20px 0;font-size:15px;}
+  .analogy b{color:var(--accent2);}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;background:var(--paper2);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px -22px rgba(60,40,20,.5);}
+  th{background:var(--ink);color:#fff;padding:11px 14px;text-align:left;}
+  td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tr:nth-child(even) td{background:rgba(0,0,0,.02);}
+  .formula{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--accent2);white-space:nowrap;}
+  td .en{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);display:block;letter-spacing:.03em;}
+
+  .formula-box{background:rgba(31,92,77,.07);border:1px solid var(--accent2);border-radius:12px;padding:14px 20px;margin:18px 0;font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--accent2);text-align:center;}
+
+  /* Figure */
+  figure{margin:28px 0;text-align:center;}
+  figure svg{max-width:100%;height:auto;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 14px 40px -28px rgba(60,40,20,.6);}
+  figcaption{font-size:13px;color:var(--muted);margin-top:10px;font-family:"JetBrains Mono",monospace;letter-spacing:.05em;}
+
+  .backtop{display:inline-block;margin-top:32px;font-size:12px;font-family:"JetBrains Mono",monospace;color:var(--accent);text-decoration:none;letter-spacing:.1em;border:1px solid var(--accent);padding:6px 14px;border-radius:20px;transition:.2s;}
+  .backtop:hover{background:var(--accent);color:#fff;}
+
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:none;}
+    .page-break{break-before:page;page-break-before:always;}
+    .toc a:hover{background:none;transform:none;}
+    .backtop{display:none;}
+    figure svg,table{box-shadow:none;}
+  }
+  @media screen{ .page-break{margin-top:70px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 表紙 ===== -->
+  <header class="cover" id="top">
+    <div class="badge">指標</div>
+    <h1>経営指標 完全用語事典</h1>
+    <div class="sub">EPS・ROE から ニッチ指標まで</div>
+    <div class="rule"></div>
+    <p class="lead">決算書・IR資料・株式投資・経営会議で飛び交う「経営指標」を、分野ごとに整理した辞書型テキストです。定義・計算式・読み方を一覧表でまとめているので、聞いたことのない用語が出てきても、ここを引けば意味と使い方がわかります。収益性・安全性・効率性・成長性・株式指標・キャッシュフロー・企業価値、そしてスタートアップ系やニッチな分析指標まで網羅しました。</p>
+    <div><span class="tag">REFERENCE ・ v1.0</span></div>
+  </header>
+
+  <!-- ===== 目次 ===== -->
+  <nav class="toc" id="toc">
+    <h2>次</h2>
+    <p style="color:var(--muted);font-size:14px;margin-top:0;">章名をクリックすると、その章へジャンプします。各章末の一覧表で個別の指標を引けます。</p>
+
+    <div class="part">第 I 部　経営指標を読む土台</div>
+    <ol>
+      <li><a href="#ch1"><span class="num">01</span><span class="ttl">経営指標とは何か ── 読み方の地図</span><span class="dots"></span></a></li>
+      <li><a href="#ch2"><span class="num">02</span><span class="ttl">財務三表と指標のつながり</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 II 部　収益性の指標</div>
+    <ol>
+      <li><a href="#ch3"><span class="num">03</span><span class="ttl">利益率 ── 売上の何割が残るか</span><span class="dots"></span></a></li>
+      <li><a href="#ch4"><span class="num">04</span><span class="ttl">資本効率 ── ROE・ROA・ROIC</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 III 部　効率性の指標</div>
+    <ol>
+      <li><a href="#ch5"><span class="num">05</span><span class="ttl">回転率と回転日数・CCC</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 IV 部　安全性の指標</div>
+    <ol>
+      <li><a href="#ch6"><span class="num">06</span><span class="ttl">短期の安全性 ── 流動比率ほか</span><span class="dots"></span></a></li>
+      <li><a href="#ch7"><span class="num">07</span><span class="ttl">長期の安全性と資本構成</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 V 部　成長性・生産性の指標</div>
+    <ol>
+      <li><a href="#ch8"><span class="num">08</span><span class="ttl">成長性 ── 増収率・CAGR</span><span class="dots"></span></a></li>
+      <li><a href="#ch9"><span class="num">09</span><span class="ttl">生産性 ── 付加価値・労働分配率</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 VI 部　株式・バリュエーション指標</div>
+    <ol>
+      <li><a href="#ch10"><span class="num">10</span><span class="ttl">1株当たり指標 ── EPS・BPS ほか</span><span class="dots"></span></a></li>
+      <li><a href="#ch11"><span class="num">11</span><span class="ttl">株価倍率 ── PER・PBR・EV/EBITDA</span><span class="dots"></span></a></li>
+      <li><a href="#ch12"><span class="num">12</span><span class="ttl">配当・株主還元の指標</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 VII 部　キャッシュフロー・企業価値・発展指標</div>
+    <ol>
+      <li><a href="#ch13"><span class="num">13</span><span class="ttl">キャッシュフロー指標とFCF</span><span class="dots"></span></a></li>
+      <li><a href="#ch14"><span class="num">14</span><span class="ttl">企業価値と資本コスト ── EV・WACC・EVA</span><span class="dots"></span></a></li>
+      <li><a href="#ch15"><span class="num">15</span><span class="ttl">ニッチ・発展指標とKPI</span><span class="dots"></span></a></li>
+    </ol>
+  </nav>
+
+  <!-- ============================================================ PART I -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART I</div><h2>第 I 部　経営指標を読む土台</h2></div>
+  </section>
+
+  <!-- ===== Chapter 1 ===== -->
+  <article class="chapter" id="ch1">
+    <div class="chapter-head"><span class="kicker">Chapter 01</span><h2>経営指標とは何か ── 読み方の地図</h2></div>
+    <p>経営指標とは、会社の状態を「数字ひとつ」で表すために、決算書の数値を割り算（比率）したり並べたりしたものです。体温計や血圧計と同じで、会社の健康状態をすばやく把握するための「ものさし」だと考えてください。</p>
+
+    <h3>指標は4つの問いに分かれる</h3>
+    <p>無数にある指標も、結局は次の4つの問いのどれかに答えています。最初にこの地図を頭に入れておくと、知らない指標が出てきても「これはどのグループの話か」がわかります。</p>
+    <ul>
+      <li><strong>収益性</strong>：ちゃんと儲かっているか（ROE・利益率など）</li>
+      <li><strong>安全性</strong>：つぶれにくいか・借金は大丈夫か（自己資本比率など）</li>
+      <li><strong>効率性</strong>：資産をムダなく回しているか（回転率など）</li>
+      <li><strong>成長性</strong>：去年より伸びているか（増収率・CAGRなど）</li>
+    </ul>
+    <p>これに加えて、株式投資のための<strong>株価系の指標</strong>（PER・PBRなど）と、現金の動きを見る<strong>キャッシュフロー指標</strong>があります。本書はこの順番で各分野を1章ずつ扱います。</p>
+
+    <div class="analogy"><b>たとえ：</b>健康診断にたとえると、収益性は「基礎体力」、安全性は「血圧・血糖（無理がないか）」、効率性は「代謝のよさ」、成長性は「成長曲線」。1つの数値だけ見て一喜一憂せず、複数を組み合わせて全体像を診るのが本来の使い方です。</p>
+
+    <h3>指標を読むときの3つの鉄則</h3>
+    <ol class="body">
+      <li><strong>単独で見ない</strong>：同業他社・過去の自社・業界平均と比べて初めて意味が出ます。</li>
+      <li><strong>業種を考える</strong>：適正水準は業種で大きく違います（小売と銀行では別物）。</li>
+      <li><strong>定義のブレに注意</strong>：同じ「営業利益率」でも分母・分子の取り方が資料で異なることがあります。</li>
+    </ol>
+
+    <figure>
+      <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="経営指標の4分類の地図">
+        <circle cx="300" cy="120" r="46" fill="var(--accent)"/>
+        <text x="300" y="116" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">経営指標</text>
+        <text x="300" y="135" text-anchor="middle" font-size="11" fill="#fff">の地図</text>
+        <g font-size="13" font-weight="bold">
+          <rect x="60" y="30" width="150" height="52" rx="12" fill="#fff" stroke="var(--accent2)" stroke-width="2"/>
+          <text x="135" y="52" text-anchor="middle" fill="var(--accent2)">収益性</text>
+          <text x="135" y="70" text-anchor="middle" font-size="10" font-weight="normal" fill="#6e6258">儲かっているか</text>
+          <rect x="390" y="30" width="150" height="52" rx="12" fill="#fff" stroke="var(--accent2)" stroke-width="2"/>
+          <text x="465" y="52" text-anchor="middle" fill="var(--accent2)">安全性</text>
+          <text x="465" y="70" text-anchor="middle" font-size="10" font-weight="normal" fill="#6e6258">つぶれにくいか</text>
+          <rect x="60" y="158" width="150" height="52" rx="12" fill="#fff" stroke="var(--accent2)" stroke-width="2"/>
+          <text x="135" y="180" text-anchor="middle" fill="var(--accent2)">効率性</text>
+          <text x="135" y="198" text-anchor="middle" font-size="10" font-weight="normal" fill="#6e6258">ムダなく回すか</text>
+          <rect x="390" y="158" width="150" height="52" rx="12" fill="#fff" stroke="var(--accent2)" stroke-width="2"/>
+          <text x="465" y="180" text-anchor="middle" fill="var(--accent2)">成長性</text>
+          <text x="465" y="198" text-anchor="middle" font-size="10" font-weight="normal" fill="#6e6258">伸びているか</text>
+        </g>
+        <g stroke="var(--amber)" stroke-width="2">
+          <line x1="210" y1="62" x2="258" y2="100"/>
+          <line x1="390" y1="62" x2="342" y2="100"/>
+          <line x1="210" y1="180" x2="258" y2="142"/>
+          <line x1="390" y1="180" x2="342" y2="142"/>
+        </g>
+      </svg>
+      <figcaption>図1-1　すべての指標は4つの問いのどれかに属する</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== Chapter 2 ===== -->
+  <article class="chapter page-break" id="ch2">
+    <div class="chapter-head"><span class="kicker">Chapter 02</span><h2>財務三表と指標のつながり</h2></div>
+    <p>ほとんどの経営指標は、決算書の「財務三表」から数字を取ってきて計算します。だから三表の役割を押さえておくと、指標の分母・分子が何を意味するかが直感的にわかります。</p>
+
+    <h3>財務三表のざっくり役割</h3>
+    <ul>
+      <li><strong>損益計算書（P/L）</strong>：1年でいくら売って、いくら儲けたか（フロー）。売上・各利益はここ。</li>
+      <li><strong>貸借対照表（B/S）</strong>：ある時点で何を持ち、どう調達したか（ストック）。資産・負債・純資産はここ。</li>
+      <li><strong>キャッシュフロー計算書（C/S）</strong>：1年で現金が実際にどう増減したか。</li>
+    </ul>
+
+    <div class="note">指標の多くは「P/Lの利益 ÷ B/Sの資産や資本」という形をしています。たとえばROAは<span class="formula">利益(P/L) ÷ 総資産(B/S)</span>。フロー÷ストックの組み合わせだと意識すると暗記が減ります。</div>
+
+    <h3>利益には5段階ある</h3>
+    <p>「利益率」を読むとき、どの利益かで意味がまったく変わります。P/Lの上から順に、次の5つの利益が並びます。</p>
+
+    <table>
+      <tr><th>利益の段階</th><th>意味</th><th>引き算のイメージ</th></tr>
+      <tr><td><strong>売上総利益</strong><span class="en">Gross Profit / 粗利</span></td><td>商品そのものの儲け</td><td>売上 − 売上原価</td></tr>
+      <tr><td><strong>営業利益</strong><span class="en">Operating Profit</span></td><td>本業の儲け</td><td>売上総利益 − 販管費</td></tr>
+      <tr><td><strong>経常利益</strong><span class="en">Ordinary Profit</span></td><td>本業＋財務など通常活動の儲け</td><td>営業利益 ± 営業外損益</td></tr>
+      <tr><td><strong>税引前当期純利益</strong><span class="en">Pretax Profit</span></td><td>臨時の損益も入れた税引前</td><td>経常利益 ± 特別損益</td></tr>
+      <tr><td><strong>当期純利益</strong><span class="en">Net Income</span></td><td>最終的に手元に残る儲け</td><td>税引前 − 法人税等</td></tr>
+    </table>
+
+    <figure>
+      <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="売上から各利益への階段">
+        <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--accent)">売上高から最終利益まで（上から削られていく）</text>
+        <g font-size="12">
+          <rect x="40" y="40" width="520" height="34" rx="8" fill="var(--accent)"/>
+          <text x="52" y="62" fill="#fff" font-weight="bold">売上高</text>
+          <rect x="90" y="84" width="470" height="30" rx="8" fill="var(--accent2)" opacity="0.92"/>
+          <text x="102" y="104" fill="#fff">売上総利益（粗利）＝ 売上 − 原価</text>
+          <rect x="140" y="124" width="420" height="30" rx="8" fill="var(--accent2)" opacity="0.78"/>
+          <text x="152" y="144" fill="#fff">営業利益 ＝ 粗利 − 販管費</text>
+          <rect x="190" y="164" width="370" height="30" rx="8" fill="var(--accent2)" opacity="0.64"/>
+          <text x="202" y="184" fill="#fff">経常利益 ＝ 営業利益 ± 営業外</text>
+          <rect x="240" y="204" width="320" height="30" rx="8" fill="var(--amber)"/>
+          <text x="252" y="224" fill="#fff" font-weight="bold">当期純利益（最終の手取り）</text>
+        </g>
+      </svg>
+      <figcaption>図2-1　利益は上から順に費用を引いて段階的に小さくなる</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ============================================================ PART II -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART II</div><h2>第 II 部　収益性の指標</h2></div>
+  </section>
+
+  <!-- ===== Chapter 3 ===== -->
+  <article class="chapter" id="ch3">
+    <div class="chapter-head"><span class="kicker">Chapter 03</span><h2>利益率 ── 売上の何割が残るか</h2></div>
+    <p>利益率（マージン）は「売上のうち何％が利益として残るか」を示します。分子にどの利益を置くかで種類が分かれます。数字が高いほど、価格競争力やコスト管理が優れていると読めます。</p>
+
+    <div class="formula-box">利益率（%）＝ 各段階の利益 ÷ 売上高 × 100</div>
+
+    <h3>利益率の一覧</h3>
+    <table>
+      <tr><th>指標</th><th>計算式</th><th>見方</th></tr>
+      <tr><td><strong>売上総利益率</strong><span class="en">Gross Margin / 粗利率</span></td><td class="formula">売上総利益 ÷ 売上高</td><td>商品力・価格競争力。高いほどブランド力や差別化が効いている。</td></tr>
+      <tr><td><strong>営業利益率</strong><span class="en">Operating Margin</span></td><td class="formula">営業利益 ÷ 売上高</td><td>本業の稼ぐ力。経営の巧拙が最も出る。最重要級。</td></tr>
+      <tr><td><strong>経常利益率</strong><span class="en">Ordinary Margin</span></td><td class="formula">経常利益 ÷ 売上高</td><td>財務活動込みの実力。借入が多いと営業利益率より下がる。</td></tr>
+      <tr><td><strong>当期純利益率</strong><span class="en">Net Margin</span></td><td class="formula">当期純利益 ÷ 売上高</td><td>最終的な手残り。特別損益や税で振れることがある。</td></tr>
+      <tr><td><strong>EBITDA</strong><span class="en">利払前・税引前・償却前利益</span></td><td class="formula">営業利益 ＋ 減価償却費（＋のれん償却）</td><td>設備投資や国の違いを除いた「現金を生む力」。国際比較やM&Aで多用。</td></tr>
+      <tr><td><strong>EBITDAマージン</strong><span class="en">EBITDA Margin</span></td><td class="formula">EBITDA ÷ 売上高</td><td>償却の影響を除いた収益性。設備産業の比較に向く。</td></tr>
+      <tr><td><strong>EBIT</strong><span class="en">利払前・税引前利益</span></td><td class="formula">税引前利益 ＋ 支払利息（≒営業利益）</td><td>資本構成の影響を除いた本業利益。ROICなどの分子に使う。</td></tr>
+      <tr><td><strong>限界利益率</strong><span class="en">Contribution Margin</span></td><td class="formula">（売上 − 変動費）÷ 売上高</td><td>1単位売るごとに残る儲けの割合。損益分岐点の計算に使う。</td></tr>
+    </table>
+
+    <div class="note"><strong>EBITDA（イービットディーエー）</strong>は頻出のニッチ用語。「減価償却という"会計上の費用"を足し戻すことで、現金を生む実力を見る」ための指標です。借入や設備投資の方針が異なる企業同士を比べるときに重宝します。</div>
+
+    <figure>
+      <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="売上を100とした利益率のイメージ">
+        <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--accent)">売上100に対して利益がどれだけ残るか</text>
+        <rect x="40" y="45" width="520" height="36" rx="8" fill="#e2d8cd"/>
+        <text x="50" y="68" font-size="12" fill="#6e6258">売上高 = 100</text>
+        <rect x="40" y="95" width="312" height="28" rx="6" fill="var(--accent2)" opacity="0.85"/>
+        <text x="50" y="114" font-size="11" fill="#fff">粗利 60%</text>
+        <rect x="40" y="129" width="78" height="26" rx="6" fill="var(--accent)"/>
+        <text x="50" y="147" font-size="11" fill="#fff">営業 15%</text>
+        <rect x="126" y="129" width="52" height="26" rx="6" fill="var(--amber)"/>
+        <text x="134" y="147" font-size="11" fill="#fff">純 10%</text>
+      </svg>
+      <figcaption>図3-1　利益率は売上を100としたときの「残り幅」</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== Chapter 4 ===== -->
+  <article class="chapter page-break" id="ch4">
+    <div class="chapter-head"><span class="kicker">Chapter 04</span><h2>資本効率 ── ROE・ROA・ROIC</h2></div>
+    <p>利益率は「売上に対して」の儲けでしたが、ここでは「投じたお金に対して」どれだけ儲けたかを見ます。投資家が最も重視するグループです。<strong>R＝Return（利益）、O＝On（に対する）、後ろが分母</strong>と覚えると、頭文字3文字系は全部読めます。</p>
+
+    <h3>資本効率指標の一覧</h3>
+    <table>
+      <tr><th>指標</th><th>計算式</th><th>見方</th></tr>
+      <tr><td><strong>ROE</strong><span class="en">自己資本利益率</span></td><td class="formula">当期純利益 ÷ 自己資本</td><td>株主が出したお金で何％稼いだか。日本では8%超が一つの目安。投資家最重視。</td></tr>
+      <tr><td><strong>ROA</strong><span class="en">総資産利益率</span></td><td class="formula">利益 ÷ 総資産</td><td>全資産でどれだけ稼いだか。借入も含めた効率。5%超が一つの目安。</td></tr>
+      <tr><td><strong>ROIC</strong><span class="en">投下資本利益率</span></td><td class="formula">税引後営業利益(NOPAT) ÷ 投下資本</td><td>事業に投じた資本の効率。WACCと比較し、上回れば価値創造。近年重視。</td></tr>
+      <tr><td><strong>ROS</strong><span class="en">売上高利益率</span></td><td class="formula">営業利益 ÷ 売上高</td><td>営業利益率とほぼ同義。ROEのデュポン分解の一要素。</td></tr>
+      <tr><td><strong>ROCE</strong><span class="en">使用資本利益率</span></td><td class="formula">EBIT ÷（総資産 − 流動負債）</td><td>欧州で好まれる。ROICに近い発想。</td></tr>
+      <tr><td><strong>ROI</strong><span class="en">投資利益率</span></td><td class="formula">利益 ÷ 投資額</td><td>個別の投資案件の効率。施策やプロジェクト評価で広く使う汎用語。</td></tr>
+      <tr><td><strong>NOPAT</strong><span class="en">税引後営業利益</span></td><td class="formula">営業利益 ×（1 − 実効税率）</td><td>ROICやEVAの分子。借入の影響を除いた純粋な事業利益。</td></tr>
+    </table>
+
+    <h3>デュポン分解：ROEを3つに分ける</h3>
+    <p>ROEは次のように3つの要素の掛け算に分解できます（<strong>デュポン分解</strong>）。ROEが高い／低い理由が「利益率なのか、回転なのか、借金（レバレッジ）なのか」を切り分けられます。</p>
+    <div class="formula-box">ROE ＝ 純利益率 × 総資産回転率 × 財務レバレッジ</div>
+    <blockquote>ROEは借入を増やす（財務レバレッジを上げる）だけでも上がります。だから「ROEが高い＝優良」と短絡せず、安全性指標とセットで見るのが鉄則です。</blockquote>
+
+    <figure>
+      <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ROEのデュポン分解">
+        <rect x="225" y="20" width="150" height="46" rx="12" fill="var(--accent)"/>
+        <text x="300" y="42" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">ROE</text>
+        <text x="300" y="58" text-anchor="middle" font-size="10" fill="#fff">自己資本利益率</text>
+        <g font-size="11" font-weight="bold">
+          <rect x="30" y="130" width="160" height="50" rx="10" fill="#fff" stroke="var(--accent2)" stroke-width="2"/>
+          <text x="110" y="152" text-anchor="middle" fill="var(--accent2)">純利益率</text>
+          <text x="110" y="170" text-anchor="middle" font-size="9" font-weight="normal" fill="#6e6258">稼ぐ力（収益性）</text>
+          <rect x="220" y="130" width="160" height="50" rx="10" fill="#fff" stroke="var(--accent2)" stroke-width="2"/>
+          <text x="300" y="152" text-anchor="middle" fill="var(--accent2)">総資産回転率</text>
+          <text x="300" y="170" text-anchor="middle" font-size="9" font-weight="normal" fill="#6e6258">回す力（効率性）</text>
+          <rect x="410" y="130" width="160" height="50" rx="10" fill="#fff" stroke="var(--accent2)" stroke-width="2"/>
+          <text x="490" y="152" text-anchor="middle" fill="var(--accent2)">財務レバレッジ</text>
+          <text x="490" y="170" text-anchor="middle" font-size="9" font-weight="normal" fill="#6e6258">テコ（資本構成）</text>
+        </g>
+        <g stroke="var(--amber)" stroke-width="2">
+          <line x1="270" y1="66" x2="110" y2="128"/>
+          <line x1="300" y1="66" x2="300" y2="128"/>
+          <line x1="330" y1="66" x2="490" y2="128"/>
+        </g>
+        <text x="205" y="105" font-size="16" fill="var(--amber)">×</text>
+        <text x="390" y="105" font-size="16" fill="var(--amber)">×</text>
+      </svg>
+      <figcaption>図4-1　ROEは「稼ぐ・回す・テコ」の3要素に分解できる</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ============================================================ PART III -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART III</div><h2>第 III 部　効率性の指標</h2></div>
+  </section>
+
+  <!-- ===== Chapter 5 ===== -->
+  <article class="chapter" id="ch5">
+    <div class="chapter-head"><span class="kicker">Chapter 05</span><h2>回転率と回転日数・CCC</h2></div>
+    <p>効率性（活動性）指標は「資産をどれだけ忙しく働かせているか」を見ます。<strong>回転率</strong>は「1年で何回転したか（多いほど良い）」、<strong>回転日数</strong>は「1回転に何日かかるか（少ないほど良い）」で、同じことを裏表で表します。</p>
+
+    <h3>回転系指標の一覧</h3>
+    <table>
+      <tr><th>指標</th><th>計算式</th><th>見方</th></tr>
+      <tr><td><strong>総資産回転率</strong><span class="en">Total Asset Turnover（回）</span></td><td class="formula">売上高 ÷ 総資産</td><td>全資産を売上に変える効率。1回未満なら資産が重い業態。</td></tr>
+      <tr><td><strong>棚卸資産回転率</strong><span class="en">Inventory Turnover（回）</span></td><td class="formula">売上原価 ÷ 棚卸資産</td><td>在庫がさばける速さ。低いと売れ残り・滞留在庫の疑い。</td></tr>
+      <tr><td><strong>棚卸資産回転日数</strong><span class="en">DIO（日）</span></td><td class="formula">棚卸資産 ÷ 売上原価 × 365</td><td>在庫が現金になるまでの日数。短いほど良い。</td></tr>
+      <tr><td><strong>売上債権回転率</strong><span class="en">Receivables Turnover（回）</span></td><td class="formula">売上高 ÷ 売上債権</td><td>売掛金・受取手形の回収の速さ。</td></tr>
+      <tr><td><strong>売上債権回転日数</strong><span class="en">DSO（日）</span></td><td class="formula">売上債権 ÷ 売上高 × 365</td><td>売ってから現金を回収するまでの日数。短いほど良い。</td></tr>
+      <tr><td><strong>仕入債務回転日数</strong><span class="en">DPO（日）</span></td><td class="formula">仕入債務 ÷ 売上原価 × 365</td><td>仕入れてから支払うまでの日数。長いほど資金が楽。</td></tr>
+      <tr><td><strong>有形固定資産回転率</strong><span class="en">Fixed Asset Turnover（回）</span></td><td class="formula">売上高 ÷ 有形固定資産</td><td>設備をどれだけ売上に活かしているか。</td></tr>
+      <tr><td><strong>CCC</strong><span class="en">キャッシュ・コンバージョン・サイクル（日）</span></td><td class="formula">DIO ＋ DSO − DPO</td><td>仕入代金を払ってから売上を回収するまでの正味日数。短い（ﾏｲﾅｽも）ほど資金効率が良い。</td></tr>
+    </table>
+
+    <div class="note"><strong>CCC（運転資金が寝ている日数）</strong>はニッチだが極めて重要。マイナスなら「先にお金が入り、後で払う」状態で、Amazonなど優良企業の特徴です。</div>
+
+    <figure>
+      <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CCCの計算イメージ">
+        <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--accent)">CCC = 在庫日数 + 回収日数 − 支払猶予日数</text>
+        <rect x="40" y="55" width="180" height="40" rx="8" fill="var(--accent2)"/>
+        <text x="130" y="79" text-anchor="middle" font-size="12" fill="#fff">DIO 在庫 60日</text>
+        <rect x="230" y="55" width="150" height="40" rx="8" fill="var(--accent)"/>
+        <text x="305" y="79" text-anchor="middle" font-size="12" fill="#fff">DSO 回収 40日</text>
+        <rect x="390" y="55" width="170" height="40" rx="8" fill="#e2d8cd"/>
+        <text x="475" y="79" text-anchor="middle" font-size="12" fill="#6e6258">− DPO 支払 30日</text>
+        <rect x="40" y="110" width="280" height="34" rx="8" fill="var(--amber)"/>
+        <text x="180" y="132" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">CCC = 70日（資金が寝ている期間）</text>
+      </svg>
+      <figcaption>図5-1　CCCは「お金が手元を離れている日数」</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ============================================================ PART IV -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART IV</div><h2>第 IV 部　安全性の指標</h2></div>
+  </section>
+
+  <!-- ===== Chapter 6 ===== -->
+  <article class="chapter" id="ch6">
+    <div class="chapter-head"><span class="kicker">Chapter 06</span><h2>短期の安全性 ── 流動比率ほか</h2></div>
+    <p>短期安全性は「1年以内に返すべきお金を、1年以内に現金化できる資産でちゃんと払えるか」を見ます。資金ショート（黒字倒産）を避けられるかのチェックです。</p>
+
+    <h3>短期安全性指標の一覧</h3>
+    <table>
+      <tr><th>指標</th><th>計算式</th><th>見方</th></tr>
+      <tr><td><strong>流動比率</strong><span class="en">Current Ratio</span></td><td class="formula">流動資産 ÷ 流動負債 × 100</td><td>200%以上が理想、最低100%超。短期の支払い能力の基本。</td></tr>
+      <tr><td><strong>当座比率</strong><span class="en">Quick Ratio / 酸性試験比率</span></td><td class="formula">当座資産 ÷ 流動負債 × 100</td><td>在庫を除いたシビアな支払能力。100%超が望ましい。</td></tr>
+      <tr><td><strong>現金比率</strong><span class="en">Cash Ratio</span></td><td class="formula">現金預金 ÷ 流動負債 × 100</td><td>最も厳しい支払能力。即金でどれだけ返せるか。</td></tr>
+      <tr><td><strong>正味運転資本</strong><span class="en">Working Capital / 運転資金</span></td><td class="formula">流動資産 − 流動負債</td><td>事業を回すために必要な手元資金の余裕。プラスが基本。</td></tr>
+      <tr><td><strong>手元流動性</strong><span class="en">Liquidity on Hand（月）</span></td><td class="formula">（現金預金＋短期有価証券）÷ 月商</td><td>無収入でも何か月持ちこたえられるか。大企業1〜1.5か月、中小1.5〜数か月が目安。</td></tr>
+    </table>
+
+    <div class="analogy"><b>たとえ：</b>流動比率は「財布＋すぐ崩せる貯金（流動資産）で、今月〜来年の請求（流動負債）を払えるか」。当座比率はそこから「売れ残るかもしれない在庫」を除いた、より厳しめのチェックです。</p>
+
+    <figure>
+      <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="流動比率の天秤イメージ">
+        <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--accent)">1年以内の資産 ＞ 1年以内の負債 なら安心</text>
+        <rect x="60" y="60" width="200" height="80" rx="12" fill="var(--accent2)"/>
+        <text x="160" y="95" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">流動資産</text>
+        <text x="160" y="116" text-anchor="middle" font-size="10" fill="#fff">現金・売掛金・在庫</text>
+        <text x="300" y="108" text-anchor="middle" font-size="22" font-weight="bold" fill="var(--amber)">≧</text>
+        <rect x="340" y="75" width="200" height="65" rx="12" fill="var(--accent)"/>
+        <text x="440" y="103" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">流動負債</text>
+        <text x="440" y="123" text-anchor="middle" font-size="10" fill="#fff">買掛金・短期借入</text>
+      </svg>
+      <figcaption>図6-1　流動比率は短期の「支払える力」の天秤</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== Chapter 7 ===== -->
+  <article class="chapter page-break" id="ch7">
+    <div class="chapter-head"><span class="kicker">Chapter 07</span><h2>長期の安全性と資本構成</h2></div>
+    <p>長期安全性は「会社の財務体質が、長い目で見て無理をしていないか」を見ます。借金への依存度（資本構成）と、設備などの長期投資を安定した資金でまかなえているかがポイントです。</p>
+
+    <h3>長期安全性・資本構成指標の一覧</h3>
+    <table>
+      <tr><th>指標</th><th>計算式</th><th>見方</th></tr>
+      <tr><td><strong>自己資本比率</strong><span class="en">Equity Ratio</span></td><td class="formula">自己資本 ÷ 総資産 × 100</td><td>返さなくてよいお金の割合。高いほど安定。40%超で優良、業種差大。</td></tr>
+      <tr><td><strong>D/Eレシオ</strong><span class="en">負債資本倍率 / Debt Equity Ratio</span></td><td class="formula">有利子負債 ÷ 自己資本</td><td>自己資本の何倍借りているか。1倍以下が一つの目安。</td></tr>
+      <tr><td><strong>ネットD/Eレシオ</strong><span class="en">Net Debt to Equity</span></td><td class="formula">（有利子負債 − 現預金）÷ 自己資本</td><td>手元現金を差し引いた実質的な借金依存度。</td></tr>
+      <tr><td><strong>ギアリング比率</strong><span class="en">Gearing Ratio</span></td><td class="formula">有利子負債 ÷ 自己資本 × 100</td><td>D/Eレシオの百分率表現。レバレッジの度合い。</td></tr>
+      <tr><td><strong>固定比率</strong><span class="en">Fixed Assets to Equity</span></td><td class="formula">固定資産 ÷ 自己資本 × 100</td><td>長期投資を自前資金でまかなえているか。100%以下が理想。</td></tr>
+      <tr><td><strong>固定長期適合率</strong><span class="en">Fixed Assets to Long-term Capital</span></td><td class="formula">固定資産 ÷（自己資本＋固定負債）× 100</td><td>固定資産を長期資金でまかなえているか。100%以下が必須水準。</td></tr>
+      <tr><td><strong>負債比率</strong><span class="en">Debt Ratio</span></td><td class="formula">負債 ÷ 自己資本 × 100</td><td>他人資本への依存度。低いほど安全。</td></tr>
+      <tr><td><strong>インタレスト・カバレッジ・レシオ</strong><span class="en">ICR（倍）</span></td><td class="formula">（営業利益＋受取利息配当）÷ 支払利息</td><td>利息を本業の利益の何倍払えるか。高いほど借入の安全度が高い。</td></tr>
+      <tr><td><strong>有利子負債/EBITDA倍率</strong><span class="en">Net Debt / EBITDA</span></td><td class="formula">（有利子負債−現預金）÷ EBITDA</td><td>稼ぐ力の何年分の借金か。低いほど返済余力が大きい。</td></tr>
+      <tr><td><strong>債務償還年数</strong><span class="en">Debt Repayment Years（年）</span></td><td class="formula">有利子負債 ÷ 営業キャッシュフロー</td><td>今の稼ぎで借金を返すのに何年かかるか。10年超は要注意。</td></tr>
+    </table>
+
+    <figure>
+      <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="自己資本比率のB/Sイメージ">
+        <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--accent)">総資産のうち「返さなくてよいお金」の割合</text>
+        <rect x="120" y="45" width="160" height="130" rx="10" fill="#fff" stroke="var(--accent2)" stroke-width="2"/>
+        <text x="200" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--accent2)">総資産</text>
+        <rect x="320" y="45" width="160" height="78" rx="10" fill="var(--accent)"/>
+        <text x="400" y="78" text-anchor="middle" font-size="12" fill="#fff">負債（他人資本）</text>
+        <text x="400" y="98" text-anchor="middle" font-size="10" fill="#fff">いつか返す</text>
+        <rect x="320" y="129" width="160" height="46" rx="10" fill="var(--amber)"/>
+        <text x="400" y="151" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">自己資本</text>
+        <text x="400" y="167" text-anchor="middle" font-size="10" fill="#fff">返さなくてよい</text>
+      </svg>
+      <figcaption>図7-1　自己資本比率が高いほど財務体質は安定する</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ============================================================ PART V -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART V</div><h2>第 V 部　成長性・生産性の指標</h2></div>
+  </section>
+
+  <!-- ===== Chapter 8 ===== -->
+  <article class="chapter" id="ch8">
+    <div class="chapter-head"><span class="kicker">Chapter 08</span><h2>成長性 ── 増収率・CAGR</h2></div>
+    <p>成長性指標は「去年・数年前と比べてどれだけ伸びたか」を見ます。1年だけの変化（前年比）と、複数年をならした年平均（CAGR）を区別するのがコツです。</p>
+
+    <h3>成長性指標の一覧</h3>
+    <table>
+      <tr><th>指標</th><th>計算式</th><th>見方</th></tr>
+      <tr><td><strong>売上高成長率（増収率）</strong><span class="en">Sales Growth Rate</span></td><td class="formula">（当期売上 − 前期売上）÷ 前期売上 × 100</td><td>トップラインの伸び。事業の勢いの最も基本的な指標。</td></tr>
+      <tr><td><strong>利益成長率（増益率）</strong><span class="en">Profit Growth Rate</span></td><td class="formula">（当期利益 − 前期利益）÷ 前期利益 × 100</td><td>増収率より高ければ利益率改善、低ければコスト増を疑う。</td></tr>
+      <tr><td><strong>CAGR</strong><span class="en">年平均成長率</span></td><td class="formula">(末年÷初年)^(1/年数) − 1</td><td>複数年の成長を「年平均何％」にならした値。中期計画やIRで多用。</td></tr>
+      <tr><td><strong>増収増益</strong><span class="en">—</span></td><td class="formula">売上↑ かつ 利益↑</td><td>最も理想的な状態を表す慣用語。逆は「減収減益」。</td></tr>
+      <tr><td><strong>研究開発費比率</strong><span class="en">R&D to Sales</span></td><td class="formula">研究開発費 ÷ 売上高 × 100</td><td>将来の成長への投資度合い。製薬・テックで重視。</td></tr>
+      <tr><td><strong>設備投資額（CAPEX）</strong><span class="en">Capital Expenditure</span></td><td class="formula">有形固定資産等への投資額</td><td>成長への先行投資。減価償却費を上回ると拡大局面。</td></tr>
+    </table>
+
+    <div class="note"><strong>CAGR（シーエージーアール／年平均成長率）</strong>は頻出ニッチ語。「3年で1.7倍」のような表現を「年平均◯％成長」に直すもの。単純平均ではなく複利（累乗）で計算する点に注意します。</div>
+
+    <figure>
+      <svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CAGRの成長曲線">
+        <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--accent)">毎年同じ率で伸びると仮定した平均成長率＝CAGR</text>
+        <line x1="60" y1="160" x2="560" y2="160" stroke="#6e6258" stroke-width="1.5"/>
+        <line x1="60" y1="160" x2="60" y2="40" stroke="#6e6258" stroke-width="1.5"/>
+        <polyline points="60,150 200,128 340,92 480,48" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <circle cx="60" cy="150" r="5" fill="var(--accent2)"/><text x="60" y="178" text-anchor="middle" font-size="10" fill="#6e6258">初年</text>
+        <circle cx="200" cy="128" r="5" fill="var(--accent2)"/><text x="200" y="178" text-anchor="middle" font-size="10" fill="#6e6258">2年目</text>
+        <circle cx="340" cy="92" r="5" fill="var(--accent2)"/><text x="340" y="178" text-anchor="middle" font-size="10" fill="#6e6258">3年目</text>
+        <circle cx="480" cy="48" r="6" fill="var(--amber)"/><text x="480" y="178" text-anchor="middle" font-size="10" fill="#6e6258">末年</text>
+        <text x="500" y="44" font-size="11" font-weight="bold" fill="var(--amber)">年平均◯%</text>
+      </svg>
+      <figcaption>図8-1　CAGRは複数年の伸びを「年平均」にならした傾き</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== Chapter 9 ===== -->
+  <article class="chapter page-break" id="ch9">
+    <div class="chapter-head"><span class="kicker">Chapter 09</span><h2>生産性 ── 付加価値・労働分配率</h2></div>
+    <p>生産性指標は「人や設備が、どれだけ価値を生み出したか」を見ます。中心になるのが<strong>付加価値</strong>（会社が新たに生み出した価値）という考え方です。</p>
+
+    <h3>生産性指標の一覧</h3>
+    <table>
+      <tr><th>指標</th><th>計算式</th><th>見方</th></tr>
+      <tr><td><strong>付加価値</strong><span class="en">Value Added</span></td><td class="formula">売上 − 外部購入価値（控除法）等</td><td>会社が新たに生み出した価値。生産性指標の土台。</td></tr>
+      <tr><td><strong>労働生産性</strong><span class="en">Labor Productivity</span></td><td class="formula">付加価値 ÷ 従業員数</td><td>1人がいくら価値を生んだか。生産性の代表指標。</td></tr>
+      <tr><td><strong>1人当たり売上高</strong><span class="en">Sales per Employee</span></td><td class="formula">売上高 ÷ 従業員数</td><td>規模効率の簡易版。業種比較に使う。</td></tr>
+      <tr><td><strong>1人当たり経常利益</strong><span class="en">Profit per Employee</span></td><td class="formula">経常利益 ÷ 従業員数</td><td>人員効率の収益面。</td></tr>
+      <tr><td><strong>労働分配率</strong><span class="en">Labor's Share</span></td><td class="formula">人件費 ÷ 付加価値 × 100</td><td>生んだ価値のうち人件費に回した割合。高すぎると利益圧迫、低すぎると待遇不足。</td></tr>
+      <tr><td><strong>資本生産性</strong><span class="en">Capital Productivity</span></td><td class="formula">付加価値 ÷ 有形固定資産</td><td>設備がどれだけ価値を生んだか。</td></tr>
+      <tr><td><strong>労働装備率</strong><span class="en">Capital Intensity</span></td><td class="formula">有形固定資産 ÷ 従業員数</td><td>1人当たりの設備額。機械化・装置産業度合い。</td></tr>
+      <tr><td><strong>付加価値率</strong><span class="en">Value Added Ratio</span></td><td class="formula">付加価値 ÷ 売上高 × 100</td><td>売上のうち自社が生んだ価値の割合。加工度の高さ。</td></tr>
+    </table>
+
+    <figure>
+      <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="付加価値の分配イメージ">
+        <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--accent)">生み出した付加価値を誰に分配するか</text>
+        <rect x="40" y="45" width="120" height="100" rx="12" fill="var(--accent2)"/>
+        <text x="100" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">付加価値</text>
+        <text x="100" y="110" text-anchor="middle" font-size="10" fill="#fff">生んだ価値</text>
+        <line x1="160" y1="95" x2="210" y2="95" stroke="var(--amber)" stroke-width="2.5" marker-end="url(#ar9)"/>
+        <defs><marker id="ar9" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--amber)"/></marker></defs>
+        <rect x="220" y="45" width="160" height="44" rx="10" fill="var(--accent)"/>
+        <text x="300" y="72" text-anchor="middle" font-size="12" fill="#fff">人件費（労働分配率）</text>
+        <rect x="220" y="100" width="160" height="44" rx="10" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <text x="300" y="127" text-anchor="middle" font-size="12" fill="var(--accent)">利益・税・利息など</text>
+        <rect x="420" y="70" width="140" height="50" rx="10" fill="#e2d8cd"/>
+        <text x="490" y="92" text-anchor="middle" font-size="11" fill="#6e6258">人数で割れば</text>
+        <text x="490" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#6e6258">労働生産性</text>
+      </svg>
+      <figcaption>図9-1　付加価値を人で割れば生産性、人件費の割合が労働分配率</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ============================================================ PART VI -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART VI</div><h2>第 VI 部　株式・バリュエーション指標</h2></div>
+  </section>
+
+  <!-- ===== Chapter 10 ===== -->
+  <article class="chapter" id="ch10">
+    <div class="chapter-head"><span class="kicker">Chapter 10</span><h2>1株当たり指標 ── EPS・BPS ほか</h2></div>
+    <p>会社全体の数字を「発行済み株式数」で割ると、株式1枚あたりの価値になります。株価と比べやすくするための変換で、語尾の<strong>「PS」＝Per Share（1株当たり）</strong>と覚えれば全部読めます。</p>
+
+    <h3>1株当たり指標の一覧</h3>
+    <table>
+      <tr><th>指標</th><th>計算式</th><th>見方</th></tr>
+      <tr><td><strong>EPS</strong><span class="en">1株当たり当期純利益</span></td><td class="formula">当期純利益 ÷ 発行済株式数</td><td>1株がいくら稼いだか。PERの分母。増益や自社株買いで上がる。最重要級。</td></tr>
+      <tr><td><strong>BPS</strong><span class="en">1株当たり純資産</span></td><td class="formula">純資産 ÷ 発行済株式数</td><td>1株の解散価値。PBRの分母。下値の目安。</td></tr>
+      <tr><td><strong>DPS</strong><span class="en">1株当たり配当金</span></td><td class="formula">配当総額 ÷ 発行済株式数</td><td>1株がもらえる配当。配当利回りの分子。</td></tr>
+      <tr><td><strong>CFPS</strong><span class="en">1株当たりキャッシュフロー</span></td><td class="formula">営業CF ÷ 発行済株式数</td><td>会計利益より現金実態に近い1株価値。</td></tr>
+      <tr><td><strong>SPS</strong><span class="en">1株当たり売上高</span></td><td class="formula">売上高 ÷ 発行済株式数</td><td>PSRの分母。赤字企業の評価に使う。</td></tr>
+      <tr><td><strong>潜在株式調整後EPS</strong><span class="en">Diluted EPS / 希薄化後EPS</span></td><td class="formula">純利益 ÷（株式数＋新株予約権等）</td><td>転換社債やストックオプションが全部株になった場合のEPS。保守的に見る。</td></tr>
+    </table>
+
+    <div class="note"><strong>希薄化（ダイリューション）</strong>：新株発行・ストックオプション行使などで株数が増え、1株の価値が薄まること。Diluted EPSはこの影響を織り込んだEPSです。</div>
+
+    <figure>
+      <svg viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="会社全体を株数で割って1株当たりにする">
+        <rect x="40" y="55" width="180" height="60" rx="12" fill="var(--accent)"/>
+        <text x="130" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">会社全体</text>
+        <text x="130" y="101" text-anchor="middle" font-size="10" fill="#fff">純利益・純資産・配当</text>
+        <text x="250" y="92" text-anchor="middle" font-size="13" fill="var(--amber)">÷ 株数</text>
+        <line x1="225" y1="85" x2="320" y2="85" stroke="var(--amber)" stroke-width="2.5" marker-end="url(#ar10)"/>
+        <defs><marker id="ar10" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--amber)"/></marker></defs>
+        <rect x="330" y="55" width="230" height="60" rx="12" fill="var(--accent2)"/>
+        <text x="445" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">1株当たり（EPS/BPS/DPS）</text>
+        <text x="445" y="101" text-anchor="middle" font-size="10" fill="#fff">株価と比べられる形に</text>
+      </svg>
+      <figcaption>図10-1　全体を株数で割ると株価と比較できる「1株当たり」になる</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== Chapter 11 ===== -->
+  <article class="chapter page-break" id="ch11">
+    <div class="chapter-head"><span class="kicker">Chapter 11</span><h2>株価倍率 ── PER・PBR・EV/EBITDA</h2></div>
+    <p>株価倍率（バリュエーション指標）は「株価が割安か割高か」を判断するためのものです。株価や企業価値を、利益や純資産などの「実力」で割って、何倍になっているかを見ます。</p>
+
+    <h3>株価倍率の一覧</h3>
+    <table>
+      <tr><th>指標</th><th>計算式</th><th>見方</th></tr>
+      <tr><td><strong>PER</strong><span class="en">株価収益率（倍）</span></td><td class="formula">株価 ÷ EPS（または 時価総額÷純利益）</td><td>利益の何年分まで買われているか。高いほど割高/期待大。最重要級。</td></tr>
+      <tr><td><strong>PBR</strong><span class="en">株価純資産倍率（倍）</span></td><td class="formula">株価 ÷ BPS（または 時価総額÷純資産）</td><td>解散価値の何倍か。1倍割れは割安/低収益のサイン。</td></tr>
+      <tr><td><strong>PSR</strong><span class="en">株価売上高倍率（倍）</span></td><td class="formula">時価総額 ÷ 売上高</td><td>赤字でも使える。高成長株・新興企業の評価に。</td></tr>
+      <tr><td><strong>PCFR</strong><span class="en">株価キャッシュフロー倍率（倍）</span></td><td class="formula">株価 ÷ CFPS</td><td>償却の差を除いてPERを補う。国際比較向き。</td></tr>
+      <tr><td><strong>PEGレシオ</strong><span class="en">PER成長率倍率（倍）</span></td><td class="formula">PER ÷ 利益成長率(%)</td><td>成長を加味した割安度。1倍以下で割安とされる。</td></tr>
+      <tr><td><strong>EV/EBITDA倍率</strong><span class="en">EBITDA倍率（倍）</span></td><td class="formula">EV ÷ EBITDA</td><td>買収価格の妥当性。借金・現金・償却の差を除いた国際比較の定番。8倍前後が一つの目安。</td></tr>
+      <tr><td><strong>EV/Sales倍率</strong><span class="en">EV売上倍率（倍）</span></td><td class="formula">EV ÷ 売上高</td><td>赤字企業や買収評価で使う。</td></tr>
+      <tr><td><strong>益回り</strong><span class="en">Earnings Yield</span></td><td class="formula">EPS ÷ 株価（PERの逆数）</td><td>利回り換算した収益力。国債利回りと比較する。</td></tr>
+    </table>
+
+    <div class="note"><strong>EV/EBITDA倍率</strong>はM&Aで最重要のニッチ指標。EV（企業価値）は「時価総額＋有利子負債−現預金」で、"会社を丸ごと買うのに実質いくらかかるか"。それをEBITDA（年間の現金創出力）で割り、「何年で元が取れるか」を見ます。EVの詳細は第14章。</div>
+
+    <figure>
+      <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PERとPBRの考え方">
+        <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--accent)">株価を「実力」で割ると割高・割安が見える</text>
+        <rect x="70" y="55" width="180" height="90" rx="12" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <text x="160" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--accent)">PER</text>
+        <text x="160" y="105" text-anchor="middle" font-size="11" fill="#6e6258">株価 ÷ 利益(EPS)</text>
+        <text x="160" y="126" text-anchor="middle" font-size="10" fill="#6e6258">利益の何年分か</text>
+        <rect x="350" y="55" width="180" height="90" rx="12" fill="#fff" stroke="var(--accent2)" stroke-width="2"/>
+        <text x="440" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--accent2)">PBR</text>
+        <text x="440" y="105" text-anchor="middle" font-size="11" fill="#6e6258">株価 ÷ 純資産(BPS)</text>
+        <text x="440" y="126" text-anchor="middle" font-size="10" fill="#6e6258">解散価値の何倍か</text>
+      </svg>
+      <figcaption>図11-1　PERは利益基準、PBRは純資産基準の割安・割高ものさし</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== Chapter 12 ===== -->
+  <article class="chapter page-break" id="ch12">
+    <div class="chapter-head"><span class="kicker">Chapter 12</span><h2>配当・株主還元の指標</h2></div>
+    <p>会社が稼いだ利益を株主にどう還元するかを示す指標です。配当（現金を配る）と自社株買い（株を買い戻す）の2つが還元の柱で、それぞれを測る指標があります。</p>
+
+    <h3>配当・株主還元指標の一覧</h3>
+    <table>
+      <tr><th>指標</th><th>計算式</th><th>見方</th></tr>
+      <tr><td><strong>配当利回り</strong><span class="en">Dividend Yield</span></td><td class="formula">1株配当(DPS) ÷ 株価 × 100</td><td>投資額に対し年何％の配当がもらえるか。インカム投資の中心。</td></tr>
+      <tr><td><strong>配当性向</strong><span class="en">Payout Ratio</span></td><td class="formula">配当総額 ÷ 当期純利益 × 100</td><td>稼ぎのうち何％を配当に回したか。高すぎると無理、低いと内部留保重視。</td></tr>
+      <tr><td><strong>総還元性向</strong><span class="en">Total Payout Ratio</span></td><td class="formula">（配当＋自社株買い）÷ 純利益 × 100</td><td>自社株買いも含めた株主還元の総度合い。</td></tr>
+      <tr><td><strong>DOE</strong><span class="en">株主資本配当率</span></td><td class="formula">配当総額 ÷ 自己資本 × 100</td><td>利益のブレに左右されにくい安定配当の指標。近年採用が増加。</td></tr>
+      <tr><td><strong>配当性向（DPS÷EPS）</strong><span class="en">Payout Ratio（1株ベース）</span></td><td class="formula">DPS ÷ EPS × 100</td><td>1株ベースで見た配当性向。上と同義。</td></tr>
+      <tr><td><strong>内部留保率</strong><span class="en">Retention Ratio</span></td><td class="formula">100 − 配当性向（%）</td><td>利益のうち社内に残す割合。再投資余力。</td></tr>
+      <tr><td><strong>累進配当</strong><span class="en">Progressive Dividend</span></td><td class="formula">— （減配せず維持か増配）</td><td>配当を下げない方針を示す慣用語。株主還元姿勢の表明。</td></tr>
+    </table>
+
+    <div class="analogy"><b>たとえ：</b>配当利回りは「預けたお金（株価）に対する利息（配当）の率」、配当性向は「お小遣い（利益）のうち実家に仕送り（配当）した割合」。利回りが高くても配当性向が100%超なら、無理な配当で持続性に疑問符が付きます。</p>
+
+    <figure>
+      <svg viewBox="0 0 600 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="利益の配当と内部留保への配分">
+        <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--accent)">純利益を「配る」か「残す」か</text>
+        <rect x="220" y="45" width="160" height="40" rx="10" fill="var(--accent)"/>
+        <text x="300" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">当期純利益</text>
+        <line x1="270" y1="85" x2="160" y2="118" stroke="var(--amber)" stroke-width="2.5" marker-end="url(#ar12)"/>
+        <line x1="330" y1="85" x2="440" y2="118" stroke="var(--amber)" stroke-width="2.5" marker-end="url(#ar12)"/>
+        <defs><marker id="ar12" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--amber)"/></marker></defs>
+        <rect x="60" y="120" width="200" height="38" rx="10" fill="var(--accent2)"/>
+        <text x="160" y="144" text-anchor="middle" font-size="12" fill="#fff">配当（配当性向）</text>
+        <rect x="340" y="120" width="200" height="38" rx="10" fill="#fff" stroke="var(--accent2)" stroke-width="2"/>
+        <text x="440" y="144" text-anchor="middle" font-size="12" fill="var(--accent2)">内部留保（再投資）</text>
+      </svg>
+      <figcaption>図12-1　利益を株主に配る割合が配当性向、残す割合が内部留保率</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ============================================================ PART VII -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART VII</div><h2>第 VII 部　キャッシュフロー・企業価値・発展指標</h2></div>
+  </section>
+
+  <!-- ===== Chapter 13 ===== -->
+  <article class="chapter" id="ch13">
+    <div class="chapter-head"><span class="kicker">Chapter 13</span><h2>キャッシュフロー指標とFCF</h2></div>
+    <p>利益は会計上の計算なので、実際の現金とはズレます（黒字でも現金が尽きれば倒産）。キャッシュフロー（CF）指標は「現金が本当に増えているか」を見る、ごまかしの効きにくい指標群です。</p>
+
+    <h3>キャッシュフロー指標の一覧</h3>
+    <table>
+      <tr><th>指標</th><th>計算式・意味</th><th>見方</th></tr>
+      <tr><td><strong>営業キャッシュフロー</strong><span class="en">営業CF / Operating CF</span></td><td class="formula">本業で稼いだ現金</td><td>プラスが大前提。継続的なマイナスは危険信号。</td></tr>
+      <tr><td><strong>投資キャッシュフロー</strong><span class="en">投資CF / Investing CF</span></td><td class="formula">設備・投資による現金増減</td><td>成長企業は通常マイナス（投資している）。</td></tr>
+      <tr><td><strong>財務キャッシュフロー</strong><span class="en">財務CF / Financing CF</span></td><td class="formula">借入・返済・配当による現金増減</td><td>返済・配当が進むとマイナス。</td></tr>
+      <tr><td><strong>フリーキャッシュフロー</strong><span class="en">FCF / Free Cash Flow</span></td><td class="formula">営業CF ＋ 投資CF（または 営業CF − 設備投資）</td><td>自由に使える現金。企業価値評価(DCF)の源泉。最重要級。</td></tr>
+      <tr><td><strong>営業CFマージン</strong><span class="en">Operating CF Margin</span></td><td class="formula">営業CF ÷ 売上高 × 100</td><td>売上を現金に変える力。</td></tr>
+      <tr><td><strong>CFマージン / FCFマージン</strong><span class="en">FCF Margin</span></td><td class="formula">FCF ÷ 売上高 × 100</td><td>売上のうち自由に使える現金の割合。</td></tr>
+      <tr><td><strong>アクルーアル</strong><span class="en">Accruals / 会計発生高</span></td><td class="formula">当期純利益 − 営業CF</td><td>利益と現金の差。大きいと利益の質に疑問（要注意）。</td></tr>
+      <tr><td><strong>キャッシュ・コンバージョン・レシオ</strong><span class="en">CCR</span></td><td class="formula">営業CF ÷ 営業利益</td><td>利益がどれだけ現金化されているか。1前後が健全。</td></tr>
+    </table>
+
+    <div class="note">CFの3区分の符号の組み合わせ（営業＋／投資−／財務−）で会社のステージが読めます。これは「優良企業の黄金パターン」：本業で稼ぎ、投資し、借金返済と還元をしている状態です。</div>
+
+    <figure>
+      <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="営業CFと投資CFからFCFを出す">
+        <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--accent)">本業の現金 − 必要な投資 ＝ 自由に使える現金</text>
+        <rect x="40" y="60" width="170" height="60" rx="12" fill="var(--accent2)"/>
+        <text x="125" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">営業CF</text>
+        <text x="125" y="105" text-anchor="middle" font-size="10" fill="#fff">本業で稼いだ現金</text>
+        <text x="235" y="96" text-anchor="middle" font-size="18" fill="var(--amber)">−</text>
+        <rect x="255" y="60" width="150" height="60" rx="12" fill="#e2d8cd"/>
+        <text x="330" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="#6e6258">設備投資</text>
+        <text x="330" y="105" text-anchor="middle" font-size="10" fill="#6e6258">維持・成長の出費</text>
+        <text x="425" y="96" text-anchor="middle" font-size="18" fill="var(--amber)">=</text>
+        <rect x="445" y="60" width="115" height="60" rx="12" fill="var(--accent)"/>
+        <text x="502" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">FCF</text>
+        <text x="502" y="105" text-anchor="middle" font-size="9" fill="#fff">自由な現金</text>
+      </svg>
+      <figcaption>図13-1　FCFは「本業の現金から投資を引いた、自由に使えるお金」</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== Chapter 14 ===== -->
+  <article class="chapter page-break" id="ch14">
+    <div class="chapter-head"><span class="kicker">Chapter 14</span><h2>企業価値と資本コスト ── EV・WACC・EVA</h2></div>
+    <p>「会社そのものの値段」と「お金を調達するコスト」に関する、やや高度な指標群です。M&Aや、近年の「資本コストを意識した経営」で必須の用語が並びます。</p>
+
+    <h3>企業価値・資本コスト指標の一覧</h3>
+    <table>
+      <tr><th>指標</th><th>計算式・意味</th><th>見方</th></tr>
+      <tr><td><strong>時価総額</strong><span class="en">Market Cap</span></td><td class="formula">株価 × 発行済株式数</td><td>株式市場が付けた会社の値段。規模の代表指標。</td></tr>
+      <tr><td><strong>EV（企業価値）</strong><span class="en">Enterprise Value</span></td><td class="formula">時価総額 ＋ 有利子負債 − 現預金</td><td>会社を丸ごと買う実質コスト。EV/EBITDA等の分子。</td></tr>
+      <tr><td><strong>WACC</strong><span class="en">加重平均資本コスト</span></td><td class="formula">負債コストと株主資本コストの加重平均</td><td>資金調達の平均コスト。ROIC・期待リターンの最低ライン。</td></tr>
+      <tr><td><strong>株主資本コスト</strong><span class="en">Cost of Equity（CAPM）</span></td><td class="formula">無リスク利子率 ＋ β × リスクプレミアム</td><td>株主が期待する最低リターン。CAPMで推計。</td></tr>
+      <tr><td><strong>EVA（経済的付加価値）</strong><span class="en">Economic Value Added</span></td><td class="formula">NOPAT −（投下資本 × WACC）</td><td>資本コストを上回って稼いだ「真の利益」。プラスで価値創造。</td></tr>
+      <tr><td><strong>エクイティスプレッド</strong><span class="en">Equity Spread</span></td><td class="formula">ROE − 株主資本コスト</td><td>株主期待を上回ったか。プラスが価値創造の条件。</td></tr>
+      <tr><td><strong>ROIC−WACCスプレッド</strong><span class="en">ROIC Spread</span></td><td class="formula">ROIC − WACC</td><td>投下資本がコストを上回って稼いだか。EVAと同じ発想。</td></tr>
+      <tr><td><strong>MVA（市場付加価値）</strong><span class="en">Market Value Added</span></td><td class="formula">時価総額 − 投下した株主資本</td><td>市場が認めた価値創造の累計。EVAの将来分の現在価値。</td></tr>
+      <tr><td><strong>DCF法</strong><span class="en">割引キャッシュフロー法</span></td><td class="formula">将来FCFをWACCで現在価値に割引</td><td>企業価値評価の王道手法。理論株価の算定に使う。</td></tr>
+      <tr><td><strong>のれん</strong><span class="en">Goodwill</span></td><td class="formula">買収価額 − 純資産の時価</td><td>買収プレミアム。減損リスクに注意。</td></tr>
+    </table>
+
+    <div class="note"><strong>EVA・ROIC−WACCスプレッド</strong>は近年の経営の核心。「借りた・集めたお金にはコスト（WACC）がある。それを上回って初めて価値を生んだといえる」という考え方で、東証のPBR改善要請以降、日本企業でも急速に重視されています。</div>
+
+    <figure>
+      <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ROICがWACCを上回ると価値創造">
+        <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--accent)">稼ぐ力(ROIC) が 資本コスト(WACC) を超えたら価値創造</text>
+        <rect x="80" y="55" width="160" height="95" rx="12" fill="var(--accent2)"/>
+        <text x="160" y="95" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">ROIC</text>
+        <text x="160" y="116" text-anchor="middle" font-size="10" fill="#fff">投下資本で稼ぐ力</text>
+        <text x="300" y="108" text-anchor="middle" font-size="22" font-weight="bold" fill="var(--amber)">＞</text>
+        <rect x="360" y="70" width="160" height="65" rx="12" fill="var(--accent)"/>
+        <text x="440" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">WACC</text>
+        <text x="440" y="118" text-anchor="middle" font-size="10" fill="#fff">調達コスト</text>
+        <text x="300" y="168" text-anchor="middle" font-size="11" fill="var(--accent)">差＝EVA／エクイティスプレッド（プラスなら企業価値が増える）</text>
+      </svg>
+      <figcaption>図14-1　ROICがWACCを上回った差分が「真の儲け」EVA</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== Chapter 15 ===== -->
+  <article class="chapter page-break" id="ch15">
+    <div class="chapter-head"><span class="kicker">Chapter 15</span><h2>ニッチ・発展指標とKPI</h2></div>
+    <p>最後に、損益分岐点まわり、倒産予測、目標管理（KPI系）、そしてSaaS・スタートアップで使われる新しい指標を集めました。決算書には載らないものも多いですが、IR資料やニュースで頻出します。</p>
+
+    <h3>損益分岐点・コスト分析</h3>
+    <table>
+      <tr><th>指標</th><th>計算式</th><th>見方</th></tr>
+      <tr><td><strong>損益分岐点（BEP）</strong><span class="en">Break-even Point</span></td><td class="formula">固定費 ÷ 限界利益率</td><td>赤字にならない最低売上高。これを超えて初めて黒字。</td></tr>
+      <tr><td><strong>損益分岐点比率</strong><span class="en">BEP Ratio</span></td><td class="formula">損益分岐点売上 ÷ 実際売上 × 100</td><td>低いほど不況に強い。80%以下が優良目安。</td></tr>
+      <tr><td><strong>安全余裕率</strong><span class="en">Margin of Safety</span></td><td class="formula">(実際売上 − BEP) ÷ 実際売上 × 100</td><td>売上が何％落ちても黒字を保てるか。</td></tr>
+      <tr><td><strong>固定費・変動費</strong><span class="en">Fixed / Variable Cost</span></td><td class="formula">売上に連動しない/する費用</td><td>CVP分析（原価・数量・利益）の基礎概念。</td></tr>
+      <tr><td><strong>営業レバレッジ</strong><span class="en">Operating Leverage</span></td><td class="formula">限界利益 ÷ 営業利益</td><td>固定費比率が高いほど大。売上増減が利益を増幅する度合い。</td></tr>
+    </table>
+
+    <h3>倒産予測・信用</h3>
+    <table>
+      <tr><th>指標</th><th>意味</th><th>見方</th></tr>
+      <tr><td><strong>アルトマンのZスコア</strong><span class="en">Altman Z-Score</span></td><td>複数の財務比率を合成した倒産予測モデル</td><td>1.8未満で危険、3.0超で安全圏の目安。</td></tr>
+      <tr><td><strong>自己資本比率（再掲）</strong><span class="en">Equity Ratio</span></td><td>信用評価の最重要項目の一つ</td><td>低いと倒産確率が上がる。第7章参照。</td></tr>
+      <tr><td><strong>債務超過</strong><span class="en">Insolvency / Negative Net Worth</span></td><td>純資産がマイナスの状態</td><td>資産より負債が多い。上場廃止・倒産リスク大。</td></tr>
+    </table>
+
+    <h3>経営目標・KPIの枠組み</h3>
+    <table>
+      <tr><th>用語</th><th>意味</th><th>見方</th></tr>
+      <tr><td><strong>KGI</strong><span class="en">重要目標達成指標</span></td><td>最終的なゴール（売上・利益など）</td><td>「何を達成すれば成功か」のゴール定義。</td></tr>
+      <tr><td><strong>KPI</strong><span class="en">重要業績評価指標</span></td><td>ゴールに至る中間プロセスの指標</td><td>KGIを分解した日々追う数値。</td></tr>
+      <tr><td><strong>KSF / CSF</strong><span class="en">重要成功要因</span></td><td>成功に不可欠な要因</td><td>KGI達成のカギとなる打ち手。</td></tr>
+      <tr><td><strong>OKR</strong><span class="en">目標と主要な結果</span></td><td>野心的目標(O)＋測定可能な成果(KR)</td><td>Google等で普及。高頻度で見直す目標管理。</td></tr>
+      <tr><td><strong>バランスト・スコアカード</strong><span class="en">BSC</span></td><td>財務・顧客・業務・学習の4視点で管理</td><td>財務だけに偏らない総合的な業績管理。</td></tr>
+    </table>
+
+    <h3>SaaS・スタートアップ系（ユニットエコノミクス）</h3>
+    <table>
+      <tr><th>指標</th><th>計算式・意味</th><th>見方</th></tr>
+      <tr><td><strong>MRR / ARR</strong><span class="en">月次/年次経常収益</span></td><td class="formula">継続課金の月額/年額合計</td><td>サブスク事業の規模と成長の基本指標。</td></tr>
+      <tr><td><strong>LTV</strong><span class="en">顧客生涯価値</span></td><td class="formula">平均購入額 × 粗利率 × 継続期間</td><td>1顧客が生涯にもたらす利益。</td></tr>
+      <tr><td><strong>CAC</strong><span class="en">顧客獲得コスト</span></td><td class="formula">獲得費用 ÷ 獲得顧客数</td><td>1顧客を獲得するコスト。</td></tr>
+      <tr><td><strong>LTV/CAC比率</strong><span class="en">Unit Economics</span></td><td class="formula">LTV ÷ CAC</td><td>3倍以上が健全の目安。事業の儲かる構造の核。</td></tr>
+      <tr><td><strong>チャーンレート</strong><span class="en">Churn Rate / 解約率</span></td><td class="formula">解約顧客数 ÷ 期初顧客数 × 100</td><td>低いほど良い。サブスクの生命線。</td></tr>
+      <tr><td><strong>バーンレート</strong><span class="en">Burn Rate</span></td><td class="formula">月あたりの現金消費額</td><td>赤字スタートアップの現金の減り方。</td></tr>
+      <tr><td><strong>ランウェイ</strong><span class="en">Runway（か月）</span></td><td class="formula">手元現金 ÷ 月次バーンレート</td><td>資金が尽きるまでの月数。資金調達の判断材料。</td></tr>
+      <tr><td><strong>ARPU</strong><span class="en">1ユーザー当たり平均収益</span></td><td class="formula">売上 ÷ ユーザー数</td><td>課金単価の効率。通信・アプリで多用。</td></tr>
+    </table>
+
+    <div class="note">これらは決算書の標準科目ではありませんが、成長企業の評価では財務指標と同等以上に重視されます。<strong>LTV/CAC ≧ 3、チャーン低位、ランウェイに余裕</strong>が、健全なスタートアップの合言葉です。</div>
+
+    <figure>
+      <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="損益分岐点のグラフ">
+        <text x="300" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--accent)">売上と費用が交わる点が損益分岐点</text>
+        <line x1="60" y1="150" x2="560" y2="150" stroke="#6e6258" stroke-width="1.5"/>
+        <line x1="60" y1="150" x2="60" y2="35" stroke="#6e6258" stroke-width="1.5"/>
+        <line x1="60" y1="150" x2="540" y2="45" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="545" y="45" font-size="11" fill="var(--accent)">売上</text>
+        <line x1="60" y1="100" x2="540" y2="70" stroke="var(--accent2)" stroke-width="2.5"/>
+        <text x="545" y="70" font-size="11" fill="var(--accent2)">総費用</text>
+        <line x1="60" y1="100" x2="60" y2="100" stroke="#6e6258"/>
+        <text x="64" y="98" font-size="9" fill="#6e6258">固定費</text>
+        <circle cx="300" cy="97" r="7" fill="var(--amber)"/>
+        <text x="300" y="128" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--amber)">損益分岐点</text>
+      </svg>
+      <figcaption>図15-1　売上線と費用線の交点が損益分岐点（BEP）</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <footer style="text-align:center;margin-top:80px;padding-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;">
+    経営指標 完全用語事典 ・ v1.0<br>
+    <span style="font-family:'JetBrains Mono',monospace;">指標の適正水準・計算式の細部は業種・出典により異なります。実務では各社のIR資料や会計基準の最新定義をご確認ください。</span>
+  </footer>
+
+</div>
+</body>
+</html>
