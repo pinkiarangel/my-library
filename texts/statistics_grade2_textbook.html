@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>統計検定2級 完全合格テキスト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* 緑・茶（nature）テーマ */
+    --ink:#1a2620;
+    --paper:#eef3ef;
+    --paper2:#ffffff;
+    --accent:#2f7d4f;     /* 主色 */
+    --accent2:#8a5a2b;    /* 副色 */
+    --amber:#c0461f;      /* ヒント色 */
+    --line:#d2ddd5;
+    --code-bg:#13211a;
+    --code-ink:#e7f0ea;
+    --muted:#5d6f64;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(47,125,79,.06), transparent 42%),
+      radial-gradient(circle at 92% 100%, rgba(138,90,43,.06), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New",sans-serif;
+    line-height:1.95;font-size:16px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px 120px;}
+
+  /* Cover */
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:60px 0;}
+  .cover .badge{width:100px;height:100px;margin:0 auto 28px;border-radius:24px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Shippori Mincho",serif;font-weight:800;font-size:42px;box-shadow:0 16px 40px -16px rgba(47,125,79,.6);}
+  .cover h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(30px,5.4vw,52px);line-height:1.35;margin:0 0 14px;letter-spacing:.02em;}
+  .cover .sub{font-size:18px;color:var(--accent);font-weight:700;letter-spacing:.06em;}
+  .cover .lead{color:var(--muted);max-width:620px;margin:24px auto 0;font-size:15px;}
+  .cover .rule{width:60px;height:4px;background:var(--accent2);margin:30px auto;border-radius:4px;}
+  .cover .tag{display:inline-block;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;color:var(--accent2);border:1px solid var(--accent2);padding:6px 16px;border-radius:30px;}
+
+  /* TOC */
+  .toc{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:42px 46px;margin:40px 0;box-shadow:0 18px 50px -30px rgba(20,40,30,.5);}
+  .toc h2{font-family:"Shippori Mincho",serif;font-size:26px;margin:0 0 6px;display:flex;align-items:center;gap:12px;}
+  .toc h2::before{content:"目";color:#fff;background:var(--accent);width:34px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;}
+  .toc .part{margin-top:26px;font-family:"Shippori Mincho",serif;font-weight:700;color:var(--accent2);font-size:15px;letter-spacing:.06em;border-left:4px solid var(--accent2);padding-left:12px;}
+  .toc ol{list-style:none;margin:10px 0 0;padding:0;}
+  .toc li{display:block;}
+  .toc a{display:flex;align-items:baseline;gap:14px;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;transition:.18s;}
+  .toc a:hover{background:rgba(47,125,79,.08);color:var(--accent);transform:translateX(4px);}
+  .toc a .num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--amber);min-width:30px;font-weight:600;}
+  .toc a .ttl{flex:1;}
+  .toc a .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);min-width:20px;}
+
+  /* Part banner */
+  .part-banner{margin:0 0 10px;background:linear-gradient(100deg,var(--accent),#1f5c39);color:#fff;border-radius:16px;padding:26px 30px;}
+  .part-banner .pl{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;opacity:.85;}
+  .part-banner h2{font-family:"Shippori Mincho",serif;font-size:25px;margin:6px 0 0;}
+
+  /* Chapter */
+  .chapter{padding-top:30px;margin-top:20px;}
+  .chapter-head{margin:0 0 24px;padding-bottom:16px;border-bottom:3px solid var(--ink);}
+  .chapter-head .kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.25em;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;}
+  .chapter-head h2{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(24px,3.8vw,34px);margin:0;line-height:1.4;}
+
+  h3{font-family:"Shippori Mincho",serif;font-size:21px;margin:32px 0 10px;color:var(--accent);}
+  h4{font-size:17px;margin:22px 0 6px;color:var(--accent2);}
+  p{margin:12px 0;}
+  strong{color:var(--accent);font-weight:700;}
+  ul,ol.body{margin:12px 0;padding-left:24px;}
+  li{margin:7px 0;}
+
+  blockquote{margin:20px 0;padding:14px 22px;background:rgba(192,70,31,.09);border-left:5px solid var(--amber);border-radius:0 12px 12px 0;color:#8a3417;font-size:15px;}
+  .note{background:rgba(47,125,79,.08);border-left:5px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 22px;margin:20px 0;font-size:15px;color:#1e4a32;}
+  .analogy{background:rgba(138,90,43,.08);border:1px dashed var(--accent2);border-radius:14px;padding:16px 22px;margin:20px 0;font-size:15px;}
+  .analogy b{color:var(--accent2);}
+
+  /* 数式ボックス */
+  .formula{background:#fbfcf9;border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:18px 0;text-align:center;font-size:16px;overflow-x:auto;box-shadow:inset 0 0 0 4px rgba(47,125,79,.04);}
+  .formula .lbl{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--accent2);margin-bottom:6px;}
+  var{font-style:italic;font-family:"Times New Roman",serif;}
+  .sub{font-size:.72em;vertical-align:sub;} .sup{font-size:.72em;vertical-align:super;}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px;background:var(--paper2);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px -22px rgba(20,40,30,.5);}
+  th{background:var(--ink);color:#fff;padding:11px 14px;text-align:left;}
+  td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tr:nth-child(even) td{background:rgba(0,0,0,.02);}
+  td.c,th.c{text-align:center;}
+
+  /* Figure */
+  figure{margin:28px 0;text-align:center;}
+  figure svg{max-width:100%;height:auto;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 14px 40px -28px rgba(20,40,30,.6);}
+  figcaption{font-size:13px;color:var(--muted);margin-top:10px;font-family:"JetBrains Mono",monospace;letter-spacing:.05em;}
+
+  .backtop{display:inline-block;margin-top:32px;font-size:12px;font-family:"JetBrains Mono",monospace;color:var(--accent);text-decoration:none;letter-spacing:.1em;border:1px solid var(--accent);padding:6px 14px;border-radius:20px;transition:.2s;}
+  .backtop:hover{background:var(--accent);color:#fff;}
+
+  /* Quiz */
+  .quiz{background:var(--paper2);border:2px solid var(--accent);border-radius:16px;padding:24px 26px;margin:26px 0;box-shadow:0 14px 40px -30px rgba(20,40,30,.6);}
+  .quiz .qtag{display:inline-block;background:var(--accent);color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;padding:4px 12px;border-radius:20px;margin-bottom:10px;}
+  .quiz h4{color:var(--ink);font-family:"Shippori Mincho",serif;font-size:18px;margin:4px 0 12px;}
+  .answer-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:11px 26px;border-radius:26px;font-size:15px;font-weight:700;cursor:pointer;margin-top:14px;transition:.2s;box-shadow:0 8px 20px -10px rgba(47,125,79,.7);}
+  .answer-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(47,125,79,.8);}
+
+  /* Modal */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(20,30,24,.6);z-index:100;justify-content:center;align-items:center;padding:18px;}
+  .modal-overlay.show{display:flex;}
+  .modal-box{background:var(--paper2);border-radius:18px;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;padding:30px 32px;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:pop .25s ease;}
+  @keyframes pop{from{transform:scale(.88);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .modal-box h4{color:var(--accent);font-family:"Shippori Mincho",serif;font-size:20px;margin:0 0 14px;border-bottom:2px solid var(--line);padding-bottom:10px;}
+  .modal-box .ans-final{background:rgba(47,125,79,.1);border:1px solid var(--accent);border-radius:10px;padding:12px 16px;font-weight:700;color:var(--accent);margin-top:16px;}
+  .modal-box .small{font-size:13px;color:var(--muted);margin-top:10px;}
+  .close-btn{background:var(--ink);color:#fff;border:none;padding:9px 22px;border-radius:22px;cursor:pointer;margin-top:20px;float:right;font-size:14px;}
+  .close-btn:hover{background:var(--accent);}
+
+  /* 練習問題：フィルタ・カテゴリ */
+  .quiz-info{background:rgba(47,125,79,.07);border-left:5px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 20px;margin:18px 0;font-size:14.5px;}
+  .quiz-info b{color:var(--accent);}
+  .quiz-filter{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;}
+  .quiz-filter button{background:var(--paper2);border:1px solid var(--line);color:var(--ink);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-family:"Zen Kaku Gothic New",sans-serif;transition:.18s;}
+  .quiz-filter button:hover{border-color:var(--accent);color:var(--accent);}
+  .quiz-filter button.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .quiz-cat-head{font-family:"Shippori Mincho",serif;font-size:19px;color:var(--accent2);margin:36px 0 4px;padding-left:12px;border-left:4px solid var(--accent2);scroll-margin-top:20px;}
+  .quiz .qno{font-family:"JetBrains Mono",monospace;color:var(--amber);font-weight:600;}
+  .modal-box .q-restate{background:rgba(47,125,79,.07);border-radius:10px;padding:12px 16px;font-size:14.5px;color:#1e4a32;margin-bottom:14px;}
+  .modal-box .q-restate b{color:var(--accent);}
+
+  /* 改ページ */
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:none;}
+    .page-break{break-before:page;page-break-before:always;}
+    .toc a:hover{background:none;transform:none;}
+    .backtop{display:none;}
+    figure svg,table{box-shadow:none;}
+  }
+  @media screen{ .page-break{margin-top:70px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 表紙 ===== -->
+  <header class="cover" id="top">
+    <div class="badge">統</div>
+    <h1>統計検定2級<br>完全合格テキスト</h1>
+    <div class="sub">― これだけ見ておけば、必ず受かる ―</div>
+    <div class="rule"></div>
+    <p class="lead">統計の「と」の字も知らない初学者の方へ。記述統計から確率、推定・検定まで、高校生でも分かる言葉で「合格に必要なすべて」を網羅します。読み終えるころには、データを根拠に物事を判断できる力が身についています。</p>
+    <div><span class="tag">FOR BEGINNERS ・ v1.0</span></div>
+  </header>
+
+  <!-- ===== 目次 ===== -->
+  <nav class="toc" id="toc">
+    <h2>次</h2>
+    <p style="color:var(--muted);font-size:14px;margin-top:0;">章名をクリックすると、その章へジャンプします。</p>
+
+    <div class="part">はじめに</div>
+    <ol>
+      <li><a href="#ch0"><span class="num">00</span><span class="ttl">試験の全体像と合格戦略</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 I 部　統計のことば（記述統計）</div>
+    <ol>
+      <li><a href="#ch1"><span class="num">01</span><span class="ttl">データの種類と尺度</span><span class="dots"></span></a></li>
+      <li><a href="#ch2"><span class="num">02</span><span class="ttl">代表値 ― 平均・中央値・最頻値</span><span class="dots"></span></a></li>
+      <li><a href="#ch3"><span class="num">03</span><span class="ttl">散らばりの指標 ― 分散・標準偏差</span><span class="dots"></span></a></li>
+      <li><a href="#ch4"><span class="num">04</span><span class="ttl">データを図にする ― 箱ひげ図ほか</span><span class="dots"></span></a></li>
+      <li><a href="#ch5"><span class="num">05</span><span class="ttl">2つの変数 ― 相関と回帰</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 II 部　確率のしくみ</div>
+    <ol>
+      <li><a href="#ch6"><span class="num">06</span><span class="ttl">確率の基礎</span><span class="dots"></span></a></li>
+      <li><a href="#ch7"><span class="num">07</span><span class="ttl">確率変数と期待値</span><span class="dots"></span></a></li>
+      <li><a href="#ch8"><span class="num">08</span><span class="ttl">代表的な確率分布</span><span class="dots"></span></a></li>
+      <li><a href="#ch9"><span class="num">09</span><span class="ttl">正規分布と標準化</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 III 部　推測統計（本丸）</div>
+    <ol>
+      <li><a href="#ch10"><span class="num">10</span><span class="ttl">標本分布と中心極限定理</span><span class="dots"></span></a></li>
+      <li><a href="#ch11"><span class="num">11</span><span class="ttl">区間推定</span><span class="dots"></span></a></li>
+      <li><a href="#ch12"><span class="num">12</span><span class="ttl">仮説検定の考え方</span><span class="dots"></span></a></li>
+      <li><a href="#ch13"><span class="num">13</span><span class="ttl">いろいろな検定（z・t・χ²・F）</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 IV 部　仕上げ</div>
+    <ol>
+      <li><a href="#ch14"><span class="num">14</span><span class="ttl">直前チェック＆重要公式まとめ</span><span class="dots"></span></a></li>
+      <li><a href="#ch15"><span class="num">15</span><span class="ttl">総合練習問題（答えはポップで確認）</span><span class="dots"></span></a></li>
+    </ol>
+  </nav>
+
+  <!-- ===== はじめに ===== -->
+  <article class="chapter" id="ch0">
+    <div class="chapter-head"><span class="kicker">Introduction</span><h2>試験の全体像と合格戦略</h2></div>
+    <p>統計検定2級は、ひとことで言えば<strong>「データを使って世の中の物事を科学的に判断する力」</strong>を測る試験です。範囲は大学教養レベルとされますが、出題パターンはおおむね決まっています。やみくもに学ぶのではなく、「出るところを、理解して、計算できる」状態を目指しましょう。</p>
+
+    <h3>試験の概要</h3>
+    <table>
+      <tr><th>項目</th><th>内容</th></tr>
+      <tr><td>形式</td><td>CBT方式（パソコン受験）／会場で随時受験できます</td></tr>
+      <tr><td>問題数</td><td>30〜35問程度（5肢択一のマーク式）</td></tr>
+      <tr><td>試験時間</td><td>90分</td></tr>
+      <tr><td>合格基準</td><td>100点満点で、おおむね60点以上</td></tr>
+      <tr><td>電卓</td><td>使用可（持込・貸与のルールは公式の最新情報をご確認ください）</td></tr>
+    </table>
+
+    <div class="note"><strong>合格戦略：</strong>2級は「広く浅く」ではなく「広く・確実に」が鍵です。とくに <strong>正規分布／区間推定／仮説検定</strong> の3分野は配点が大きく、ここを落とすと合格が遠のきます。本テキストではこの3分野を特に手厚く解説します。</div>
+
+    <h3>このテキストの歩き方</h3>
+    <ul>
+      <li>第1章から順に読んでください。後の章は前の章を土台にします。</li>
+      <li>公式は丸暗記ではなく、必ず「意味」とセットで理解しましょう。</li>
+      <li>最終章の練習問題は、<strong>答えボタンを押す前に必ず自力で解く</strong>こと。これが最大の学習効果を生みます。</li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="統計学の3ステップ">
+        <rect x="20" y="55" width="150" height="60" rx="14" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
+        <text x="95" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a2620">①集める</text>
+        <text x="95" y="101" text-anchor="middle" font-size="11" fill="#5d6f64">データ収集</text>
+        <rect x="225" y="55" width="150" height="60" rx="14" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
+        <text x="300" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a2620">②まとめる</text>
+        <text x="300" y="101" text-anchor="middle" font-size="11" fill="#5d6f64">記述統計（第I部）</text>
+        <rect x="430" y="55" width="150" height="60" rx="14" fill="#2f7d4f"/>
+        <text x="505" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">③判断する</text>
+        <text x="505" y="101" text-anchor="middle" font-size="11" fill="#d8ecdf">推測統計（第III部）</text>
+        <line x1="172" y1="85" x2="221" y2="85" stroke="#c0461f" stroke-width="2.5" marker-end="url(#ar0)"/>
+        <line x1="377" y1="85" x2="426" y2="85" stroke="#c0461f" stroke-width="2.5" marker-end="url(#ar0)"/>
+        <defs><marker id="ar0" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c0461f"/></marker></defs>
+      </svg>
+      <figcaption>図0-1　統計学は「集める→まとめる→判断する」の3ステップ</figcaption>
+    </figure>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第I部 扉 ===== -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART I</div><h2>統計のことば（記述統計）</h2></div>
+  </section>
+
+  <!-- ===== 第1章 ===== -->
+  <article class="chapter" id="ch1">
+    <div class="chapter-head"><span class="kicker">Chapter 01</span><h2>データの種類と尺度</h2></div>
+    <p>統計のスタートは「目の前のデータがどんな種類か」を見分けることです。種類によって、使える計算や手法が変わるためです。</p>
+
+    <h3>1-1　量的データと質的データ</h3>
+    <div class="analogy"><b>たとえ：</b>「身長170cm」は足したり平均したりできます（量的データ）。一方「血液型A型」は、AとBを足して平均することに意味はありません（質的データ）。計算できるかどうかが見分けの第一歩です。</div>
+    <table>
+      <tr><th>分類</th><th>意味</th><th>例</th></tr>
+      <tr><td>量的データ</td><td>数値で表され、計算に意味がある</td><td>身長、点数、気温、人数</td></tr>
+      <tr><td>質的データ</td><td>種類・区分を表す。計算に意味がない</td><td>性別、血液型、好きな色</td></tr>
+    </table>
+
+    <h3>1-2　4つの尺度（しゃくど）</h3>
+    <p>データはさらに細かく「4つの尺度」に分けられます。頻出ポイントです。</p>
+    <table>
+      <tr><th>尺度</th><th>分類</th><th>特徴</th><th>例</th></tr>
+      <tr><td>名義尺度</td><td>質的</td><td>区別だけ。順序に意味なし</td><td>性別・血液型・背番号</td></tr>
+      <tr><td>順序尺度</td><td>質的</td><td>順序に意味あり。間隔は不明</td><td>順位・満足度（5段階）</td></tr>
+      <tr><td>間隔尺度</td><td>量的</td><td>間隔に意味あり。0が「無」でない</td><td>気温(℃)・西暦</td></tr>
+      <tr><td>比例尺度</td><td>量的</td><td>0が「無」を意味し、比にも意味あり</td><td>身長・体重・金額</td></tr>
+    </table>
+    <blockquote><b>よく出るひっかけ：</b>気温0℃は「温度がない」わけではないので<strong>間隔尺度</strong>。体重0kgは「重さがない」ので<strong>比例尺度</strong>。「20℃は10℃の2倍暑い」とは言えませんが、「20kgは10kgの2倍重い」とは言えます。この違いが尺度の差です。</blockquote>
+
+    <figure>
+      <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4つの尺度の階段">
+        <rect x="30" y="160" width="130" height="44" rx="10" fill="#fff" stroke="#8a5a2b" stroke-width="2"/>
+        <text x="95" y="180" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2620">名義尺度</text>
+        <text x="95" y="196" text-anchor="middle" font-size="10" fill="#5d6f64">区別だけ</text>
+        <rect x="170" y="120" width="130" height="44" rx="10" fill="#fff" stroke="#8a5a2b" stroke-width="2"/>
+        <text x="235" y="140" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2620">順序尺度</text>
+        <text x="235" y="156" text-anchor="middle" font-size="10" fill="#5d6f64">＋順序</text>
+        <rect x="310" y="80" width="130" height="44" rx="10" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
+        <text x="375" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a2620">間隔尺度</text>
+        <text x="375" y="116" text-anchor="middle" font-size="10" fill="#5d6f64">＋間隔</text>
+        <rect x="450" y="40" width="130" height="44" rx="10" fill="#2f7d4f"/>
+        <text x="515" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">比例尺度</text>
+        <text x="515" y="76" text-anchor="middle" font-size="10" fill="#d8ecdf">＋原点(0)</text>
+        <text x="300" y="218" text-anchor="middle" font-size="11" fill="#5d6f64">← 質的　　　　情報が増える →　　　　量的 →</text>
+      </svg>
+      <figcaption>図1-1　4つの尺度は「持っている情報量」の階段になっている</figcaption>
+    </figure>
+
+    <h3>1-3　度数分布表とヒストグラム</h3>
+    <p>たくさんの数値を「階級（範囲）」ごとに区切り、各階級に何個入るか（度数）を数えた表が<strong>度数分布表</strong>。それを棒グラフ状に描いたものが<strong>ヒストグラム</strong>です。</p>
+    <table>
+      <tr><th>用語</th><th>意味</th></tr>
+      <tr><td>階級</td><td>データを区切る範囲（例：50〜60点）</td></tr>
+      <tr><td>階級値</td><td>階級の真ん中の値（例：55点）</td></tr>
+      <tr><td>度数</td><td>その階級に入るデータの個数</td></tr>
+      <tr><td>相対度数</td><td>度数 ÷ 全体（割合）</td></tr>
+      <tr><td>累積度数</td><td>その階級までの度数の合計</td></tr>
+    </table>
+    <div class="note">ヒストグラムは<strong>形</strong>が大切。左右対称（正規分布に近い）／右に裾が長い／左に裾が長い／山が2つ（二峰性）など、形から分布の特徴を読み取る問題が出ます。</div>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第2章 ===== -->
+  <article class="chapter page-break" id="ch2">
+    <div class="chapter-head"><span class="kicker">Chapter 02</span><h2>代表値 ― 平均・中央値・最頻値</h2></div>
+    <p>たくさんのデータを「代表する1つの数」で表したものが代表値です。主役は3つ、平均値・中央値・最頻値です。</p>
+
+    <h3>2-1　平均値（mean）</h3>
+    <p>全データを足して個数で割った値。最もよく使われます。</p>
+    <div class="formula"><span class="lbl">MEAN</span>平均 <var>x̄</var> ＝ ( <var>x</var><span class="sub">1</span>＋<var>x</var><span class="sub">2</span>＋…＋<var>x</var><span class="sub">n</span> ) ÷ <var>n</var> ＝ (1/<var>n</var>) Σ<var>x</var><span class="sub">i</span></div>
+    <p><strong>Σ（シグマ）</strong>は「全部足す」という記号。怖がる必要はありません。「データを全部足してね」という合図です。</p>
+
+    <h3>2-2　中央値（median）</h3>
+    <p>データを小さい順に並べたとき、ちょうど真ん中に来る値。個数が偶数なら真ん中2つの平均をとります。</p>
+    <div class="analogy"><b>たとえ：</b>3,5,7,8,100 の中央値は <b>7</b>（平均は24.6）。1人だけ飛び抜けた値（外れ値）があると平均は引っ張られますが、中央値はびくともしません。「実感に近い代表値」がほしいときは中央値が頼りになります。</div>
+
+    <h3>2-3　最頻値（mode）</h3>
+    <p>最も多く出てくる値。質的データにも使える唯一の代表値です（例：いちばん多い血液型）。</p>
+
+    <h3>2-4　3つの代表値の関係（頻出）</h3>
+    <figure>
+      <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="右に歪んだ分布の代表値">
+        <line x1="40" y1="180" x2="560" y2="180" stroke="#1a2620" stroke-width="1.5"/>
+        <path d="M50,178 Q150,40 220,90 Q300,150 560,176" fill="rgba(47,125,79,.12)" stroke="#2f7d4f" stroke-width="2.5"/>
+        <line x1="150" y1="180" x2="150" y2="62" stroke="#2f7d4f" stroke-width="2" stroke-dasharray="5"/>
+        <line x1="185" y1="180" x2="185" y2="90" stroke="#8a5a2b" stroke-width="2" stroke-dasharray="5"/>
+        <line x1="240" y1="180" x2="240" y2="120" stroke="#c0461f" stroke-width="2" stroke-dasharray="5"/>
+        <text x="150" y="52" text-anchor="middle" font-size="12" fill="#2f7d4f">最頻値</text>
+        <text x="185" y="80" text-anchor="middle" font-size="12" fill="#8a5a2b">中央値</text>
+        <text x="285" y="112" text-anchor="middle" font-size="12" fill="#c0461f">平均値</text>
+        <text x="430" y="120" text-anchor="middle" font-size="12" fill="#5d6f64">← 一部の高い値が</text>
+        <text x="430" y="138" text-anchor="middle" font-size="12" fill="#5d6f64">平均を引き上げる</text>
+      </svg>
+      <figcaption>図2-1　右に裾が長い分布では「最頻値 ＜ 中央値 ＜ 平均値」</figcaption>
+    </figure>
+    <blockquote><b>頻出ポイント：</b>左右対称なら3つは一致。右に裾が長い（年収など一部の高所得者がいる）分布では、平均値が中央値より大きくなります。「平均年収」が実感より高いのはこのためです。</blockquote>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第3章 ===== -->
+  <article class="chapter page-break" id="ch3">
+    <div class="chapter-head"><span class="kicker">Chapter 03</span><h2>散らばりの指標 ― 分散・標準偏差</h2></div>
+    <p>平均が同じでも「みんな似た値」なのか「バラバラ」なのかで意味は大きく変わります。このバラつきを数値にします。</p>
+
+    <figure>
+      <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="散らばりの大小">
+        <line x1="30" y1="170" x2="290" y2="170" stroke="#1a2620"/>
+        <path d="M40,168 Q160,30 280,168" fill="rgba(47,125,79,.12)" stroke="#2f7d4f" stroke-width="2.5"/>
+        <text x="160" y="192" text-anchor="middle" font-size="12" fill="#2f7d4f">散らばり小（標準偏差 小）</text>
+        <line x1="310" y1="170" x2="570" y2="170" stroke="#1a2620"/>
+        <path d="M315,168 Q440,90 565,168" fill="rgba(192,70,31,.1)" stroke="#c0461f" stroke-width="2.5"/>
+        <text x="440" y="192" text-anchor="middle" font-size="12" fill="#c0461f">散らばり大（標準偏差 大）</text>
+      </svg>
+      <figcaption>図3-1　平均が同じでも、横の広がり（散らばり）が違う</figcaption>
+    </figure>
+
+    <h3>3-1　範囲・四分位範囲</h3>
+    <ul>
+      <li><strong>範囲（レンジ）</strong> ＝ 最大値 − 最小値</li>
+      <li><strong>四分位数</strong>：小さい順に並べて4等分する位置の値。Q1（下25%）、Q2（中央値50%）、Q3（下75%）。</li>
+      <li><strong>四分位範囲（IQR）</strong> ＝ Q3 − Q1（真ん中50%が入る幅）</li>
+    </ul>
+
+    <h3>3-2　分散（variance）</h3>
+    <p>散らばりの最重要指標。「各データが平均からどれだけ離れているか」を2乗して平均したものです。</p>
+    <div class="formula"><span class="lbl">VARIANCE</span>分散 <var>s</var><span class="sup">2</span> ＝ (1/<var>n</var>) Σ( <var>x</var><span class="sub">i</span> − <var>x̄</var> )<span class="sup">2</span></div>
+    <p>なぜ2乗するのか？ 平均からの差（偏差）はそのまま足すと必ず0になってしまうからです。2乗して「マイナスを消す」ことで、バラつきの大きさを正しく測れます。</p>
+    <div class="note"><strong>手計算がラクになる公式：</strong> 分散 ＝（2乗の平均）−（平均の2乗）＝ (1/n)Σ<var>x</var><span class="sub">i</span><span class="sup">2</span> − <var>x̄</var><span class="sup">2</span>。試験ではこちらが速いことが多いです。</div>
+
+    <h3>3-3　標準偏差（standard deviation）</h3>
+    <p>分散は2乗しているため単位が元データと合いません（cm²など）。そこで<strong>分散のルート（平方根）</strong>をとって単位を戻したものが標準偏差です。</p>
+    <div class="formula"><span class="lbl">STANDARD DEVIATION</span>標準偏差 <var>s</var> ＝ √(分散)</div>
+    <p>意味は「データが平均からだいたいどれくらい離れているか」の目安。大きいほどバラついています。</p>
+
+    <h3>3-4　標本分散と不偏分散（重要）</h3>
+    <p>2級では「nで割る分散」と「n−1で割る分散」を区別します。</p>
+    <table>
+      <tr><th>名称</th><th>割る数</th><th>使う場面</th></tr>
+      <tr><td>標本分散</td><td class="c"><var>n</var></td><td>手元のデータそのものの散らばりを述べるとき</td></tr>
+      <tr><td>不偏分散 <var>u</var><span class="sup">2</span></td><td class="c"><var>n</var>−1</td><td>標本から母集団の分散を推定するとき</td></tr>
+    </table>
+    <blockquote><b>覚え方：</b>「母集団を推定する」ときは <strong>n−1</strong> で割る（不偏分散）。nで割ると母分散をやや小さく見積もる“クセ”があり、それを補正するためです。区間推定・検定では基本的に不偏分散を使います。</blockquote>
+
+    <h3>3-5　変動係数（CV）</h3>
+    <p>単位や平均が異なるデータのバラつきを比べる「相対的なバラつき」。</p>
+    <div class="formula"><span class="lbl">CV</span>変動係数 ＝ 標準偏差 ÷ 平均</div>
+    <p>身長と体重のように単位が違うものは標準偏差では直接比べられませんが、変動係数なら比較できます。</p>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第4章 ===== -->
+  <article class="chapter page-break" id="ch4">
+    <div class="chapter-head"><span class="kicker">Chapter 04</span><h2>データを図にする ― 箱ひげ図ほか</h2></div>
+
+    <h3>4-1　箱ひげ図（boxplot）</h3>
+    <p>5つの数字（最小値・Q1・中央値・Q3・最大値）で分布を表す図。複数グループの比較に便利で、頻出です。</p>
+    <figure>
+      <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="箱ひげ図の構造">
+        <line x1="40" y1="160" x2="560" y2="160" stroke="#1a2620"/>
+        <line x1="90" y1="90" x2="200" y2="90" stroke="#2f7d4f" stroke-width="2"/>
+        <line x1="90" y1="68" x2="90" y2="112" stroke="#2f7d4f" stroke-width="2"/>
+        <rect x="200" y="55" width="210" height="70" fill="rgba(47,125,79,.15)" stroke="#2f7d4f" stroke-width="2"/>
+        <line x1="295" y1="55" x2="295" y2="125" stroke="#c0461f" stroke-width="3"/>
+        <line x1="410" y1="90" x2="510" y2="90" stroke="#2f7d4f" stroke-width="2"/>
+        <line x1="510" y1="68" x2="510" y2="112" stroke="#2f7d4f" stroke-width="2"/>
+        <text x="90" y="135" text-anchor="middle" font-size="11" fill="#5d6f64">最小値</text>
+        <text x="200" y="45" text-anchor="middle" font-size="11" fill="#5d6f64">Q1</text>
+        <text x="295" y="45" text-anchor="middle" font-size="11" fill="#c0461f">中央値</text>
+        <text x="410" y="45" text-anchor="middle" font-size="11" fill="#5d6f64">Q3</text>
+        <text x="510" y="135" text-anchor="middle" font-size="11" fill="#5d6f64">最大値</text>
+        <text x="305" y="185" text-anchor="middle" font-size="11" fill="#2f7d4f">← 箱の幅 ＝ 四分位範囲(IQR)＝真ん中50% →</text>
+      </svg>
+      <figcaption>図4-1　箱ひげ図。箱の中に真ん中50%のデータが入る</figcaption>
+    </figure>
+    <div class="note"><strong>読み取りのコツ：</strong>箱（IQR）が広い＝真ん中あたりが散らばっている。中央線が箱内で偏っていれば、分布が歪んでいる証拠です。</div>
+
+    <h3>4-2　外れ値の基準</h3>
+    <p>多くの場合、次の範囲から外れた値を「外れ値」とみなします。</p>
+    <div class="formula"><span class="lbl">OUTLIER</span>Q1 − 1.5×IQR より小さい　または　Q3 ＋ 1.5×IQR より大きい</div>
+
+    <h3>4-3　いろいろなグラフ</h3>
+    <table>
+      <tr><th>グラフ</th><th>用途</th></tr>
+      <tr><td>棒グラフ</td><td>カテゴリーごとの数量の比較</td></tr>
+      <tr><td>折れ線グラフ</td><td>時間による変化（時系列）</td></tr>
+      <tr><td>円・帯グラフ</td><td>全体に占める割合</td></tr>
+      <tr><td>散布図</td><td>2つの量的データの関係（第5章）</td></tr>
+      <tr><td>ローレンツ曲線</td><td>格差・集中度（ジニ係数とセット）</td></tr>
+    </table>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第5章 ===== -->
+  <article class="chapter page-break" id="ch5">
+    <div class="chapter-head"><span class="kicker">Chapter 05</span><h2>2つの変数 ― 相関と回帰</h2></div>
+    <p>「身長と体重」「勉強時間と点数」のように、2つの量がどう関係するかを分析します。</p>
+
+    <h3>5-1　散布図</h3>
+    <figure>
+      <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="相関の3パターン">
+        <g>
+          <line x1="40" y1="160" x2="180" y2="160" stroke="#1a2620"/><line x1="40" y1="160" x2="40" y2="40" stroke="#1a2620"/>
+          <circle cx="55" cy="148" r="3.5" fill="#2f7d4f"/><circle cx="72" cy="135" r="3.5" fill="#2f7d4f"/><circle cx="90" cy="125" r="3.5" fill="#2f7d4f"/><circle cx="108" cy="105" r="3.5" fill="#2f7d4f"/><circle cx="126" cy="90" r="3.5" fill="#2f7d4f"/><circle cx="144" cy="70" r="3.5" fill="#2f7d4f"/><circle cx="162" cy="55" r="3.5" fill="#2f7d4f"/>
+          <text x="110" y="185" text-anchor="middle" font-size="12" fill="#2f7d4f">正の相関 (r≒+1)</text>
+        </g>
+        <g>
+          <line x1="230" y1="160" x2="370" y2="160" stroke="#1a2620"/><line x1="230" y1="160" x2="230" y2="40" stroke="#1a2620"/>
+          <circle cx="245" cy="55" r="3.5" fill="#c0461f"/><circle cx="263" cy="72" r="3.5" fill="#c0461f"/><circle cx="281" cy="90" r="3.5" fill="#c0461f"/><circle cx="299" cy="105" r="3.5" fill="#c0461f"/><circle cx="317" cy="125" r="3.5" fill="#c0461f"/><circle cx="335" cy="135" r="3.5" fill="#c0461f"/><circle cx="353" cy="150" r="3.5" fill="#c0461f"/>
+          <text x="300" y="185" text-anchor="middle" font-size="12" fill="#c0461f">負の相関 (r≒−1)</text>
+        </g>
+        <g>
+          <line x1="420" y1="160" x2="560" y2="160" stroke="#1a2620"/><line x1="420" y1="160" x2="420" y2="40" stroke="#1a2620"/>
+          <circle cx="435" cy="95" r="3.5" fill="#8a5a2b"/><circle cx="455" cy="135" r="3.5" fill="#8a5a2b"/><circle cx="470" cy="60" r="3.5" fill="#8a5a2b"/><circle cx="490" cy="120" r="3.5" fill="#8a5a2b"/><circle cx="510" cy="80" r="3.5" fill="#8a5a2b"/><circle cx="528" cy="145" r="3.5" fill="#8a5a2b"/><circle cx="545" cy="100" r="3.5" fill="#8a5a2b"/>
+          <text x="490" y="185" text-anchor="middle" font-size="12" fill="#8a5a2b">相関なし (r≒0)</text>
+        </g>
+      </svg>
+      <figcaption>図5-1　右上がりは正、右下がりは負、バラバラは無相関</figcaption>
+    </figure>
+
+    <h3>5-2　共分散</h3>
+    <p>2つの変数が「一緒に増減する度合い」を表す数値。</p>
+    <div class="formula"><span class="lbl">COVARIANCE</span>共分散 <var>s</var><span class="sub">xy</span> ＝ (1/<var>n</var>) Σ( <var>x</var><span class="sub">i</span> − <var>x̄</var> )( <var>y</var><span class="sub">i</span> − <var>ȳ</var> )</div>
+    <p>正なら「片方が増えるともう片方も増える」、負なら「片方が増えるともう片方は減る」傾向。</p>
+
+    <h3>5-3　相関係数（最重要）</h3>
+    <p>共分散は単位に左右されるため、−1〜+1の範囲に直したものが<strong>相関係数 r</strong>。強さを一目で比べられます。</p>
+    <div class="formula"><span class="lbl">CORRELATION</span><var>r</var> ＝ 共分散 ÷ (<var>x</var>の標準偏差 × <var>y</var>の標準偏差) ＝ <var>s</var><span class="sub">xy</span> ⁄ (<var>s</var><span class="sub">x</span><var>s</var><span class="sub">y</span>)</div>
+    <table>
+      <tr><th>rの値</th><th>関係</th></tr>
+      <tr><td>+1に近い</td><td>強い正の相関</td></tr>
+      <tr><td>0に近い</td><td>相関が弱い／ない</td></tr>
+      <tr><td>−1に近い</td><td>強い負の相関</td></tr>
+    </table>
+    <blockquote><b>絶対に押さえる2点：</b>
+      <br>①<strong>相関≠因果</strong>：相関があっても原因と結果とは限りません（例：アイスの売上と水難事故は相関するが、本当の原因はどちらも「気温」）。
+      <br>②<strong>相関係数は直線関係のみ</strong>：曲線的な強い関係があってもrは0に近くなることがあります。必ず散布図とセットで判断します。</blockquote>
+
+    <h3>5-4　回帰直線（最小二乗法）</h3>
+    <p>散布図の点に最もよく当てはまる直線 <var>y</var> ＝ <var>a</var> ＋ <var>b</var><var>x</var> を引くことを回帰といいます。</p>
+    <div class="formula"><span class="lbl">REGRESSION</span>傾き <var>b</var> ＝ <var>s</var><span class="sub">xy</span> ⁄ <var>s</var><span class="sub">x</span><span class="sup">2</span>　／　切片 <var>a</var> ＝ <var>ȳ</var> − <var>b</var><var>x̄</var></div>
+    <p>回帰直線は必ず点（<var>x̄</var>, <var>ȳ</var>）を通ります。検算に便利なので覚えておきましょう。</p>
+
+    <h3>5-5　決定係数 R²</h3>
+    <p>回帰がデータをどれだけ説明できているかの指標。0〜1で、1に近いほど当てはまりが良い。単回帰では <strong>R² ＝ r²</strong>（相関係数の2乗）です。</p>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第II部 扉 ===== -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART II</div><h2>確率のしくみ</h2></div>
+  </section>
+
+  <!-- ===== 第6章 ===== -->
+  <article class="chapter" id="ch6">
+    <div class="chapter-head"><span class="kicker">Chapter 06</span><h2>確率の基礎</h2></div>
+    <p>ここから後半戦「確率・推測統計」へ。2級の本丸に入っていきます。</p>
+
+    <h3>6-1　確率の基本</h3>
+    <div class="formula"><span class="lbl">PROBABILITY</span>確率 ＝ (注目する場合の数) ÷ (起こりうる全ての場合の数)</div>
+    <p>確率は必ず0以上1以下。すべての場合の確率を足すと1になります。</p>
+
+    <h3>6-2　加法定理と乗法定理</h3>
+    <figure>
+      <svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ベン図 加法定理">
+        <rect x="40" y="20" width="520" height="150" rx="10" fill="#fbfcf9" stroke="#d2ddd5"/>
+        <circle cx="240" cy="95" r="70" fill="rgba(47,125,79,.22)" stroke="#2f7d4f" stroke-width="2"/>
+        <circle cx="350" cy="95" r="70" fill="rgba(192,70,31,.18)" stroke="#c0461f" stroke-width="2"/>
+        <text x="200" y="100" text-anchor="middle" font-size="18" font-weight="bold" fill="#2f7d4f">A</text>
+        <text x="390" y="100" text-anchor="middle" font-size="18" font-weight="bold" fill="#c0461f">B</text>
+        <text x="295" y="100" text-anchor="middle" font-size="12" fill="#1a2620">A∩B</text>
+        <text x="300" y="160" text-anchor="middle" font-size="12" fill="#5d6f64">P(A∪B)＝P(A)＋P(B)−P(A∩B)　（重なりを1回引く）</text>
+      </svg>
+      <figcaption>図6-1　「AまたはB」は、重なり部分を1回だけ引いて足す</figcaption>
+    </figure>
+    <table>
+      <tr><th>法則</th><th>式</th><th>意味</th></tr>
+      <tr><td>加法定理</td><td>P(A∪B)＝P(A)＋P(B)−P(A∩B)</td><td>「AまたはB」</td></tr>
+      <tr><td>排反のとき</td><td>P(A∪B)＝P(A)＋P(B)</td><td>同時には起きない</td></tr>
+      <tr><td>乗法定理</td><td>P(A∩B)＝P(A)×P(B|A)</td><td>「AかつB」</td></tr>
+      <tr><td>独立のとき</td><td>P(A∩B)＝P(A)×P(B)</td><td>互いに影響しない</td></tr>
+    </table>
+
+    <h3>6-3　条件付き確率</h3>
+    <p>「Aが起きたという条件のもとでBが起こる確率」を P(B|A) と書きます。</p>
+    <div class="formula"><span class="lbl">CONDITIONAL</span>P(B|A) ＝ P(A∩B) ÷ P(A)</div>
+
+    <h3>6-4　ベイズの定理</h3>
+    <p>「結果から原因を逆算する」考え方。近年は出題が増えています。</p>
+    <div class="formula"><span class="lbl">BAYES</span>P(A|B) ＝ P(B|A)・P(A) ÷ P(B)</div>
+    <div class="analogy"><b>典型例（検査の問題）：</b>「陽性と出た人が、本当に病気である確率は？」のように、検査結果（B）から病気かどうか（A）を逆算する問題で使います。分割表（クロス表）を書いて整理すると一気に解きやすくなります。</div>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第7章 ===== -->
+  <article class="chapter page-break" id="ch7">
+    <div class="chapter-head"><span class="kicker">Chapter 07</span><h2>確率変数と期待値</h2></div>
+
+    <h3>7-1　確率変数とは</h3>
+    <p>「サイコロの出る目」のように、<strong>偶然によって値が決まる変数</strong>を確率変数といいます。とりうる値と、それぞれの確率の対応を「確率分布」と呼びます。</p>
+
+    <h3>7-2　期待値（平均）</h3>
+    <p>確率変数が「平均的にどれくらいの値になるか」。各値 × その確率 をすべて足します。</p>
+    <div class="formula"><span class="lbl">EXPECTATION</span>期待値 E(<var>X</var>) ＝ Σ ( 値 <var>x</var><span class="sub">i</span> × 確率 <var>p</var><span class="sub">i</span> )</div>
+    <figure>
+      <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="サイコロの期待値">
+        <line x1="50" y1="150" x2="560" y2="150" stroke="#1a2620"/>
+        <g fill="#2f7d4f">
+          <rect x="70" y="70" width="55" height="80"/><rect x="150" y="70" width="55" height="80"/><rect x="230" y="70" width="55" height="80"/><rect x="310" y="70" width="55" height="80"/><rect x="390" y="70" width="55" height="80"/><rect x="470" y="70" width="55" height="80"/>
+        </g>
+        <g font-size="12" fill="#fff" text-anchor="middle"><text x="97" y="115">1/6</text><text x="177" y="115">1/6</text><text x="257" y="115">1/6</text><text x="337" y="115">1/6</text><text x="417" y="115">1/6</text><text x="497" y="115">1/6</text></g>
+        <g font-size="13" fill="#1a2620" text-anchor="middle"><text x="97" y="168">1</text><text x="177" y="168">2</text><text x="257" y="168">3</text><text x="337" y="168">4</text><text x="417" y="168">5</text><text x="497" y="168">6</text></g>
+        <line x1="297" y1="40" x2="297" y2="150" stroke="#c0461f" stroke-width="2" stroke-dasharray="5"/>
+        <text x="297" y="32" text-anchor="middle" font-size="12" fill="#c0461f">期待値 ＝ 3.5</text>
+      </svg>
+      <figcaption>図7-1　サイコロの期待値＝(1+…+6)×(1/6)＝3.5（出ない値だが平均的中心）</figcaption>
+    </figure>
+
+    <h3>7-3　分散</h3>
+    <div class="formula"><span class="lbl">VARIANCE</span>V(<var>X</var>) ＝ E(<var>X</var><span class="sup">2</span>) − {E(<var>X</var>)}<span class="sup">2</span></div>
+
+    <h3>7-4　期待値・分散の性質（超頻出）</h3>
+    <p>定数 <var>a</var>, <var>b</var> に対して次が成り立ちます。計算問題で何度も使います。</p>
+    <table>
+      <tr><th>変換</th><th>期待値</th><th>分散</th></tr>
+      <tr><td>aX＋b</td><td>aE(X)＋b</td><td>a²V(X)</td></tr>
+      <tr><td>X＋Y（独立）</td><td>E(X)＋E(Y)</td><td>V(X)＋V(Y)</td></tr>
+    </table>
+    <blockquote><b>最重要の落とし穴：</b>分散に「＋b」は効きません（定数を足しても散らばりは変わらない）。また係数aは<strong>2乗</strong>されて出ます（V(aX)＝a²V(X)）。期待値と混同しないこと。</blockquote>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第8章 ===== -->
+  <article class="chapter page-break" id="ch8">
+    <div class="chapter-head"><span class="kicker">Chapter 08</span><h2>代表的な確率分布</h2></div>
+    <p>試験に出る分布は決まっています。「どんな場面か」「平均と分散」をセットで覚えましょう。</p>
+
+    <h3>8-1　二項分布 B(n, p)</h3>
+    <p>「成功確率pの試行をn回くり返したとき、成功する回数」の分布。コイン投げ、製品の良品／不良品などに使います。</p>
+    <div class="formula"><span class="lbl">BINOMIAL</span>P(<var>X</var>＝<var>k</var>) ＝ <sub>n</sub>C<sub>k</sub> <var>p</var><span class="sup">k</span>(1−<var>p</var>)<span class="sup">n−k</span></div>
+    <figure>
+      <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二項分布の棒グラフ">
+        <line x1="50" y1="150" x2="560" y2="150" stroke="#1a2620"/>
+        <g fill="#2f7d4f">
+          <rect x="70" y="138" width="50" height="12"/><rect x="140" y="110" width="50" height="40"/><rect x="210" y="75" width="50" height="75"/><rect x="280" y="58" width="50" height="92"/><rect x="350" y="75" width="50" height="75"/><rect x="420" y="110" width="50" height="40"/><rect x="490" y="138" width="50" height="12"/>
+        </g>
+        <g font-size="12" fill="#1a2620" text-anchor="middle"><text x="95" y="168">0</text><text x="165" y="168">1</text><text x="235" y="168">2</text><text x="305" y="168">3</text><text x="375" y="168">4</text><text x="445" y="168">5</text><text x="515" y="168">6</text></g>
+        <text x="305" y="40" text-anchor="middle" font-size="12" fill="#8a5a2b">平均 np を中心に山型（例：n=6, p=0.5）</text>
+      </svg>
+      <figcaption>図8-1　二項分布。平均 np、分散 np(1−p)</figcaption>
+    </figure>
+    <div class="note">平均 E(X) ＝ <strong>np</strong>　／　分散 V(X) ＝ <strong>np(1−p)</strong></div>
+
+    <h3>8-2　ポアソン分布</h3>
+    <p>「めったに起きないことが、一定時間に何回起きるか」の分布。1時間の事故件数、1ページの誤字数など。</p>
+    <div class="note">平均 ＝ 分散 ＝ <strong>λ（ラムダ）</strong>。平均と分散が等しいのが大きな特徴です。</div>
+
+    <h3>8-3　一様分布</h3>
+    <p>どの値も同じ確率で起こる分布。サイコロ（離散）や、ある区間で均等な連続一様分布があります。</p>
+
+    <h3>8-4　標本に関わる分布（名前を押さえる）</h3>
+    <table>
+      <tr><th>分布</th><th>主な用途</th></tr>
+      <tr><td>t分布</td><td>母分散が不明なときの平均の推定・検定</td></tr>
+      <tr><td>カイ二乗(χ²)分布</td><td>分散の検定、適合度・独立性の検定</td></tr>
+      <tr><td>F分布</td><td>2つの分散の比較、分散分析</td></tr>
+    </table>
+    <p>これらは「正規分布から派生した分布」で、<strong>自由度</strong>というパラメータで形が変わります。t分布は正規分布に似た釣鐘型ですが、裾が少し広いのが特徴です（次章で詳述）。</p>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第9章 ===== -->
+  <article class="chapter page-break" id="ch9">
+    <div class="chapter-head"><span class="kicker">Chapter 09</span><h2>正規分布と標準化</h2></div>
+    <p>最重要分布の登場です。ここを制する者が2級を制します。</p>
+
+    <h3>9-1　正規分布とは</h3>
+    <p>身長・テストの点数・測定誤差など、自然界・社会の多くのデータが従う、左右対称の釣鐘（ベル）型の分布です。平均<var>μ</var>（ミュー）と標準偏差<var>σ</var>（シグマ）で形が決まり、<strong>N(μ, σ²)</strong> と書きます。</p>
+    <figure>
+      <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="正規分布 68-95-99.7ルール">
+        <line x1="40" y1="180" x2="560" y2="180" stroke="#1a2620"/>
+        <path d="M50,178 C200,178 215,40 300,40 C385,40 400,178 550,178" fill="rgba(47,125,79,.15)" stroke="#2f7d4f" stroke-width="2.5"/>
+        <line x1="300" y1="180" x2="300" y2="40" stroke="#c0461f" stroke-width="2" stroke-dasharray="5"/>
+        <line x1="215" y1="180" x2="215" y2="95" stroke="#8a5a2b" stroke-dasharray="3"/>
+        <line x1="385" y1="180" x2="385" y2="95" stroke="#8a5a2b" stroke-dasharray="3"/>
+        <line x1="135" y1="180" x2="135" y2="150" stroke="#5d6f64" stroke-dasharray="3"/>
+        <line x1="465" y1="180" x2="465" y2="150" stroke="#5d6f64" stroke-dasharray="3"/>
+        <text x="300" y="200" text-anchor="middle" font-size="12" fill="#c0461f">μ</text>
+        <text x="215" y="200" text-anchor="middle" font-size="11" fill="#8a5a2b">μ−σ</text>
+        <text x="385" y="200" text-anchor="middle" font-size="11" fill="#8a5a2b">μ+σ</text>
+        <text x="135" y="200" text-anchor="middle" font-size="11" fill="#5d6f64">μ−2σ</text>
+        <text x="465" y="200" text-anchor="middle" font-size="11" fill="#5d6f64">μ+2σ</text>
+        <text x="300" y="110" text-anchor="middle" font-size="13" fill="#2f7d4f">約68%</text>
+        <text x="300" y="145" text-anchor="middle" font-size="12" fill="#5d6f64">────  約95%  ────</text>
+      </svg>
+      <figcaption>図9-1　68-95-99.7ルール：μ±1σに約68%、μ±2σに約95%</figcaption>
+    </figure>
+    <div class="note"><strong>覚えるべき「68-95-99.7ルール」：</strong>μ±1σに約<strong>68%</strong>、μ±2σに約<strong>95%</strong>（正確には1.96σ）、μ±3σに約<strong>99.7%</strong>のデータが入ります。</div>
+
+    <h3>9-2　標準化（z変換）</h3>
+    <p>平均も標準偏差もバラバラな正規分布を、<strong>平均0・標準偏差1の標準正規分布 N(0,1)</strong> に変換する操作。これで1枚の数値表（z表）からすべての確率が読めます。</p>
+    <div class="formula"><span class="lbl">STANDARDIZE</span><var>z</var> ＝ ( <var>x</var> − <var>μ</var> ) ÷ <var>σ</var></div>
+    <p>このzは「平均から標準偏差何個分離れているか」を表します。</p>
+    <div class="analogy"><b>偏差値との関係：</b>学校の偏差値はまさにこの標準化の応用です。偏差値 ＝ 50 ＋ 10×z。z＝1（平均より1σ上）なら偏差値60、z＝2なら偏差値70です。</div>
+
+    <h3>9-3　標準正規分布表の使い方</h3>
+    <p>「z＝1.96までの確率は？」のような問題が出ます。覚えておくと速い代表値：</p>
+    <table>
+      <tr><th>z</th><th>0から z までの確率</th><th>両側に残る確率</th></tr>
+      <tr><td class="c">1.00</td><td class="c">0.3413</td><td class="c">―</td></tr>
+      <tr><td class="c">1.645</td><td class="c">0.45</td><td class="c">10%（片側5%）</td></tr>
+      <tr><td class="c">1.96</td><td class="c">0.475</td><td class="c">5%（片側2.5%）</td></tr>
+      <tr><td class="c">2.576</td><td class="c">0.495</td><td class="c">1%（片側0.5%）</td></tr>
+    </table>
+    <blockquote><b>暗記推奨：</b><strong>1.645・1.96・2.576</strong> の3つは、区間推定（90%・95%・99%）と検定で繰り返し登場します。丸暗記しておきましょう。</blockquote>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第III部 扉 ===== -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART III</div><h2>推測統計（本丸）</h2></div>
+  </section>
+
+  <!-- ===== 第10章 ===== -->
+  <article class="chapter" id="ch10">
+    <div class="chapter-head"><span class="kicker">Chapter 10</span><h2>標本分布と中心極限定理</h2></div>
+
+    <h3>10-1　母集団と標本</h3>
+    <table>
+      <tr><th>用語</th><th>意味</th></tr>
+      <tr><td>母集団</td><td>調べたい対象全体（例：日本人全員の身長）</td></tr>
+      <tr><td>標本（サンプル）</td><td>母集団から取り出した一部（例：1000人）</td></tr>
+      <tr><td>母平均 μ・母分散 σ²</td><td>母集団の平均・分散（本当に知りたい値）</td></tr>
+      <tr><td>標本平均 x̄</td><td>標本から計算した平均</td></tr>
+    </table>
+    <p>全部を調べるのは大変。だから<strong>一部（標本）から全体（母集団）を推測する</strong>のが推測統計の目的です。</p>
+
+    <h3>10-2　標本平均の分布と標準誤差</h3>
+    <p>標本を取るたびに標本平均x̄は少しずつ変わります。その「バラつき方」が分かれば母平均を推測できます。母集団がN(μ, σ²)なら、サイズnの標本平均は次に従います。</p>
+    <div class="formula"><span class="lbl">SAMPLING DIST.</span><var>x̄</var> 〜 N( <var>μ</var> , <var>σ</var><span class="sup">2</span>⁄<var>n</var> )　すなわち　標準誤差 SE ＝ <var>σ</var> ⁄ √<var>n</var></div>
+    <figure>
+      <svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="nが増えると標本平均が安定">
+        <line x1="40" y1="160" x2="560" y2="160" stroke="#1a2620"/>
+        <path d="M120,158 C200,158 210,110 300,110 C390,110 400,158 480,158" fill="none" stroke="#8a5a2b" stroke-width="2"/>
+        <path d="M210,158 C265,158 272,55 300,55 C328,55 335,158 390,158" fill="rgba(47,125,79,.15)" stroke="#2f7d4f" stroke-width="2.5"/>
+        <line x1="300" y1="160" x2="300" y2="55" stroke="#c0461f" stroke-dasharray="5"/>
+        <text x="300" y="178" text-anchor="middle" font-size="12" fill="#c0461f">母平均 μ</text>
+        <text x="475" y="120" font-size="11" fill="#8a5a2b">n 小（広い）</text>
+        <text x="350" y="75" font-size="11" fill="#2f7d4f">n 大（細い）</text>
+      </svg>
+      <figcaption>図10-1　nを大きくするほど標本平均は母平均の近くに集まる</figcaption>
+    </figure>
+    <div class="note"><strong>重要な直感：</strong>標本サイズnを大きくすると標準誤差は小さくなります（√nで割るから）。つまり<strong>たくさん調べるほど、標本平均は母平均に近く・安定する</strong>ということです。</div>
+
+    <h3>10-3　中心極限定理（CLT）</h3>
+    <blockquote><b>中心極限定理：</b>元の母集団がどんな形の分布であっても、標本サイズ <var>n</var> が大きければ、<strong>標本平均 x̄ の分布は正規分布に近づく</strong>。</blockquote>
+    <p>これは推測統計を支える“魔法”のような定理です。元データが正規分布でなくても、平均をとれば正規分布として扱える。だからこそ正規分布を使った推定・検定が幅広く使えるのです。</p>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第11章 ===== -->
+  <article class="chapter page-break" id="ch11">
+    <div class="chapter-head"><span class="kicker">Chapter 11</span><h2>区間推定</h2></div>
+    <p>標本から「母平均はだいたいこの範囲だろう」と幅をもって推定する方法です。</p>
+
+    <h3>11-1　信頼区間とは</h3>
+    <p>「95%信頼区間」とは、同じ調査を100回やれば、そのうち約95回はこの区間が母平均を含む、という意味の区間です。</p>
+    <blockquote><b>誤解注意：</b>「母平均が95%の確率でこの区間にある」という言い方は厳密には誤りです。母平均は1つに定まった定数で、確率的に動くのは「区間の方」です。試験ではこの解釈を問う問題が出ます。</blockquote>
+    <figure>
+      <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="信頼区間のイメージ">
+        <line x1="300" y1="20" x2="300" y2="150" stroke="#c0461f" stroke-width="2" stroke-dasharray="5"/>
+        <text x="300" y="15" text-anchor="middle" font-size="12" fill="#c0461f">真の母平均 μ</text>
+        <g stroke="#2f7d4f" stroke-width="3">
+          <line x1="220" y1="45" x2="360" y2="45"/><line x1="250" y1="70" x2="390" y2="70"/><line x1="200" y1="95" x2="340" y2="95"/><line x1="270" y1="120" x2="410" y2="120"/>
+        </g>
+        <line x1="380" y1="145" x2="500" y2="145" stroke="#8a5a2b" stroke-width="3"/>
+        <text x="520" y="149" font-size="11" fill="#8a5a2b">←ハズレ</text>
+        <text x="120" y="85" font-size="11" fill="#2f7d4f">各調査の</text>
+        <text x="120" y="100" font-size="11" fill="#2f7d4f">信頼区間</text>
+      </svg>
+      <figcaption>図11-1　区間は調査ごとに動く。約95%がμを捉える（一部は外れる）</figcaption>
+    </figure>
+
+    <h3>11-2　母平均の信頼区間（母分散σ²が既知）</h3>
+    <div class="formula"><span class="lbl">CI (σ known)</span><var>x̄</var> − <var>z</var>・(σ⁄√n) ＜ μ ＜ <var>x̄</var> ＋ <var>z</var>・(σ⁄√n)</div>
+    <table>
+      <tr><th>信頼度</th><th class="c">使うz</th></tr>
+      <tr><td>90%</td><td class="c">1.645</td></tr>
+      <tr><td>95%</td><td class="c">1.96</td></tr>
+      <tr><td>99%</td><td class="c">2.576</td></tr>
+    </table>
+
+    <h3>11-3　母平均の信頼区間（母分散σ²が未知）</h3>
+    <p>現実には母分散は分かりません。その場合、<strong>標本から計算した不偏分散</strong>を使い、zの代わりに<strong>t分布</strong>の値を使います。</p>
+    <div class="formula"><span class="lbl">CI (σ unknown)</span><var>x̄</var> − <var>t</var>・(<var>u</var>⁄√n) ＜ μ ＜ <var>x̄</var> ＋ <var>t</var>・(<var>u</var>⁄√n)</div>
+    <p>ここで <var>u</var> は不偏分散の平方根（標本標準偏差）。<var>t</var> は<strong>自由度 n−1</strong> のt分布の値（数表から読む）。</p>
+    <div class="note"><strong>使い分けの判断：</strong>母分散σ²が既知→<strong>z（正規分布）</strong>。未知（普通はこちら）→<strong>t分布・自由度 n−1</strong>。ただしnが十分大きい（n≧30程度）とt分布はzにほぼ一致します。</div>
+
+    <h3>11-4　母比率の信頼区間</h3>
+    <p>「内閣支持率」「不良品率」など割合の推定。標本比率を <var>p̂</var>（ピーハット）とすると：</p>
+    <div class="formula"><span class="lbl">CI (proportion)</span><var>p̂</var> ± <var>z</var>・√[ <var>p̂</var>(1−<var>p̂</var>) ⁄ <var>n</var> ]</div>
+    <p>例：1000人中600人が支持 → p̂＝0.6。95%信頼区間は 0.6 ± 1.96×√(0.6×0.4/1000) ≒ 0.6 ± 0.030、つまり約57%〜63%。</p>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第12章 ===== -->
+  <article class="chapter page-break" id="ch12">
+    <div class="chapter-head"><span class="kicker">Chapter 12</span><h2>仮説検定の考え方</h2></div>
+    <p>「この主張は統計的に正しいといえるか？」を判断する手続き。2級の最大の山場です。考え方を丁寧に押さえましょう。</p>
+
+    <h3>12-1　検定の基本ロジック</h3>
+    <p>検定は「背理法」に似ています。<strong>否定したい主張をいったん正しいと仮定し、それだと矛盾（めったに起きないこと）が起きると示す</strong>のです。</p>
+    <figure>
+      <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="検定の手順フロー">
+        <g font-size="12" text-anchor="middle">
+          <rect x="20" y="70" width="105" height="50" rx="10" fill="#fff" stroke="#2f7d4f" stroke-width="2"/><text x="72" y="92" fill="#1a2620">①仮説を</text><text x="72" y="108" fill="#1a2620">立てる</text>
+          <rect x="160" y="70" width="105" height="50" rx="10" fill="#fff" stroke="#2f7d4f" stroke-width="2"/><text x="212" y="92" fill="#1a2620">②有意水準</text><text x="212" y="108" fill="#1a2620">αを決める</text>
+          <rect x="300" y="70" width="105" height="50" rx="10" fill="#fff" stroke="#2f7d4f" stroke-width="2"/><text x="352" y="92" fill="#1a2620">③統計量を</text><text x="352" y="108" fill="#1a2620">計算</text>
+          <rect x="445" y="70" width="120" height="50" rx="10" fill="#2f7d4f"/><text x="505" y="92" fill="#fff">④判定</text><text x="505" y="108" fill="#fff">（棄却 / 採択）</text>
+        </g>
+        <g stroke="#c0461f" stroke-width="2.5" marker-end="url(#ar12)">
+          <line x1="127" y1="95" x2="158" y2="95"/><line x1="267" y1="95" x2="298" y2="95"/><line x1="407" y1="95" x2="443" y2="95"/>
+        </g>
+        <defs><marker id="ar12" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c0461f"/></marker></defs>
+      </svg>
+      <figcaption>図12-1　検定の4ステップ</figcaption>
+    </figure>
+    <ol class="body">
+      <li><strong>帰無仮説 H₀</strong>：「差がない」「効果がない」という、否定したい仮説。</li>
+      <li><strong>対立仮説 H₁</strong>：「差がある」「効果がある」という、本当に主張したい仮説。</li>
+      <li><strong>有意水準 α</strong>：通常5%（0.05）か1%。「これ以下なら珍しすぎる」という基準。</li>
+      <li><strong>検定統計量</strong>：データからz値やt値を計算。</li>
+      <li><strong>判定</strong>：珍しすぎれば H₀ を棄却（捨てる）。</li>
+    </ol>
+
+    <h3>12-2　p値（ピーち）</h3>
+    <div class="note"><strong>p値とは：</strong>「帰無仮説が正しいと仮定したとき、観測されたデータ（以上に極端なこと）が起こる確率」。<br><strong>p値 ＜ 有意水準α（例:0.05）→ 帰無仮説を棄却</strong>（＝対立仮説を採用、「有意差あり」）。p値が小さい＝「帰無仮説が正しいとすると、こんなデータはめったに出ない＝帰無仮説がおかしい」と判断します。</div>
+
+    <h3>12-3　両側検定と片側検定</h3>
+    <table>
+      <tr><th></th><th>両側検定</th><th>片側検定</th></tr>
+      <tr><td>対立仮説</td><td>μ ≠ μ₀（違う）</td><td>μ ＞ μ₀ または μ ＜ μ₀</td></tr>
+      <tr><td>5%の棄却域</td><td>両端に2.5%ずつ（z＝±1.96）</td><td>片端に5%（z＝1.645）</td></tr>
+    </table>
+
+    <h3>12-4　第1種・第2種の過誤（頻出）</h3>
+    <p>検定は確率にもとづく判断なので、間違えることがあります。間違い方は2種類です。</p>
+    <table>
+      <tr><th></th><th>H₀は本当は正しい</th><th>H₀は本当は誤り</th></tr>
+      <tr><td><strong>H₀を棄却</strong></td><td>第1種の過誤（α）<br>「あわてんぼうの誤り」</td><td>正しい判断 ○</td></tr>
+      <tr><td><strong>H₀を採択</strong></td><td>正しい判断 ○</td><td>第2種の過誤（β）<br>「ぼんやりの誤り」</td></tr>
+    </table>
+    <ul>
+      <li><strong>第1種の過誤：</strong>本当は差がないのに「差がある」と言う誤り。確率はα。</li>
+      <li><strong>第2種の過誤：</strong>本当は差があるのに「差がない」と見逃す誤り。確率はβ。</li>
+      <li><strong>検出力 ＝ 1 − β：</strong>本当に差があるとき、正しく検出できる力。</li>
+    </ul>
+    <blockquote>αを小さくしすぎる（厳しくする）と、今度はβが大きくなる（見逃しが増える）。両者はトレードオフの関係です。</blockquote>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第13章 ===== -->
+  <article class="chapter page-break" id="ch13">
+    <div class="chapter-head"><span class="kicker">Chapter 13</span><h2>いろいろな検定（z・t・χ²・F）</h2></div>
+    <p>検定は「場面ごとに使う統計量の型」が決まっています。代表的なものを押さえましょう。</p>
+
+    <figure>
+      <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="両側検定の棄却域">
+        <line x1="40" y1="160" x2="560" y2="160" stroke="#1a2620"/>
+        <path d="M50,158 C200,158 215,50 300,50 C385,50 400,158 550,158" fill="rgba(47,125,79,.12)" stroke="#2f7d4f" stroke-width="2.5"/>
+        <path d="M50,158 C120,158 130,140 150,135 L150,158 Z" fill="rgba(192,70,31,.4)"/>
+        <path d="M550,158 C480,158 470,140 450,135 L450,158 Z" fill="rgba(192,70,31,.4)"/>
+        <line x1="150" y1="160" x2="150" y2="120" stroke="#c0461f" stroke-width="2"/>
+        <line x1="450" y1="160" x2="450" y2="120" stroke="#c0461f" stroke-width="2"/>
+        <text x="150" y="112" text-anchor="middle" font-size="11" fill="#c0461f">−1.96</text>
+        <text x="450" y="112" text-anchor="middle" font-size="11" fill="#c0461f">+1.96</text>
+        <text x="95" y="185" text-anchor="middle" font-size="11" fill="#c0461f">棄却域2.5%</text>
+        <text x="505" y="185" text-anchor="middle" font-size="11" fill="#c0461f">棄却域2.5%</text>
+        <text x="300" y="185" text-anchor="middle" font-size="11" fill="#2f7d4f">採択域（95%）</text>
+      </svg>
+      <figcaption>図13-1　5%両側検定。統計量が±1.96の外なら帰無仮説を棄却</figcaption>
+    </figure>
+
+    <h3>13-1　母平均の検定（母分散既知：z検定）</h3>
+    <div class="formula"><span class="lbl">z-TEST</span><var>z</var> ＝ ( <var>x̄</var> − <var>μ</var><span class="sub">0</span> ) ÷ ( σ⁄√<var>n</var> )</div>
+    <p>計算したzが±1.96（5%両側）の外なら帰無仮説を棄却します。</p>
+
+    <h3>13-2　母平均の検定（母分散未知：t検定）</h3>
+    <div class="formula"><span class="lbl">t-TEST</span><var>t</var> ＝ ( <var>x̄</var> − <var>μ</var><span class="sub">0</span> ) ÷ ( <var>u</var>⁄√<var>n</var> )　（自由度 <var>n</var>−1）</div>
+
+    <h3>13-3　母比率の検定</h3>
+    <div class="formula"><span class="lbl">PROPORTION</span><var>z</var> ＝ ( <var>p̂</var> − <var>p</var><span class="sub">0</span> ) ÷ √[ <var>p</var><span class="sub">0</span>(1−<var>p</var><span class="sub">0</span>) ⁄ <var>n</var> ]</div>
+
+    <h3>13-4　2標本の平均の差の検定</h3>
+    <p>2グループ（例：A組とB組の平均点）に差があるかを調べます。母分散が等しいと仮定できる場合は両群をまとめた分散（プールした分散）でt検定。「対応あり（同じ人の前後）」と「対応なし（別グループ）」で方法が分かれる点に注意します。</p>
+
+    <h3>13-5　カイ二乗（χ²）検定</h3>
+    <h4>適合度の検定</h4>
+    <p>「観測度数が理論（期待）どおりか」を調べます。例：サイコロの各目が均等に出ているか。</p>
+    <div class="formula"><span class="lbl">CHI-SQUARE</span>χ² ＝ Σ (観測度数 − 期待度数)² ÷ 期待度数</div>
+    <h4>独立性の検定（クロス集計表）</h4>
+    <p>2つのカテゴリー変数に関係があるか・独立かを調べます（例：「性別」と「商品の好み」）。</p>
+    <div class="formula"><span class="lbl">EXPECTED</span>期待度数 ＝ (行合計 × 列合計) ÷ 総計　／　自由度 ＝ (行−1)(列−1)</div>
+    <p>χ²が臨界値より大きければ「独立でない（関連あり）」と結論。χ²は必ず0以上で、観測と期待が一致すれば0です。</p>
+
+    <h3>13-6　分散分析（ANOVA）とF検定</h3>
+    <p>3つ以上のグループの平均差を一度に検定する方法。データのばらつきを<strong>群間変動</strong>（グループの違い）と<strong>群内変動</strong>（偶然の誤差）に分け、その比＝<strong>F値</strong>を見ます。</p>
+    <div class="formula"><span class="lbl">F-TEST</span>F ＝ (群間の平均平方) ÷ (群内の平均平方)</div>
+    <p>F値が大きい＝グループ間の差が誤差より大きい＝「平均に差がある」と判断。回帰分析でも、傾きの検定（t検定）や全体の検定（F検定）が使われ、出力表のp値が0.05未満なら「有意」と読みます。</p>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第IV部 扉 ===== -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART IV</div><h2>仕上げ</h2></div>
+  </section>
+
+  <!-- ===== 第14章 ===== -->
+  <article class="chapter" id="ch14">
+    <div class="chapter-head"><span class="kicker">Chapter 14</span><h2>直前チェック＆重要公式まとめ</h2></div>
+
+    <h3>14-1　絶対暗記の数字</h3>
+    <table>
+      <tr><th>信頼度 ／ 有意水準</th><th class="c">使う z 値（両側）</th></tr>
+      <tr><td>90% ／ 10%</td><td class="c">1.645</td></tr>
+      <tr><td>95% ／ 5%</td><td class="c">1.96</td></tr>
+      <tr><td>99% ／ 1%</td><td class="c">2.576</td></tr>
+    </table>
+
+    <h3>14-2　重要公式 早見表</h3>
+    <table>
+      <tr><th>項目</th><th>公式</th></tr>
+      <tr><td>分散</td><td>(1/n)Σ(xᵢ−x̄)² ＝ 2乗の平均 − 平均の2乗</td></tr>
+      <tr><td>相関係数</td><td>r ＝ s<sub>xy</sub> ⁄ (s<sub>x</sub>s<sub>y</sub>)、−1≦r≦1</td></tr>
+      <tr><td>回帰の傾き</td><td>b ＝ s<sub>xy</sub> ⁄ s<sub>x</sub>²、直線は(x̄,ȳ)を通る</td></tr>
+      <tr><td>標準化</td><td>z ＝ (x−μ)/σ</td></tr>
+      <tr><td>二項分布</td><td>平均 np、分散 np(1−p)</td></tr>
+      <tr><td>ポアソン分布</td><td>平均 ＝ 分散 ＝ λ</td></tr>
+      <tr><td>標準誤差</td><td>σ ⁄ √n</td></tr>
+      <tr><td>母平均の信頼区間</td><td>x̄ ± z・σ/√n（σ未知ならt・u/√n）</td></tr>
+      <tr><td>母比率の信頼区間</td><td>p̂ ± z・√{p̂(1−p̂)/n}</td></tr>
+      <tr><td>独立性の検定・自由度</td><td>(行−1)(列−1)</td></tr>
+    </table>
+
+    <h3>14-3　試験前夜の最終確認</h3>
+    <blockquote>
+      ・分散の係数は2乗（V(aX)＝a²V(X)）、定数の足し算は分散に効かない。<br>
+      ・母分散が未知ならt分布（自由度 n−1）。<br>
+      ・相関と因果は別物。相関係数は直線関係しか測らない。<br>
+      ・p値＜αで帰無仮説を棄却。<br>
+      ・第1種の過誤＝差がないのに「ある」と誤る（確率α）。
+    </blockquote>
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第15章 練習問題 ===== -->
+  <article class="chapter page-break" id="ch15">
+    <div class="chapter-head"><span class="kicker">Chapter 15</span><h2>総合練習問題（答えはポップで確認）</h2></div>
+    <p>統計検定2級の出題範囲に沿って、<strong>全100問</strong>を14ジャンルに分けて用意しました。まず自分で解き、解けたら「答えと解き方を見る」ボタンで考え方を確認しましょう。<strong>先に答えを見ないこと</strong>が、力をつける最大のコツです。</p>
+    <div class="quiz-info"><b>全100問の構成：</b>① データ・尺度 ② 代表値 ③ 散らばり ④ 箱ひげ図 ⑤ 相関・回帰 ⑥ 確率の基礎 ⑦ 条件付き確率・ベイズ ⑧ 確率変数・期待値 ⑨ 二項・ポアソン ⑩ 正規分布 ⑪ 標本分布・中心極限定理 ⑫ 区間推定 ⑬ 仮説検定 ⑭ カイ二乗・分散分析。下のボタンでジャンルを絞り込めます。</div>
+
+    <figure>
+      <svg viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="解く→確認の流れ">
+        <rect x="40" y="40" width="150" height="44" rx="12" fill="#fff" stroke="#2f7d4f" stroke-width="2"/><text x="115" y="68" text-anchor="middle" font-size="14" fill="#1a2620">自力で解く</text>
+        <rect x="240" y="40" width="150" height="44" rx="12" fill="#fff" stroke="#2f7d4f" stroke-width="2"/><text x="315" y="68" text-anchor="middle" font-size="14" fill="#1a2620">ボタンで確認</text>
+        <rect x="440" y="40" width="150" height="44" rx="12" fill="#2f7d4f"/><text x="515" y="68" text-anchor="middle" font-size="14" fill="#fff">理解が定着</text>
+        <g stroke="#c0461f" stroke-width="2.5" marker-end="url(#ar15)"><line x1="192" y1="62" x2="238" y2="62"/><line x1="392" y1="62" x2="438" y2="62"/></g>
+        <defs><marker id="ar15" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c0461f"/></marker></defs>
+      </svg>
+      <figcaption>図15-1　学習効果は「自力で解いてから確認」で最大になる</figcaption>
+    </figure>
+
+    <div class="quiz-filter" id="quiz-filter"></div>
+    <div id="quiz-container"></div>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <footer style="text-align:center;margin-top:80px;padding-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;">
+    統計検定2級 完全合格テキスト ・ v1.0<br>
+    <span style="font-family:'JetBrains Mono',monospace;">このテキストを繰り返し読み、練習問題を自力で解けるようにすれば、合格は確実に近づきます。試験形式・出題範囲・受験ルールは変わりうるため、受験前に公式の最新情報をご確認ください。頑張ってください！</span>
+  </footer>
+
+</div>
+
+<!-- ===== 答えモーダル（共通・1つ） ===== -->
+<div class="modal-overlay" id="ans-modal">
+  <div class="modal-box">
+    <h4 id="ans-title"></h4>
+    <div class="q-restate" id="ans-q"></div>
+    <div id="ans-body"></div>
+    <div class="ans-final" id="ans-final"></div>
+    <button class="close-btn" onclick="closeAns()">閉じる</button>
+  </div>
+</div>
+
+<script>
+/* ===== 練習問題データ（全100問） =====
+   cat: ジャンル名 / q: 問題文 / sol: 解き方(HTML) / ans: 最終解答 */
+const PROBLEMS = [
+/* ① データ・尺度 */
+{cat:"データ・尺度", q:"次のうち「比例尺度」はどれか。 ア:気温(℃)　イ:西暦　ウ:身長(cm)　エ:満足度(5段階)", sol:"比例尺度は0が「無」を意味し、比にも意味がある尺度。身長は0cmが「長さなし」を表し、170cmは85cmの2倍と言える。気温と西暦は0が任意（間隔尺度）、満足度は順序尺度。", ans:"ウ：身長(cm)"},
+{cat:"データ・尺度", q:"血液型（A・B・O・AB）は4つの尺度のうちどれか。", sol:"区別はできるが順序・間隔・原点に意味がない。これは名義尺度。", ans:"名義尺度"},
+{cat:"データ・尺度", q:"マラソン大会の「順位」は4つの尺度のうちどれか。", sol:"1位・2位…と順序には意味があるが、1位と2位の差と2位と3位の差が等しいとは限らない（間隔は不明）。これは順序尺度。", ans:"順序尺度"},
+{cat:"データ・尺度", q:"次のうち「連続型」の量的データはどれか。 ア:1日の来客数　イ:サイコロの目　ウ:体重　エ:世帯人数", sol:"連続型は小数を含め途切れなく値をとれる。体重は52.37kgのように連続。来客数・サイコロの目・世帯人数は数えられる離散型。", ans:"ウ：体重"},
+{cat:"データ・尺度", q:"「20℃は10℃の2倍暑い、とは言えない」のはなぜか。尺度の名前とともに答えよ。", sol:"℃は原点(0℃)が「温度の無」ではなく人為的に決めた基準点。原点が任意なので比に意味がない。これが間隔尺度の特徴。", ans:"間隔尺度で、原点が任意だから"},
+{cat:"データ・尺度", q:"ヒストグラムで、データを区切る各区間の真ん中の値を何というか。", sol:"区間（階級）の中央の値を階級値という。例えば50〜60点の階級値は55点。代表値の計算などに使う。", ans:"階級値"},
+/* ② 代表値 */
+{cat:"代表値", q:"データ 2, 4, 4, 6, 9 の平均値を求めよ。", sol:"合計 2+4+4+6+9 = 25。個数は5個。平均 = 25 ÷ 5 = 5。", ans:"5"},
+{cat:"代表値", q:"データ 2, 4, 4, 6, 9 の中央値を求めよ。", sol:"小さい順に並べると 2,4,4,6,9。個数5（奇数）なので真ん中の3番目の値。", ans:"4"},
+{cat:"代表値", q:"データ 2, 4, 4, 6, 9 の最頻値を求めよ。", sol:"最も多く現れる値。4が2回で最多。", ans:"4"},
+{cat:"代表値", q:"データ 1, 2, 3, 4, 100 で、平均値と中央値はどちらが大きいか。", sol:"平均 = (1+2+3+4+100)/5 = 110/5 = 22。中央値 = 3。100という外れ値が平均を引き上げる。", ans:"平均値（22）＞中央値（3）"},
+{cat:"代表値", q:"右に裾が長い分布（年収など）では、平均値・中央値・最頻値の大小関係はどうなるか。", sol:"一部の大きな値が平均を引き上げるため、最頻値＜中央値＜平均値となる。", ans:"最頻値 ＜ 中央値 ＜ 平均値"},
+{cat:"代表値", q:"あるクラスの平均点は60点だった。全員に一律5点を加えると、新しい平均点は何点か。", sol:"全データに定数cを足すと平均もcだけ増える。60 + 5 = 65点。", ans:"65点"},
+/* ③ 散らばり */
+{cat:"散らばり", q:"データ 2, 4, 6, 8, 10 の平均値を求めよ。", sol:"合計 30 ÷ 5 = 6。", ans:"6"},
+{cat:"散らばり", q:"データ 2, 4, 6, 8, 10 の分散（n で割る標本分散）を求めよ。", sol:"平均6。偏差 -4,-2,0,2,4。2乗 16,4,0,4,16=40。分散 = 40 ÷ 5 = 8。", ans:"8"},
+{cat:"散らばり", q:"データ 2, 4, 6, 8, 10 の標準偏差を求めよ（分散は8）。", sol:"標準偏差 = √分散 = √8 = 2√2 ≒ 2.83。", ans:"√8 ≒ 2.83"},
+{cat:"散らばり", q:"データ 2, 4, 6, 8, 10 の範囲（レンジ）を求めよ。", sol:"範囲 = 最大値 − 最小値 = 10 − 2 = 8。", ans:"8"},
+{cat:"散らばり", q:"あるデータの標準偏差は3だった。全データを2倍すると標準偏差はいくつになるか。", sol:"全データをa倍すると標準偏差は|a|倍。分散はa²倍。標準偏差 = 3 × 2 = 6。", ans:"6"},
+{cat:"散らばり", q:"あるデータの分散は20だった。全データに10を加えると分散はいくつになるか。", sol:"定数を足しても散らばりは変わらない。V(X+b)=V(X)。分散は20のまま。", ans:"20（変わらない）"},
+{cat:"散らばり", q:"データ 2, 4, 6, 8, 10（偏差平方和40）の不偏分散を求めよ。", sol:"不偏分散は n−1 で割る。40 ÷ (5−1) = 40 ÷ 4 = 10。母分散の推定に使う。", ans:"10"},
+{cat:"散らばり", q:"平均50、標準偏差5のデータの変動係数（CV）を求めよ。", sol:"CV = 標準偏差 ÷ 平均 = 5 ÷ 50 = 0.1（10%）。単位の異なるデータの相対的ばらつき比較に使う。", ans:"0.1（10%）"},
+/* ④ 箱ひげ図 */
+{cat:"箱ひげ図", q:"データ 1,3,5,7,9,11,13（n=7）の中央値を求めよ。", sol:"真ん中（4番目）の値。", ans:"7"},
+{cat:"箱ひげ図", q:"データ 1,3,5,7,9,11,13 の第1四分位数 Q1 を求めよ。", sol:"中央値7を除いた下半分 1,3,5 の中央値。", ans:"3"},
+{cat:"箱ひげ図", q:"データ 1,3,5,7,9,11,13 の第3四分位数 Q3 を求めよ。", sol:"上半分 9,11,13 の中央値。", ans:"11"},
+{cat:"箱ひげ図", q:"Q1=3、Q3=11 のとき、四分位範囲（IQR）を求めよ。", sol:"IQR = Q3 − Q1 = 11 − 3 = 8。箱ひげ図の箱の幅にあたる。", ans:"8"},
+{cat:"箱ひげ図", q:"Q3=11、IQR=8 のとき、上側の外れ値の境界はいくつか。", sol:"上側境界 = Q3 + 1.5×IQR = 11 + 1.5×8 = 11 + 12 = 23。これより大きい値が外れ値候補。", ans:"23"},
+/* ⑤ 相関・回帰 */
+{cat:"相関・回帰", q:"相関係数 r の取りうる値の範囲を答えよ。", sol:"相関係数は −1 以上 +1 以下に標準化されている。−1≦r≦1。", ans:"−1 ≦ r ≦ 1"},
+{cat:"相関・回帰", q:"相関係数が r = 0.9 のとき、2変数の関係をどう表現できるか。", sol:"+1に近いほど強い正の相関。0.9は強い正の相関を表す（片方が増えるともう片方も増える傾向が強い）。", ans:"強い正の相関"},
+{cat:"相関・回帰", q:"「アイスの売上」と「水難事故の件数」には正の相関がある。これは一方が他方の原因と言えるか。", sol:"言えない。両方とも「気温（夏）」という共通の原因によって増える疑似相関。相関≠因果。", ans:"言えない（疑似相関・共通原因は気温）"},
+{cat:"相関・回帰", q:"共分散 sxy=12、xの標準偏差 sx=4、yの標準偏差 sy=5 のとき相関係数 r を求めよ。", sol:"r = sxy ÷ (sx·sy) = 12 ÷ (4×5) = 12 ÷ 20 = 0.6。", ans:"0.6"},
+{cat:"相関・回帰", q:"共分散 sxy=12、xの分散 sx²=16 のとき、回帰直線 y=a+bx の傾き b を求めよ。", sol:"傾き b = sxy ÷ sx² = 12 ÷ 16 = 0.75。", ans:"0.75"},
+{cat:"相関・回帰", q:"回帰直線は必ずある1点を通る。その点はどこか。", sol:"回帰直線は必ず平均の点（x̄, ȳ）を通る。検算に使える。", ans:"（x̄, ȳ）"},
+{cat:"相関・回帰", q:"単回帰分析で相関係数が r=0.8 のとき、決定係数 R² を求めよ。", sol:"単回帰では R² = r²。0.8² = 0.64。データの64%を回帰で説明できる、と解釈する。", ans:"0.64"},
+{cat:"相関・回帰", q:"散布図のxの値をすべて2倍した（単位変換した）とき、相関係数の値は変わるか。", sol:"相関係数は正の線形変換に対して不変。大きさも符号も変わらない。", ans:"変わらない"},
+/* ⑥ 確率の基礎 */
+{cat:"確率の基礎", q:"サイコロを1回投げて偶数の目が出る確率を求めよ。", sol:"偶数は2,4,6の3通り。全6通り。3/6 = 1/2。", ans:"1/2"},
+{cat:"確率の基礎", q:"サイコロを2個投げて、出目の和が7になる確率を求めよ。", sol:"和7は (1,6)(2,5)(3,4)(4,3)(5,2)(6,1) の6通り。全36通り。6/36 = 1/6。", ans:"1/6"},
+{cat:"確率の基礎", q:"コインを3回投げて、3回とも表が出る確率を求めよ。", sol:"各回1/2で独立。(1/2)³ = 1/8。", ans:"1/8"},
+{cat:"確率の基礎", q:"52枚のトランプから1枚引くとき、ハートが出る確率を求めよ。", sol:"ハートは13枚。13/52 = 1/4。", ans:"1/4"},
+{cat:"確率の基礎", q:"互いに排反な事象で P(A)=0.3、P(B)=0.4 のとき P(A∪B) を求めよ。", sol:"排反なら同時に起きないので加法定理は P(A∪B)=P(A)+P(B)=0.3+0.4=0.7。", ans:"0.7"},
+{cat:"確率の基礎", q:"P(A)=0.5、P(B)=0.4、P(A∩B)=0.2 のとき P(A∪B) を求めよ。", sol:"加法定理 P(A∪B)=P(A)+P(B)−P(A∩B)=0.5+0.4−0.2=0.7。", ans:"0.7"},
+{cat:"確率の基礎", q:"独立な事象で P(A)=0.6、P(B)=0.5 のとき P(A∩B) を求めよ。", sol:"独立なら乗法定理は P(A∩B)=P(A)×P(B)=0.6×0.5=0.3。", ans:"0.3"},
+{cat:"確率の基礎", q:"コインを2回投げて、少なくとも1回表が出る確率を求めよ。", sol:"余事象（2回とも裏）を使う。1 − (1/2)² = 1 − 1/4 = 3/4。", ans:"3/4"},
+/* ⑦ 条件付き確率・ベイズ */
+{cat:"条件付き確率・ベイズ", q:"P(A∩B)=0.2、P(A)=0.5 のとき、条件付き確率 P(B|A) を求めよ。", sol:"P(B|A) = P(A∩B) ÷ P(A) = 0.2 ÷ 0.5 = 0.4。", ans:"0.4"},
+{cat:"条件付き確率・ベイズ", q:"赤玉3個・白玉2個の袋から、戻さずに2個取り出す。2個とも赤の確率を求めよ。", sol:"1個目が赤 3/5。2個目も赤（残り赤2/全4）2/4。掛けて 3/5 × 2/4 = 6/20 = 3/10。", ans:"3/10"},
+{cat:"条件付き確率・ベイズ", q:"ある病気の有病率は1%。検査の感度（病気の人が陽性）は90%、健康な人が陽性になる確率は5%。陽性のとき本当に病気である確率を求めよ。", sol:"ベイズの定理。分子 = 0.01×0.9 = 0.009。分母 = 0.01×0.9 + 0.99×0.05 = 0.009 + 0.0495 = 0.0585。0.009 ÷ 0.0585 ≒ 0.154。", ans:"約15.4%"},
+{cat:"条件付き確率・ベイズ", q:"製品を機械A(全体の60%)・B(40%)が作る。不良率はAが2%、Bが3%。取り出した不良品がA製である確率を求めよ。", sol:"分子 = 0.6×0.02 = 0.012。分母 = 0.6×0.02 + 0.4×0.03 = 0.012 + 0.012 = 0.024。0.012 ÷ 0.024 = 0.5。", ans:"0.5（50%）"},
+{cat:"条件付き確率・ベイズ", q:"事象AとBが独立のとき、P(A|B) は何に等しいか。", sol:"独立なら、Bが起きてもAの確率は変わらない。P(A|B) = P(A)。", ans:"P(A)"},
+/* ⑧ 確率変数・期待値 */
+{cat:"確率変数・期待値", q:"サイコロを1回投げて出る目の期待値を求めよ。", sol:"E(X) = (1+2+3+4+5+6)×(1/6) = 21/6 = 3.5。", ans:"3.5"},
+{cat:"確率変数・期待値", q:"確率変数Xが 0を確率0.5、1を確率0.3、2を確率0.2 でとる。E(X) を求めよ。", sol:"E(X) = 0×0.5 + 1×0.3 + 2×0.2 = 0 + 0.3 + 0.4 = 0.7。", ans:"0.7"},
+{cat:"確率変数・期待値", q:"上の確率変数X（E(X)=0.7）について分散 V(X) を求めよ。", sol:"E(X²) = 0²×0.5 + 1²×0.3 + 2²×0.2 = 0.3 + 0.8 = 1.1。V(X) = E(X²) − {E(X)}² = 1.1 − 0.49 = 0.61。", ans:"0.61"},
+{cat:"確率変数・期待値", q:"E(X)=0.7 のとき、E(2X+3) を求めよ。", sol:"E(aX+b) = aE(X)+b = 2×0.7 + 3 = 1.4 + 3 = 4.4。", ans:"4.4"},
+{cat:"確率変数・期待値", q:"V(X)=0.61 のとき、V(2X+3) を求めよ。", sol:"V(aX+b) = a²V(X)。定数3は効かず、係数2は2乗。4 × 0.61 = 2.44。", ans:"2.44"},
+{cat:"確率変数・期待値", q:"1枚1000円のくじ。確率1/100で1万円が当たり、それ以外は0円。賞金の期待値を求めよ。", sol:"E = 10000 × (1/100) + 0 × (99/100) = 100円。購入額1000円なので期待損益は −900円。", ans:"賞金の期待値100円（期待損益 −900円）"},
+{cat:"確率変数・期待値", q:"E(X)=2、E(Y)=3 のとき E(X+Y) を求めよ。", sol:"期待値は独立でなくても和に分けられる。E(X+Y)=E(X)+E(Y)=2+3=5。", ans:"5"},
+{cat:"確率変数・期待値", q:"独立な確率変数で V(X)=4、V(Y)=9 のとき V(X+Y) を求めよ。", sol:"独立なら分散も足せる。V(X+Y)=V(X)+V(Y)=4+9=13。", ans:"13"},
+/* ⑨ 二項・ポアソン */
+{cat:"二項・ポアソン", q:"二項分布 B(10, 0.3) に従う確率変数の平均（期待値）を求めよ。", sol:"二項分布の平均は np = 10 × 0.3 = 3。", ans:"3"},
+{cat:"二項・ポアソン", q:"二項分布 B(10, 0.3) の分散を求めよ。", sol:"二項分布の分散は np(1−p) = 10 × 0.3 × 0.7 = 2.1。", ans:"2.1"},
+{cat:"二項・ポアソン", q:"コインを5回投げて表がちょうど3回出る確率を求めよ。", sol:"B(5,0.5)。P = ₅C₃ × (0.5)³ × (0.5)² = 10 × (1/32) = 10/32 = 5/16。", ans:"5/16 ≒ 0.3125"},
+{cat:"二項・ポアソン", q:"不良率0.1の製品を20個検査するとき、不良品の個数の期待値を求めよ。", sol:"B(20, 0.1)。平均 = np = 20 × 0.1 = 2個。", ans:"2個"},
+{cat:"二項・ポアソン", q:"ポアソン分布で λ=3 のとき、平均と分散をそれぞれ求めよ。", sol:"ポアソン分布は平均=分散=λ。どちらも3。", ans:"平均3、分散3"},
+{cat:"二項・ポアソン", q:"1時間に平均2件かかってくる電話がポアソン分布に従うとき、ある1時間に1件もかかってこない確率を求めよ（e⁻²≒0.135）。", sol:"P(X=0) = e^(−λ) λ⁰ / 0! = e⁻² = 0.135。", ans:"約0.135（13.5%）"},
+{cat:"二項・ポアソン", q:"二項分布を正規分布で近似してよいのは、おおよそどんな条件のときか。", sol:"np と n(1−p) がともに十分大きい（目安として5以上）とき、二項分布は正規分布で近似できる。", ans:"np と n(1−p) がともに大きい（5以上が目安）"},
+{cat:"二項・ポアソン", q:"二項分布 B(100, 0.5) の標準偏差を求めよ。", sol:"分散 = np(1−p) = 100 × 0.5 × 0.5 = 25。標準偏差 = √25 = 5。", ans:"5"},
+/* ⑩ 正規分布 */
+{cat:"正規分布", q:"N(50, 10²) に従うデータで、x=60 を標準化した z 値を求めよ。", sol:"z = (x − μ)/σ = (60 − 50)/10 = 1.0。", ans:"z = 1.0"},
+{cat:"正規分布", q:"N(50, 10²) に従うデータで、x=35 を標準化した z 値を求めよ。", sol:"z = (35 − 50)/10 = −15/10 = −1.5。", ans:"z = −1.5"},
+{cat:"正規分布", q:"標準正規分布で P(Z < 0) はいくつか。", sol:"標準正規分布は平均0で左右対称。0より小さい確率はちょうど半分。", ans:"0.5"},
+{cat:"正規分布", q:"正規分布で、μ±2σ の範囲に入るデータは約何%か。", sol:"68-95-99.7ルールより、μ±2σには約95%（正確には1.96σで95%）。", ans:"約95%"},
+{cat:"正規分布", q:"偏差値70は、標準化した z 値でいくつにあたるか。", sol:"偏差値 = 50 + 10z。70 = 50 + 10z → z = 2。平均より2σ上。", ans:"z = 2"},
+{cat:"正規分布", q:"テストの得点が N(60, 10²) に従うとき、70点以上の生徒は全体の約何%か（P(Z>1)≒0.159）。", sol:"z = (70−60)/10 = 1。上側確率 P(Z>1) ≒ 0.159。約16%。", ans:"約16%"},
+{cat:"正規分布", q:"IQが N(100, 15²) に従うとき、130以上の人は全体の約何%か（P(Z>2)≒0.023）。", sol:"z = (130−100)/15 = 2。P(Z>2) ≒ 0.023。約2.3%。", ans:"約2.3%"},
+{cat:"正規分布", q:"標準正規分布で P(−1.96 < Z < 1.96) はいくつか。", sol:"両側に2.5%ずつ残る位置が±1.96。中央には 1 − 0.05 = 0.95。", ans:"0.95（95%）"},
+{cat:"正規分布", q:"身長が N(170, 5²) に従うとき、165cm〜175cmの人は約何%か。", sol:"165 → z=(165−170)/5=−1、175 → z=+1。μ±1σの範囲なので約68%。", ans:"約68%"},
+/* ⑪ 標本分布・中心極限定理 */
+{cat:"標本分布・CLT", q:"母標準偏差σ、標本サイズnのとき、標本平均の標準偏差（標準誤差）を表す式を答えよ。", sol:"標準誤差 SE = σ / √n。nが大きいほど小さくなる。", ans:"σ / √n"},
+{cat:"標本分布・CLT", q:"母標準偏差σ=10、標本サイズn=100 のときの標準誤差を求めよ。", sol:"SE = σ/√n = 10/√100 = 10/10 = 1。", ans:"1"},
+{cat:"標本分布・CLT", q:"標本サイズnを4倍にすると、標準誤差は元の何倍になるか。", sol:"SE = σ/√n。nが4倍 → √nは2倍 → SEは 1/2 倍。", ans:"1/2倍"},
+{cat:"標本分布・CLT", q:"中心極限定理は何を主張しているか、簡潔に述べよ。", sol:"元の母集団の分布の形によらず、標本サイズnが大きければ標本平均の分布は正規分布に近づく、という定理。", ans:"標本平均の分布が正規分布に近づく"},
+{cat:"標本分布・CLT", q:"母平均μ、母分散σ²の母集団から大きさnの標本をとるとき、標本平均 x̄ の期待値と分散はそれぞれ何か。", sol:"E(x̄)=μ（母平均に一致＝不偏）、V(x̄)=σ²/n（nで割られて小さくなる）。", ans:"期待値μ、分散σ²/n"},
+/* ⑫ 区間推定 */
+{cat:"区間推定", q:"母平均の95%信頼区間を作るとき使う z の値はいくつか。", sol:"95%信頼区間では両側に2.5%ずつ残る z = 1.96 を使う。", ans:"1.96"},
+{cat:"区間推定", q:"母平均の99%信頼区間を作るとき使う z の値はいくつか。", sol:"99%信頼区間では両側0.5%ずつ残る z = 2.576。", ans:"2.576"},
+{cat:"区間推定", q:"標本平均50、母標準偏差σ=10、n=100。母平均の95%信頼区間を求めよ。", sol:"SE = 10/√100 = 1。誤差幅 = 1.96×1 = 1.96。区間 = 50 ± 1.96 = 48.04 〜 51.96。", ans:"48.04 〜 51.96"},
+{cat:"区間推定", q:"信頼度を95%から99%に上げると、信頼区間の幅はどうなるか。", sol:"より確実に母平均を捉えるため z が大きくなる（1.96→2.576）。区間幅は広くなる。", ans:"広くなる"},
+{cat:"区間推定", q:"標本サイズnを大きくすると、信頼区間の幅はどうなるか。", sol:"誤差幅は z·σ/√n。nが大きいほど√nが大きく、幅は狭くなる（より精密）。", ans:"狭くなる"},
+{cat:"区間推定", q:"「母平均の95%信頼区間」の正しい解釈を述べよ。", sol:"同じ方法で標本抽出と区間作成を100回くり返せば、そのうち約95回はその区間が母平均を含む、という意味。「母平均がこの区間に95%の確率である」は誤り。", ans:"同じ調査を100回行えば約95回が母平均を含む区間"},
+{cat:"区間推定", q:"標本比率 p̂=0.5、n=400 のとき、母比率の95%信頼区間の誤差幅（±の部分）を求めよ。", sol:"SE = √(p̂(1−p̂)/n) = √(0.25/400) = √0.000625 = 0.025。誤差幅 = 1.96 × 0.025 = 0.049 ≒ 0.05。", ans:"約 ±0.05（±5%）"},
+{cat:"区間推定", q:"標本比率 p̂=0.4、n=100 のときの標準誤差を求めよ。", sol:"SE = √(p̂(1−p̂)/n) = √(0.4×0.6/100) = √0.0024 ≒ 0.049。", ans:"約0.049"},
+{cat:"区間推定", q:"母分散が未知で n=16 の標本から母平均を区間推定するとき、t分布の自由度はいくつか。", sol:"母平均のt推定の自由度は n−1 = 16−1 = 15。", ans:"15"},
+{cat:"区間推定", q:"信頼区間の幅を今の半分にするには、標本サイズnを何倍にすればよいか。", sol:"幅は 1/√n に比例。幅を半分にするには √n を2倍、つまりnを4倍にする。", ans:"4倍"},
+/* ⑬ 仮説検定 */
+{cat:"仮説検定", q:"仮説検定における「帰無仮説（H₀）」とはどんな仮説か。", sol:"「差がない」「効果がない」という、否定（棄却）したい立場の仮説。これを仮に正しいとして矛盾を探す。", ans:"差がない・効果がないとする仮説"},
+{cat:"仮説検定", q:"有意水準5%の片側検定で使う z の臨界値はいくつか。", sol:"片側5%は片端に5%。z = 1.645。", ans:"1.645"},
+{cat:"仮説検定", q:"有意水準5%の両側検定で使う z の臨界値はいくつか。", sol:"両側5%は両端に2.5%ずつ。z = ±1.96。", ans:"±1.96"},
+{cat:"仮説検定", q:"検定の結果 p値=0.03、有意水準α=0.05 だった。結論はどうなるか。", sol:"p値(0.03) ＜ α(0.05) なので帰無仮説を棄却。「有意差あり」と結論する。", ans:"帰無仮説を棄却（有意差あり）"},
+{cat:"仮説検定", q:"検定の結果 p値=0.08、有意水準α=0.05 だった。結論はどうなるか。", sol:"p値(0.08) ＞ α(0.05) なので帰無仮説は棄却できない。「有意差があるとは言えない」。", ans:"棄却できない（有意差があるとは言えない）"},
+{cat:"仮説検定", q:"「第1種の過誤」とはどんな誤りか。その確率は何で表されるか。", sol:"本当は正しい帰無仮説を誤って棄却する誤り（あわてんぼうの誤り）。確率は有意水準αに等しい。", ans:"真のH₀を棄却する誤り（確率α）"},
+{cat:"仮説検定", q:"「第2種の過誤」とはどんな誤りか。その確率の記号は何か。", sol:"本当は誤りの帰無仮説を見逃して採択する誤り（ぼんやりの誤り）。確率はβ。", ans:"偽のH₀を採択する誤り（確率β）"},
+{cat:"仮説検定", q:"検出力（検定力）は、第2種の過誤の確率βを用いてどう表されるか。", sol:"検出力は「本当に差があるとき正しく差を検出できる確率」。1 − β。", ans:"1 − β"},
+/* ⑭ カイ二乗・分散分析 */
+{cat:"カイ二乗・分散分析", q:"適合度検定で用いるカイ二乗統計量の式を答えよ（観測度数O、期待度数E）。", sol:"χ² = Σ (O − E)² / E。観測と期待のズレを期待度数で割って合計する。", ans:"χ² = Σ(O−E)²/E"},
+{cat:"カイ二乗・分散分析", q:"2行×3列のクロス集計表で独立性の検定を行うとき、自由度はいくつか。", sol:"自由度 = (行−1)(列−1) = (2−1)(3−1) = 1×2 = 2。", ans:"2"},
+{cat:"カイ二乗・分散分析", q:"サイコロを600回投げる。各目の出る期待度数はいくつか。", sol:"均等なら各目の確率1/6。期待度数 = 600 × 1/6 = 100。適合度検定の基準値になる。", ans:"各目100回"},
+{cat:"カイ二乗・分散分析", q:"3つ以上のグループの平均に差があるかを同時に検定する手法を何というか。また使う分布は何か。", sol:"分散分析（ANOVA）。群間変動と群内変動の比を見るのでF分布を使う。", ans:"分散分析（ANOVA）、F分布"},
+{cat:"カイ二乗・分散分析", q:"4つのグループの平均を比較する一元配置分散分析で、群間の自由度はいくつか。", sol:"群間自由度 = 群の数 − 1 = 4 − 1 = 3。", ans:"3"},
+{cat:"カイ二乗・分散分析", q:"回帰分析の出力で、ある説明変数の係数の p値が 0.01 だった。有意水準5%でこの変数についてどう判断するか。", sol:"p値(0.01) ＜ 0.05 なので、その係数は0でない＝その変数は統計的に有意（目的変数に影響している）と判断する。", ans:"統計的に有意（影響あり）と判断"},
+];
+
+/* ===== 描画 ===== */
+(function(){
+  const cats = [];
+  PROBLEMS.forEach(function(p){ if(cats.indexOf(p.cat)<0) cats.push(p.cat); });
+
+  // フィルタボタン
+  const fbox = document.getElementById('quiz-filter');
+  function makeBtn(label, cat){
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.dataset.cat = cat;
+    b.onclick = function(){ filterCat(cat, b); };
+    return b;
+  }
+  const allBtn = makeBtn('すべて('+PROBLEMS.length+')','__all__');
+  allBtn.classList.add('active');
+  fbox.appendChild(allBtn);
+  cats.forEach(function(c){
+    const cnt = PROBLEMS.filter(function(p){return p.cat===c;}).length;
+    fbox.appendChild(makeBtn(c+'('+cnt+')', c));
+  });
+
+  // 問題カード（連番付き）
+  const cont = document.getElementById('quiz-container');
+  let lastCat = null;
+  PROBLEMS.forEach(function(p, i){
+    p._no = i+1;
+    if(p.cat !== lastCat){
+      const h = document.createElement('h3');
+      h.className = 'quiz-cat-head';
+      h.dataset.cat = p.cat;
+      h.textContent = p.cat;
+      cont.appendChild(h);
+      lastCat = p.cat;
+    }
+    const card = document.createElement('div');
+    card.className = 'quiz';
+    card.dataset.cat = p.cat;
+    card.innerHTML =
+      '<span class="qtag"><span class="qno">Q'+(i+1)+'</span>　'+p.cat+'</span>'+
+      '<h4>'+p.q+'</h4>'+
+      '<button class="answer-btn">答えと解き方を見る ▶</button>';
+    card.querySelector('button').onclick = function(){ showAns(i); };
+    cont.appendChild(card);
+  });
+
+  window.filterCat = function(cat, btn){
+    document.querySelectorAll('#quiz-filter button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    const show = (cat === '__all__');
+    document.querySelectorAll('#quiz-container .quiz').forEach(function(el){
+      el.style.display = (show || el.dataset.cat===cat) ? '' : 'none';
+    });
+    document.querySelectorAll('#quiz-container .quiz-cat-head').forEach(function(el){
+      el.style.display = (show || el.dataset.cat===cat) ? '' : 'none';
+    });
+  };
+
+  window.showAns = function(i){
+    const p = PROBLEMS[i];
+    document.getElementById('ans-title').textContent = 'Q'+(i+1)+'　'+p.cat+'　解答・解説';
+    document.getElementById('ans-q').innerHTML = '<b>問題：</b>'+p.q;
+    document.getElementById('ans-body').innerHTML = '<p><strong>解き方：</strong></p><p>'+p.sol+'</p>';
+    document.getElementById('ans-final').innerHTML = '答え：'+p.ans;
+    const ov = document.getElementById('ans-modal');
+    ov.classList.add('show');
+    ov.querySelector('.modal-box').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  };
+  window.closeAns = function(){
+    document.getElementById('ans-modal').classList.remove('show');
+    document.body.style.overflow = '';
+  };
+})();
+
+/* モーダル：背景クリック・Escで閉じる */
+document.getElementById('ans-modal').addEventListener('click', function(e){
+  if(e.target === this){ closeAns(); }
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){ closeAns(); }
+});
+</script>
+</body>
+</html>

@@ -80,6 +80,33 @@ const books = [
   color: "red",
   date: "2026-06"
   },
+  {
+  title: "統計検定2級 完全合格テキスト",
+  subtitle: "初学者ゼロから合格まで ── 記述統計・確率・推定・検定を網羅",
+  file: "statistics_grade2_textbook.html",
+  level: "入門〜合格",
+  tags: ["統計検定2級", "統計学", "資格対策", "確率分布", "仮説検定", "区間推定"],
+  color: "green",
+  date: "2026-06"
+  },
+  {
+  title: "Sakana AI の思想と技術",
+  subtitle: "「AIのアベンジャーズ」をつくる日本発スタートアップ",
+  file: "sakana_ai_textbook.html",
+  level: "入門",
+  tags: ["Sakana AI", "デイビッド・ハ", "集合知", "RSI", "AI科学者", "日本のAI"],
+  color: "blue",
+  date: "2026-06"
+  },
+  {
+  title: "本当の休み方",
+  subtitle: "ストレスと自律神経を理解する ── ハードワーカーのための休養の教科書",
+  file: "true_rest_textbook.html",
+  level: "入門",
+  tags: ["休養", "ストレス", "自律神経", "ポリヴェーガル理論", "メンタルヘルス", "疲労回復", "セルフケア"],
+  color: "green",
+  date: "2026-06"
+  },
   /* ↓↓↓ 新しい教材はこの下にコピーして追加 ↓↓↓
   {
     title: "ここにタイトル",

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<!-- 教科書：本当の休み方 ── ストレスと自律神経を理解する（textbook-builder 準拠） -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>本当の休み方 ── ストレスと自律神経を理解する</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* 色テーマ：nature（緑・茶）── 健康・休養・安定 */
+    --ink:#1c2620;
+    --paper:#eef3ee;
+    --paper2:#ffffff;
+    --accent:#2f7d4f;     /* 主色：深緑 */
+    --accent2:#8a5a2b;    /* 副色：茶 */
+    --amber:#c98a2c;      /* ヒント色：温かな黄土 */
+    --line:#d4dfd6;
+    --code-bg:#13211a;
+    --code-ink:#e7f0ea;
+    --muted:#5f6f64;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(47,125,79,.06), transparent 42%),
+      radial-gradient(circle at 92% 100%, rgba(138,90,43,.06), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Zen Maru Gothic",sans-serif;
+    line-height:1.95;font-size:16px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px 120px;}
+
+  /* Cover */
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:60px 0;}
+  .cover .badge{width:100px;height:100px;margin:0 auto 28px;border-radius:24px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Shippori Mincho",serif;font-weight:800;font-size:46px;box-shadow:0 16px 40px -16px rgba(47,125,79,.6);}
+  .cover h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(28px,5.4vw,50px);line-height:1.38;margin:0 0 14px;letter-spacing:.02em;}
+  .cover .sub{font-size:18px;color:var(--accent);font-weight:700;letter-spacing:.06em;}
+  .cover .lead{color:var(--muted);max-width:620px;margin:24px auto 0;font-size:15px;}
+  .cover .rule{width:60px;height:4px;background:var(--accent2);margin:30px auto;border-radius:4px;}
+  .cover .tag{display:inline-block;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;color:var(--accent2);border:1px solid var(--accent2);padding:6px 16px;border-radius:30px;}
+
+  /* TOC */
+  .toc{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:42px 46px;margin:40px 0;box-shadow:0 18px 50px -30px rgba(20,40,30,.5);}
+  .toc h2{font-family:"Shippori Mincho",serif;font-size:26px;margin:0 0 6px;display:flex;align-items:center;gap:12px;}
+  .toc h2::before{content:"目";color:#fff;background:var(--accent);width:34px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;}
+  .toc .part{margin-top:26px;font-family:"Shippori Mincho",serif;font-weight:700;color:var(--accent2);font-size:15px;letter-spacing:.06em;border-left:4px solid var(--accent2);padding-left:12px;}
+  .toc ol{list-style:none;margin:10px 0 0;padding:0;}
+  .toc li{display:block;}
+  .toc a{display:flex;align-items:baseline;gap:14px;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;transition:.18s;}
+  .toc a:hover{background:rgba(47,125,79,.08);color:var(--accent);transform:translateX(4px);}
+  .toc a .num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--amber);min-width:30px;font-weight:600;}
+  .toc a .ttl{flex:1;}
+  .toc a .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);min-width:20px;}
+
+  /* Part banner */
+  .part-banner{margin:0 0 10px;background:linear-gradient(100deg,var(--accent),#1e5836);color:#fff;border-radius:16px;padding:26px 30px;}
+  .part-banner .pl{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;opacity:.85;}
+  .part-banner h2{font-family:"Shippori Mincho",serif;font-size:25px;margin:6px 0 0;}
+
+  /* Chapter */
+  .chapter{padding-top:30px;margin-top:20px;}
+  .chapter-head{margin:0 0 24px;padding-bottom:16px;border-bottom:3px solid var(--ink);}
+  .chapter-head .kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.25em;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;}
+  .chapter-head h2{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(24px,3.8vw,34px);margin:0;line-height:1.4;}
+
+  h3{font-family:"Shippori Mincho",serif;font-size:21px;margin:32px 0 10px;color:var(--accent);}
+  h4{font-size:17px;margin:22px 0 6px;}
+  p{margin:12px 0;}
+  strong{color:var(--accent);font-weight:700;}
+  ul,ol.body{margin:12px 0;padding-left:24px;}
+  li{margin:7px 0;}
+
+  blockquote{margin:20px 0;padding:14px 22px;background:rgba(201,138,44,.12);border-left:5px solid var(--amber);border-radius:0 12px 12px 0;color:#7a5616;font-size:15px;}
+  .note{background:rgba(47,125,79,.08);border-left:5px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 22px;margin:20px 0;font-size:15px;color:#1f4030;}
+  .analogy{background:rgba(138,90,43,.08);border:1px dashed var(--accent2);border-radius:14px;padding:16px 22px;margin:20px 0;font-size:15px;}
+  .analogy b{color:var(--accent2);}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px;background:var(--paper2);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px -22px rgba(20,40,30,.5);}
+  th{background:var(--ink);color:#fff;padding:11px 14px;text-align:left;}
+  td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tr:nth-child(even) td{background:rgba(0,0,0,.02);}
+
+  /* Figure */
+  figure{margin:28px 0;text-align:center;}
+  figure svg{max-width:100%;height:auto;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 14px 40px -28px rgba(20,40,30,.6);}
+  figcaption{font-size:13px;color:var(--muted);margin-top:10px;font-family:"JetBrains Mono",monospace;letter-spacing:.05em;}
+
+  .backtop{display:inline-block;margin-top:32px;font-size:12px;font-family:"JetBrains Mono",monospace;color:var(--accent);text-decoration:none;letter-spacing:.1em;border:1px solid var(--accent);padding:6px 14px;border-radius:20px;transition:.2s;}
+  .backtop:hover{background:var(--accent);color:#fff;}
+
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:none;}
+    .page-break{break-before:page;page-break-before:always;}
+    .toc a:hover{background:none;transform:none;}
+    .backtop{display:none;}
+    figure svg,table{box-shadow:none;}
+  }
+  @media screen{ .page-break{margin-top:70px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 表紙 ===== -->
+  <header class="cover" id="top">
+    <div class="badge">休</div>
+    <h1>本当の休み方</h1>
+    <div class="sub">ストレスと自律神経を理解する</div>
+    <div class="rule"></div>
+    <p class="lead">「寝てもダラダラしても疲れが取れない」── それは休み方が体の状態に合っていないからかもしれません。本書は、心療内科の知見をもとに「自分のHP（体力）に気づき・休める環境をつくり・体に合った休養を選ぶ」3つのプロセスを、初めての人にも分かるようにやさしく解説します。読み終えるころには、今の自分が「炎・安らぎ・氷」のどのモードにいるかを自分で見立てられるようになります。</p>
+    <div><span class="tag">FOR HARD WORKERS ・ v1.0</span></div>
+  </header>
+
+  <!-- ===== 目次 ===== -->
+  <nav class="toc" id="toc">
+    <h2>次</h2>
+    <p style="color:var(--muted);font-size:14px;margin-top:0;">章名をクリックすると、その章へジャンプします。</p>
+
+    <div class="part">第 I 部　休養の常識を疑う</div>
+    <ol>
+      <li><a href="#ch1"><span class="num">01</span><span class="ttl">「休む」の正体 ── 欠席と回復は違う</span><span class="dots"></span></a></li>
+      <li><a href="#ch2"><span class="num">02</span><span class="ttl">最強の休み方・3つのプロセス（全体地図）</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 II 部　第1のプロセス：休みが必要だと「自覚する」</div>
+    <ol>
+      <li><a href="#ch3"><span class="num">03</span><span class="ttl">疲労感のない疲労 ── ストレスの3段階</span><span class="dots"></span></a></li>
+      <li><a href="#ch4"><span class="num">04</span><span class="ttl">ストレスは体に出る ── 身体化と痛みの増幅</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 III 部　第2のプロセス：休める「環境を確保する」</div>
+    <ol>
+      <li><a href="#ch5"><span class="num">05</span><span class="ttl">過剰適応と「助けてと言う」技術</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 IV 部　ストレス理論のアップデート</div>
+    <ol>
+      <li><a href="#ch6"><span class="num">06</span><span class="ttl">自律神経 ── アクセルとブレーキ</span><span class="dots"></span></a></li>
+      <li><a href="#ch7"><span class="num">07</span><span class="ttl">3つのモード ── 炎・安らぎ・氷</span><span class="dots"></span></a></li>
+    </ol>
+
+    <div class="part">第 V 部　第3のプロセス：適切な「休養活動を選ぶ」</div>
+    <ol>
+      <li><a href="#ch8"><span class="num">08</span><span class="ttl">安心のスイッチを入れる ── 腹側迷走神経を活性化する</span><span class="dots"></span></a></li>
+      <li><a href="#ch9"><span class="num">09</span><span class="ttl">自分に合う休み方を選ぶ ── 体のニーズを知る</span><span class="dots"></span></a></li>
+    </ol>
+  </nav>
+
+  <!-- ===== 第 I 部 ===== -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART I</div><h2>休養の常識を疑う</h2></div>
+  </section>
+
+  <!-- Ch1 -->
+  <article class="chapter" id="ch1">
+    <div class="chapter-head"><span class="kicker">Chapter 01</span><h2>「休む」の正体 ── 欠席と回復は違う</h2></div>
+    <p>「ちゃんと休んだはずなのに、疲れが取れない」。多くの人が抱えるこの悩みの正体を、この章で解きほぐします。結論を先に言うと、<strong>「仕事をしていない時間」と「体力が回復している時間」は、同じではない</strong>のです。</p>
+
+    <h3>欠席（アブセンス）と回復（レスト）は別物</h3>
+    <p>「休む」という言葉には、じつは2つの意味が混ざっています。ひとつは<strong>欠席</strong>=その場にいない・役割を果たしていない状態。もうひとつは<strong>回復</strong>=すり減った体力（HP）が実際に戻っていく状態です。会社を休んでも、家でスマホを見ながら気を揉んでいるなら、それは「欠席」しているだけで、「回復」はしていないかもしれません。</p>
+    <div class="analogy"><b>たとえ：</b>スマホの充電に似ています。コンセントから抜いて机に置いておく（=仕事から離れる）だけでは、電池は増えません。きちんと充電ケーブルにつないで初めて、バッテリーは回復します。「離れること」と「充電すること」は別の行為なのです。</div>
+
+    <h3>「寝る・ダラダラ・スマホ」が回復とは限らない</h3>
+    <p>とりあえず横になる、なんとなくYouTubeやSNSを眺める ── これらは「休んでいる気分」にはなりますが、体の状態によっては回復につながらないことがあります。大切なのは、<strong>今の自分の体が何を必要としているかに合わせて、休み方を選ぶ</strong>こと。同じ「休憩」でも、ある日は静けさが、別の日は人とのつながりが効く、というように正解は変わります。本書はその選び方を扱います。</p>
+    <div class="note"><b>ポイント：</b>現代人のおよそ8割が慢性的な疲れを感じていると言われます。にもかかわらず、私たちは「休み方」を学校でも職場でも習いません。だからこそ、休養は「気合」ではなく「知識と技術」として学ぶ価値があります。</div>
+
+    <figure>
+      <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="欠席と回復の違いを示す対比図">
+        <rect x="35" y="45" width="245" height="110" rx="16" fill="#fff" stroke="#5f6f64" stroke-width="2"/>
+        <text x="157" y="80" text-anchor="middle" font-size="17" font-weight="bold" fill="#5f6f64">欠席（アブセンス）</text>
+        <text x="157" y="108" text-anchor="middle" font-size="13" fill="#5f6f64">仕事・役割から離れている</text>
+        <text x="157" y="130" text-anchor="middle" font-size="13" fill="#5f6f64">＝ HPは戻るとは限らない</text>
+        <rect x="320" y="45" width="245" height="110" rx="16" fill="#2f7d4f"/>
+        <text x="442" y="80" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">回復（レスト）</text>
+        <text x="442" y="108" text-anchor="middle" font-size="13" fill="#dff0e6">体力が実際に充電される</text>
+        <text x="442" y="130" text-anchor="middle" font-size="13" fill="#dff0e6">＝ ねらうべきはこちら</text>
+      </svg>
+      <figcaption>図1-1　「離れる」と「充電する」は別の行為</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- Ch2 -->
+  <article class="chapter page-break" id="ch2">
+    <div class="chapter-head"><span class="kicker">Chapter 02</span><h2>最強の休み方・3つのプロセス（全体地図）</h2></div>
+    <p>本当に回復する休み方は、行き当たりばったりではうまくいきません。本書では、休養を<strong>3つのプロセス</strong>に分けて考えます。この章はその全体地図です。以降の章は、この3ステップを順に深掘りしていきます。</p>
+
+    <h3>3つのプロセス</h3>
+    <ol class="body">
+      <li><strong>休みが必要な状態だと自覚する</strong> ── まず「自分は今、休むべきだ」と気づく（第II部）。</li>
+      <li><strong>休むことができる環境を確保する</strong> ── 実際に休める状況を、自分でつくる・人に頼む（第III部）。</li>
+      <li><strong>適切な休養活動を選択する</strong> ── 体の状態に合った回復行動を選ぶ（第IV・V部）。</li>
+    </ol>
+    <p>難しいのは、この3つがどれも「当たり前にできそうで、実はできない」点です。①は「疲れに気づけない」という壁が、②は「休みますと言えない」という壁が、③は「何をすれば回復するのか分からない」という壁があります。本書はこの3つの壁を、ひとつずつ越えていきます。</p>
+
+    <div class="note"><b>なぜ理論も学ぶのか：</b>③の「適切な休養を選ぶ」ためには、自分の体が今どんな状態かを読み取る必要があります。その地図になるのが、第IV部で学ぶ<strong>自律神経とストレスの新しい理論</strong>です。理論は遠回りに見えて、実は実践の近道です。</p></div>
+
+    <figure>
+      <svg viewBox="0 0 620 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="休養の3つのプロセスを示すフロー図">
+        <rect x="20" y="55" width="160" height="70" rx="14" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
+        <text x="100" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#2f7d4f">①自覚する</text>
+        <text x="100" y="106" text-anchor="middle" font-size="11" fill="#5f6f64">休むべきと気づく</text>
+        <rect x="230" y="55" width="160" height="70" rx="14" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
+        <text x="310" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#2f7d4f">②環境を確保</text>
+        <text x="310" y="106" text-anchor="middle" font-size="11" fill="#5f6f64">休める状況をつくる</text>
+        <rect x="440" y="55" width="160" height="70" rx="14" fill="#2f7d4f"/>
+        <text x="520" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">③休養を選ぶ</text>
+        <text x="520" y="106" text-anchor="middle" font-size="11" fill="#dff0e6">体に合う回復</text>
+        <line x1="182" y1="90" x2="226" y2="90" stroke="#c98a2c" stroke-width="2.5" marker-end="url(#ar2)"/>
+        <line x1="392" y1="90" x2="436" y2="90" stroke="#c98a2c" stroke-width="2.5" marker-end="url(#ar2)"/>
+        <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c98a2c"/></marker></defs>
+      </svg>
+      <figcaption>図2-1　本当に回復する休み方の3ステップ</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第 II 部 ===== -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART II</div><h2>第1のプロセス：休みが必要だと「自覚する」</h2></div>
+  </section>
+
+  <!-- Ch3 -->
+  <article class="chapter" id="ch3">
+    <div class="chapter-head"><span class="kicker">Chapter 03</span><h2>疲労感のない疲労 ── ストレスの3段階</h2></div>
+    <p>「自分は疲れていない、まだいける」── この感覚こそが、最初の落とし穴です。じつは<strong>疲れていても疲労感を感じない時期</strong>があります。それを説明するのが、ストレス反応の3段階です。</p>
+
+    <h3>ストレス反応の3つの段階</h3>
+    <p>生き物がストレスにさらされると、抵抗力（=パフォーマンスとほぼ同じ）は次の3段階をたどります。これは「汎適応症候群」と呼ばれる古典的な理論です。</p>
+    <table>
+      <tr><th>段階</th><th>体の中で起きていること</th><th>パフォーマンス</th></tr>
+      <tr><td>① 警告反応期</td><td>嫌な仕事が降ってきた直後。ビクッとして一時的に下がる</td><td>一時的に低下</td></tr>
+      <tr><td>② 抵抗期</td><td>コルチゾールなどの「闘うホルモン」が出て、無理がきく。数か月（おおむね3か月程度）続く</td><td><strong>むしろ上がる</strong></td></tr>
+      <tr><td>③ 疲憊（ひはい）期</td><td>抵抗の燃料が尽き、抵抗力が一気に低下。病名がつく状態になりうる</td><td>急落</td></tr>
+    </table>
+    <p>危険なのは<strong>②抵抗期</strong>です。ストレスはかかっているのに、ホルモンの力で活動性が上がり、本人は「むしろ調子がいい」と感じてしまう。これが<strong>「疲労感のない疲労」</strong>の正体です。そして②を超えた瞬間、③でガクンと崩れます。</p>
+
+    <div class="note"><b>気づきのコツ：</b>「調子がいい」「忙しいけど充実している」が長く続いているときほど、抵抗期で無理を重ねている可能性があります。好調の裏側で燃料を前借りしていないか、ときどき立ち止まって点検しましょう。</div>
+
+    <figure>
+      <svg viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ストレス3段階で抵抗力が変化する折れ線グラフ">
+        <line x1="55" y1="180" x2="595" y2="180" stroke="#5f6f64" stroke-width="1.5"/>
+        <line x1="55" y1="30" x2="55" y2="180" stroke="#5f6f64" stroke-width="1.5"/>
+        <text x="32" y="40" font-size="11" fill="#5f6f64">高</text>
+        <text x="32" y="178" font-size="11" fill="#5f6f64">低</text>
+        <text x="20" y="110" font-size="11" fill="#5f6f64" transform="rotate(-90 20 110)">抵抗力＝パフォーマンス</text>
+        <polyline points="70,120 150,150 150,150 320,60 470,60 560,175" fill="none" stroke="#2f7d4f" stroke-width="3"/>
+        <circle cx="70" cy="120" r="4" fill="#2f7d4f"/>
+        <circle cx="150" cy="150" r="4" fill="#c0461f"/>
+        <circle cx="320" cy="60" r="4" fill="#2f7d4f"/>
+        <circle cx="560" cy="175" r="4" fill="#c0461f"/>
+        <text x="120" y="205" text-anchor="middle" font-size="12" fill="#5f6f64">①警告反応期</text>
+        <text x="330" y="205" text-anchor="middle" font-size="12" font-weight="bold" fill="#2f7d4f">②抵抗期（疲労感なき疲労）</text>
+        <text x="540" y="205" text-anchor="middle" font-size="12" fill="#c0461f">③疲憊期</text>
+      </svg>
+      <figcaption>図3-1　好調に見える②抵抗期のあとに③の急落が来る</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- Ch4 -->
+  <article class="chapter page-break" id="ch4">
+    <div class="chapter-head"><span class="kicker">Chapter 04</span><h2>ストレスは体に出る ── 身体化と痛みの増幅</h2></div>
+    <p>もうひとつ「自覚」を難しくしているのが、<strong>ストレスは心より先に体に現れる</strong>という性質です。気分は平気なつもりでも、体が先に悲鳴を上げていることがあります。</p>
+
+    <h3>心の不調が、体の症状の顔をしてやってくる</h3>
+    <p>気持ちの落ち込みより先に、まず体に不調が出る ── これを<strong>身体化（しんたいか）</strong>と呼びます。実際、気分の落ち込みを訴える人のかなりの割合が、最初は「風邪かな」と内科を受診すると言われます。よくある体のサインには次のようなものがあります。</p>
+    <ul>
+      <li>頭痛、胃痛、不眠・睡眠障害（ほぼ必ずと言っていいほど出やすい）</li>
+      <li>腰痛、お腹の不調（便秘・下痢・ガス）、血圧の上昇</li>
+      <li>微熱が続く、頭がぼーっとする、脱毛、肌荒れ、じんましん</li>
+      <li>手のしびれ、耳鳴り、PMS（月経前症候群）の悪化 など</li>
+    </ul>
+    <div class="note"><b>注意：</b>これらはあくまで「心の不調が体に出ることがある」という例です。体の症状には身体の病気が隠れていることも当然あります。気になる症状は自己判断せず、医療機関を受診してください。</div>
+
+    <h3>なぜ痛みが強くなるのか ── 痛みの増幅</h3>
+    <p>人間の体には、ふだん<strong>痛みをやわらげる神経回路</strong>が働いています。ところが心のダメージが大きいと、このブレーキが効きにくくなり、<strong>本来は小さいはずの痛みを、強く感じてしまう</strong>のです。「大したことないはずなのに、やけにつらい」── そんな痛みの悪化は、メンタルの不調を疑う手がかりになります。</p>
+    <blockquote>頭が「平気」と言っていても、体は正直です。気分ではなく、体のサインに耳を澄ませる。これが「自覚」の第一歩になります。</blockquote>
+
+    <figure>
+      <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ストレスが体の症状として現れる中心ハブ図">
+        <circle cx="300" cy="100" r="52" fill="#2f7d4f"/>
+        <text x="300" y="95" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">心の</text>
+        <text x="300" y="115" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">ストレス</text>
+        <g font-size="12" fill="#1c2620">
+          <rect x="35" y="30" width="110" height="34" rx="9" fill="#fff" stroke="#8a5a2b" stroke-width="1.5"/><text x="90" y="52" text-anchor="middle">頭痛・不眠</text>
+          <rect x="35" y="135" width="110" height="34" rx="9" fill="#fff" stroke="#8a5a2b" stroke-width="1.5"/><text x="90" y="157" text-anchor="middle">胃痛・腹の不調</text>
+          <rect x="455" y="30" width="110" height="34" rx="9" fill="#fff" stroke="#8a5a2b" stroke-width="1.5"/><text x="510" y="52" text-anchor="middle">微熱・しびれ</text>
+          <rect x="455" y="135" width="110" height="34" rx="9" fill="#fff" stroke="#8a5a2b" stroke-width="1.5"/><text x="510" y="157" text-anchor="middle">痛みの増幅</text>
+        </g>
+        <g stroke="#c98a2c" stroke-width="2">
+          <line x1="148" y1="55" x2="252" y2="85"/>
+          <line x1="148" y1="150" x2="252" y2="115"/>
+          <line x1="452" y1="55" x2="348" y2="85"/>
+          <line x1="452" y1="150" x2="348" y2="115"/>
+        </g>
+      </svg>
+      <figcaption>図4-1　心のストレスは、さまざまな体の症状として現れる</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第 III 部 ===== -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART III</div><h2>第2のプロセス：休める「環境を確保する」</h2></div>
+  </section>
+
+  <!-- Ch5 -->
+  <article class="chapter" id="ch5">
+    <div class="chapter-head"><span class="kicker">Chapter 05</span><h2>過剰適応と「助けてと言う」技術</h2></div>
+    <p>「休むべきだ」と自覚できても、次の壁が立ちはだかります。<strong>実際に休める環境を確保すること</strong>です。「休みます」と一言いえば済みそうで、これがなかなか難しい。理由は2つあります。</p>
+
+    <h3>壁その1：援助を求めるには「技術」がいる</h3>
+    <p>「助けて」「手伝って」「今日は休みます」と人に頼ること(=援助希求)は、性格の問題ではなく<strong>技術（スキル）</strong>です。誰にどう伝えれば角が立たないか、どこまで任せるか ── これは練習で身につくもの。うまく頼れないのは、あなたが弱いからではなく、まだその技術を学んでいないだけです。</p>
+
+    <h3>壁その2：過剰適応 ── 期待に応えすぎてしまう</h3>
+    <p><strong>過剰適応</strong>とは、周囲の要求や期待に、自分をすり減らしてまで完璧に近い形で応えようとしてしまうことです。自分のニーズ（休みたい・無理したくない）より、他人のニーズ（もっと成果を）を優先し続ける状態。期待に応え、さらに応え……を何年も続けると、ある日「もう無理」と燃え尽きてしまいます。</p>
+    <div class="analogy"><b>たとえ：</b>蛇口を全開にしたまま何年も水を出し続けるようなもの。一つひとつの要求は小さくても、止める仕組みがなければタンクはいつか空になります。「応える」だけでなく「止める」技術が必要です。</div>
+
+    <h3>環境が変わると、人はこんなにラクになる</h3>
+    <p>コロナ禍で在宅勤務が広がったとき、「人と比べる場面が減って気持ちがラクになった」「生産性が上がった」と感じた人が少なくありませんでした。これは、<strong>休めない原因の多くが本人の性格ではなく環境にある</strong>ことを示しています。周囲がフル稼働の空気のなかで「自分だけ落ちている」とは言い出しにくいもの。だからこそ、頑張る前に<strong>休める環境そのものを設計する</strong>視点が効きます。</p>
+
+    <figure>
+      <svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="過剰適応のループと、それを止める対比図">
+        <text x="160" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0461f">過剰適応のループ</text>
+        <circle cx="160" cy="105" r="58" fill="none" stroke="#c0461f" stroke-width="2.5"/>
+        <text x="160" y="92" text-anchor="middle" font-size="11" fill="#1c2620">期待に応える</text>
+        <text x="160" y="112" text-anchor="middle" font-size="11" fill="#1c2620">→さらに期待</text>
+        <text x="160" y="132" text-anchor="middle" font-size="11" fill="#1c2620">→また応える</text>
+        <path d="M160,47 A58,58 0 0,1 214,118" fill="none" stroke="#c0461f" stroke-width="2.5" marker-end="url(#ar5)"/>
+        <line x1="248" y1="105" x2="318" y2="105" stroke="#5f6f64" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar5b)"/>
+        <rect x="330" y="60" width="250" height="90" rx="16" fill="#2f7d4f"/>
+        <text x="455" y="95" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">止める技術</text>
+        <text x="455" y="120" text-anchor="middle" font-size="12" fill="#dff0e6">頼る・断る・環境を変える</text>
+        <defs>
+          <marker id="ar5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c0461f"/></marker>
+          <marker id="ar5b" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5f6f64"/></marker>
+        </defs>
+      </svg>
+      <figcaption>図5-1　応え続けるループを、頼る・断る技術で止める</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第 IV 部 ===== -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART IV</div><h2>ストレス理論のアップデート</h2></div>
+  </section>
+
+  <!-- Ch6 -->
+  <article class="chapter" id="ch6">
+    <div class="chapter-head"><span class="kicker">Chapter 06</span><h2>自律神経 ── アクセルとブレーキ</h2></div>
+    <p>ここから「適切な休養を選ぶ」ための理論編です。鍵になるのが<strong>自律神経</strong>。難しそうですが、車にたとえれば一気に分かります。</p>
+
+    <h3>自律神経は体の「自動運転」</h3>
+    <p>暑ければ自然に汗をかき、緊張すれば心臓が速く打つ ── こうした調整を、私たちは意識せずに行っています。これを自動でやってくれるのが自律神経です。自律神経には2つの系統があります。</p>
+    <table>
+      <tr><th></th><th>交感神経</th><th>副交感神経</th></tr>
+      <tr><td>役割</td><td><strong>アクセル</strong></td><td><strong>ブレーキ</strong></td></tr>
+      <tr><td>モード</td><td>闘う・逃げる・活動する</td><td>休む・食べる・回復する</td></tr>
+      <tr><td>体の状態</td><td>血圧・血糖・心拍を上げる</td><td>血圧・緊張を下げてゆるめる</td></tr>
+    </table>
+    <p>健康とは、この2つが<strong>環境に応じてシーソーのように切り替わる</strong>状態のこと。仕事で集中するときはアクセル、ひと息つくときはブレーキ、と適切に行き来できることが「適応できている」ということです。</p>
+
+    <div class="note"><b>コーヒーの落とし穴：</b>「コーヒーでリラックス」とよく言いますが、カフェインは交感神経（アクセル）を刺激します。気分はリラックスでも、体はアクセルを踏んでいることがある ── これが、休んでいるつもりで休めていない一例です。</div>
+
+    <h3>古典的なストレス＝アクセルから降りられない状態</h3>
+    <p>かつてストレスとは、<strong>交感神経（アクセル）を踏みっぱなしで降りられない状態</strong>だと考えられていました。これは正しいのですが、話はもう一段深いことが分かってきました。次章で見ていきます。</p>
+
+    <figure>
+      <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="交感神経と副交感神経をアクセルとブレーキで対比した図">
+        <rect x="35" y="45" width="245" height="100" rx="16" fill="#c0461f"/>
+        <text x="157" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">交感神経＝アクセル</text>
+        <text x="157" y="106" text-anchor="middle" font-size="12" fill="#ffe3da">闘う・逃げる・活動する</text>
+        <text x="157" y="126" text-anchor="middle" font-size="12" fill="#ffe3da">血圧・心拍を上げる</text>
+        <rect x="320" y="45" width="245" height="100" rx="16" fill="#2f7d4f"/>
+        <text x="442" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">副交感神経＝ブレーキ</text>
+        <text x="442" y="106" text-anchor="middle" font-size="12" fill="#dff0e6">休む・食べる・回復する</text>
+        <text x="442" y="126" text-anchor="middle" font-size="12" fill="#dff0e6">緊張をゆるめる</text>
+        <text x="300" y="100" text-anchor="middle" font-size="22" fill="#8a5a2b">⇄</text>
+      </svg>
+      <figcaption>図6-1　健康とは、アクセルとブレーキを切り替えられること</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- Ch7 -->
+  <article class="chapter page-break" id="ch7">
+    <div class="chapter-head"><span class="kicker">Chapter 07</span><h2>3つのモード ── 炎・安らぎ・氷</h2></div>
+    <p>「交感神経＝悪、副交感神経＝善」── 長くそう思われてきましたが、話はそう単純ではありません。1990年代以降に注目された<strong>ポリヴェーガル理論（多重迷走神経理論）</strong>によって、自律神経の状態は<strong>3つのモード</strong>で捉えられるようになりました。</p>
+
+    <h3>ブレーキ役・迷走神経には2種類ある</h3>
+    <p>副交感神経の8割を占めるのが<strong>迷走神経</strong>という脳神経です。じつはこの迷走神経、出口が2つあり、働きが異なることが分かってきました。お腹側（腹側）と背中側（背側）です。これに交感神経を加えると、体の状態は次の3つに整理できます。</p>
+    <table>
+      <tr><th>モード</th><th>担当する神経</th><th>体感</th><th>性質</th></tr>
+      <tr><td>🔥 炎モード</td><td>交感神経</td><td>ぶち上がる・闘志・焦り</td><td>アッパー系（活動・闘争逃走）</td></tr>
+      <tr><td>🌿 安らぎモード</td><td>腹側迷走神経</td><td>安心・つながり・落ち着き</td><td>健やかなリラックス</td></tr>
+      <tr><td>🧊 氷モード</td><td>背側迷走神経</td><td>ぼんやり・だるい・眠い・感情が鈍る</td><td>ダウナー系（フリーズ＝凍りつき）</td></tr>
+    </table>
+    <p>注目すべきは<strong>氷モード</strong>です。同じ「副交感神経が優位」でも、安らぎ（腹側）とは正反対の、防衛的な<strong>フリーズ（凍りつき）</strong>反応があるのです。ボーッとして力が入らない、感情を感じにくい ── これは怠けではなく、体の防衛反応かもしれません。</p>
+
+    <h3>なぜ現代人は「氷」に入りやすいのか</h3>
+    <p>交感神経はもともと、トラに出会ったときのような<strong>短期決戦のストレス</strong>に向いた仕組みです。闘うか逃げるかすれば、危機は一瞬で終わります。ところが現代のストレス（嫌な上司、終わらない仕事）は<strong>環境が変わらず、闘うことも逃げることもできない</strong>。すると動物は最後の手段として<strong>固まる（フリーズ）</strong>のです。</p>
+    <div class="note"><b>大切な視点：</b>不登校の朝に体が動かない、強く叱られて頭が真っ白になる ── これらは「気合が足りない」のではなく、氷モード（凍りつき）という防衛反応です。ここで「気合を入れろ」と追い込むと、ますます氷の奥へ入り込み、悪循環になります。フリーズは誰にでも起こります。</div>
+
+    <h3>良い・悪いではなく「切り替われるか」</h3>
+    <p>炎が悪い、氷が悪い、という話ではありません。問題は、<strong>環境が変わったのに、同じモードから戻れない・切り替わらないこと</strong>です。今の自分が3つのうちどのモードにいるかを言葉にできること ── それ自体が「自分のHPを知る」最大のコツになります。</p>
+
+    <figure>
+      <svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="炎・安らぎ・氷の3モードを並べた図">
+        <rect x="25" y="45" width="175" height="115" rx="16" fill="#fff" stroke="#c0461f" stroke-width="2.5"/>
+        <text x="112" y="80" text-anchor="middle" font-size="26">🔥</text>
+        <text x="112" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#c0461f">炎モード</text>
+        <text x="112" y="132" text-anchor="middle" font-size="11" fill="#5f6f64">交感神経／闘う・逃げる</text>
+        <rect x="222" y="45" width="175" height="115" rx="16" fill="#2f7d4f"/>
+        <text x="310" y="80" text-anchor="middle" font-size="26">🌿</text>
+        <text x="310" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">安らぎモード</text>
+        <text x="310" y="132" text-anchor="middle" font-size="11" fill="#dff0e6">腹側迷走／安心・つながり</text>
+        <rect x="419" y="45" width="175" height="115" rx="16" fill="#fff" stroke="#3a6b8a" stroke-width="2.5"/>
+        <text x="506" y="80" text-anchor="middle" font-size="26">🧊</text>
+        <text x="506" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#3a6b8a">氷モード</text>
+        <text x="506" y="132" text-anchor="middle" font-size="11" fill="#5f6f64">背側迷走／凍りつき</text>
+        <text x="310" y="185" text-anchor="middle" font-size="12" fill="#8a5a2b">問題は「悪いモード」ではなく、戻れない・切り替われないこと</text>
+      </svg>
+      <figcaption>図7-1　自律神経の3モード（ポリヴェーガル理論）</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- ===== 第 V 部 ===== -->
+  <section class="page-break">
+    <div class="part-banner"><div class="pl">PART V</div><h2>第3のプロセス：適切な「休養活動を選ぶ」</h2></div>
+  </section>
+
+  <!-- Ch8 -->
+  <article class="chapter" id="ch8">
+    <div class="chapter-head"><span class="kicker">Chapter 08</span><h2>安心のスイッチを入れる ── 腹側迷走神経を活性化する</h2></div>
+    <p>3つのモードのうち、回復のカギを握るのが<strong>安らぎモード（腹側迷走神経）</strong>です。ここが上手に働いていると、炎にも氷にも振り切れず、ちょうどよいラインに留めてくれる ── いわば<strong>指揮者（コンダクター）</strong>の役割を果たします。</p>
+
+    <h3>安らぎモードがないと、どちらかに振り切れる</h3>
+    <p>安らぎのスイッチが入らないと、人はアクセル全開のハイ（炎）になって気づかぬうちに燃え尽きるか、ダウナー（氷）に沈んで抜け出せなくなります。だからこそ、<strong>意識して安らぎモードを作る練習</strong>が、最強の休み方の中心になります。</p>
+
+    <h3>腹側迷走神経を活性化する具体的な方法</h3>
+    <p>腹側迷走神経は、のど・顔まわり・人とのつながりと深く関係しています。日常でできる活性化のヒントは次のとおりです。</p>
+    <ul>
+      <li><strong>歌を歌う</strong>（のどや声を使う）</li>
+      <li><strong>物を飲み込む</strong>・ゆっくり食事をする</li>
+      <li><strong>つながりを感じる</strong> ── 安心できる人と一緒に過ごす、ご飯を食べる</li>
+      <li><strong>穏やかなコミュニケーション</strong>（フィジカルな触れ合い・あたたかいやりとり）</li>
+    </ul>
+    <p>共通しているのは「<strong>安全・安心・つながり</strong>」の感覚です。一人で気を張る活動より、安心できる関係のなかでゆるむことが、このスイッチを入れます。短い深呼吸や、ごく簡単な瞑想のようなワーク（数十秒程度）も役立ちます。</p>
+
+    <blockquote>大切なのは「リラックスしよう」と気合を入れることではなく、安心・つながりを感じられる時間を、生活のなかに意図的に置くこと。安らぎは、頑張って作るのではなく、安全な環境から自然に生まれます。</blockquote>
+
+    <figure>
+      <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="腹側迷走神経が炎と氷の間で指揮者として働く図">
+        <circle cx="300" cy="105" r="56" fill="#2f7d4f"/>
+        <text x="300" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">腹側迷走神経</text>
+        <text x="300" y="118" text-anchor="middle" font-size="12" fill="#dff0e6">安らぎ＝指揮者</text>
+        <rect x="35" y="78" width="120" height="54" rx="12" fill="#fff" stroke="#c0461f" stroke-width="2"/>
+        <text x="95" y="103" text-anchor="middle" font-size="13" fill="#c0461f">🔥 炎</text>
+        <text x="95" y="122" text-anchor="middle" font-size="10" fill="#5f6f64">行き過ぎを抑える</text>
+        <rect x="445" y="78" width="120" height="54" rx="12" fill="#fff" stroke="#3a6b8a" stroke-width="2"/>
+        <text x="505" y="103" text-anchor="middle" font-size="13" fill="#3a6b8a">🧊 氷</text>
+        <text x="505" y="122" text-anchor="middle" font-size="10" fill="#5f6f64">沈み込みを防ぐ</text>
+        <line x1="244" y1="105" x2="160" y2="105" stroke="#c98a2c" stroke-width="2.5" marker-end="url(#ar8)"/>
+        <line x1="356" y1="105" x2="440" y2="105" stroke="#c98a2c" stroke-width="2.5" marker-end="url(#ar8)"/>
+        <text x="300" y="185" text-anchor="middle" font-size="11" fill="#8a5a2b">歌う・飲み込む・つながる・安心できる人と過ごす</text>
+        <defs><marker id="ar8" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c98a2c"/></marker></defs>
+      </svg>
+      <figcaption>図8-1　安らぎモードが、炎と氷の振れ幅を整える</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <!-- Ch9 -->
+  <article class="chapter page-break" id="ch9">
+    <div class="chapter-head"><span class="kicker">Chapter 09</span><h2>自分に合う休み方を選ぶ ── 体のニーズを知る</h2></div>
+    <p>最後のプロセスは<strong>適切な休養活動（コーピング）を選ぶ</strong>ことです。ここで初めて、これまで学んだ「3つのモード」が実践の道具になります。</p>
+
+    <h3>コーピングは「数」より「合っているか」</h3>
+    <p>ストレスに対処する行動を<strong>コーピング</strong>と呼びます。動画を見る、SNSを眺める、ゲームをする、散歩する……手札（バリエーション）は多いほうがよいとされます。ただし<strong>万能の一手はありません</strong>。同じ行動でも、今の自分のモードに合っていなければ逆効果になります。</p>
+    <div class="analogy"><b>たとえ：</b>道具箱にハンマーしか入っていないと、ねじを締めたいときに困ります。逆に、ねじ回しが必要な場面でハンマーを振るえば壊してしまう。コーピングも同じで、「たくさん持つ」と「場面に合わせて選ぶ」の両方が要ります。</div>
+
+    <h3>モード別・休み方の選び方</h3>
+    <p>たとえば、本当は落ち着くべき夜に刺激の強いゲーム（炎を煽る行動）をすると、アドレナリンが出て頭が冴え、眠れなくなります。「休もうとしているのに、脳は活性化」── これがミスマッチの典型です。大まかな指針は次のとおりです。</p>
+    <table>
+      <tr><th>今のモード</th><th>必要なこと</th><th>合いやすい休み方の例</th></tr>
+      <tr><td>🔥 炎（高ぶっている）</td><td>クールダウン</td><td>深呼吸、ぬるめの入浴、軽い散歩、静かな時間</td></tr>
+      <tr><td>🧊 氷（沈んでいる）</td><td>安全な範囲でそっと動かす</td><td>安心できる人と少し話す、日光・軽い体操、温める</td></tr>
+      <tr><td>🌿 安らぎ（整っている）</td><td>この状態を増やす</td><td>つながり・食事・歌・好きな静かな活動</td></tr>
+    </table>
+
+    <h3>ゴールは「自分の体のニーズに気づける」こと</h3>
+    <p>本書の最終ゴールは、特定の必勝法を覚えることではありません。<strong>今の自分がどのモードにいて、何を必要としているかに気づけるようになること</strong>です。「今日は受け答えが鈍い→氷寄りかも」「気が立って眠れない→炎が続いている」── そんなふうに自分を観察し、記録を積み重ねるほど、見立ての解像度は上がっていきます。</p>
+    <div class="note"><b>実践のはじめ方：</b>一日の終わりに「今日は炎・安らぎ・氷のどれが多かった?」と一言だけ振り返ってみましょう。体との対話を続けるうちに、長く悩んだ不調（慢性的な痛みなど）が、環境や休み方の見直しでやわらぐこともあります。自分の体の声を聞く ── それが最強の休み方の出発点です。</div>
+
+    <figure>
+      <svg viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="モードを見立てて休み方を選ぶ循環図">
+        <rect x="20" y="60" width="150" height="62" rx="14" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
+        <text x="95" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#2f7d4f">①気づく</text>
+        <text x="95" y="107" text-anchor="middle" font-size="11" fill="#5f6f64">今どのモード?</text>
+        <rect x="235" y="60" width="150" height="62" rx="14" fill="#fff" stroke="#2f7d4f" stroke-width="2"/>
+        <text x="310" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#2f7d4f">②選ぶ</text>
+        <text x="310" y="107" text-anchor="middle" font-size="11" fill="#5f6f64">合う休み方を</text>
+        <rect x="450" y="60" width="150" height="62" rx="14" fill="#2f7d4f"/>
+        <text x="525" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">③振り返る</text>
+        <text x="525" y="107" text-anchor="middle" font-size="11" fill="#dff0e6">効いた? 記録</text>
+        <line x1="172" y1="91" x2="231" y2="91" stroke="#c98a2c" stroke-width="2.5" marker-end="url(#ar9)"/>
+        <line x1="387" y1="91" x2="446" y2="91" stroke="#c98a2c" stroke-width="2.5" marker-end="url(#ar9)"/>
+        <path d="M525,124 C525,160 95,160 95,124" fill="none" stroke="#8a5a2b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar9b)"/>
+        <text x="310" y="155" text-anchor="middle" font-size="11" fill="#8a5a2b">くり返すほど解像度が上がる</text>
+        <defs>
+          <marker id="ar9" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c98a2c"/></marker>
+          <marker id="ar9b" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#8a5a2b"/></marker>
+        </defs>
+      </svg>
+      <figcaption>図9-1　気づく→選ぶ→振り返る、の循環で自分の取扱説明書をつくる</figcaption>
+    </figure>
+
+    <a class="backtop" href="#toc">▲ 目次へ戻る</a>
+  </article>
+
+  <footer style="text-align:center;margin-top:80px;padding-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;">
+    本当の休み方 ── ストレスと自律神経を理解する ・ v1.0<br>
+    <span style="font-family:'JetBrains Mono',monospace;">本書はある対談動画の内容をもとに、自律神経・休養に関する一般的な知見を編集者が再構成した学習用教材です。医学的な内容は理解を助けるために簡略化しています。診断・治療に関する判断は行えません。気になる症状がある場合は、必ず医療機関にご相談ください。</span>
+  </footer>
+
+</div>
+</body>
+</html>
